@@ -2,11 +2,14 @@
 
 Select the task-relevant note below; consult [current context](RESEARCH_CONTEXT.md) for current scope/status. Expand only for missing evidence. Do not preload catalogs, notebook, archive, PDFs or arrays, or reread unchanged context.
 
-## Current question: quantum Lyapunov dynamics
-- [Decision ledger](open-problems/quantum-lyapunov-programme.md) — current scope, proposed probability spectrum, what failed, what remains open; includes the November 25 corrections.
-- [Notebook map](matejs-notes-research-map.md) — original ideas and exact line references; check before calling a proposal new.
+## Current question: closed finite-dimensional quantum Lyapunov dynamics
+- [Decision ledger](open-problems/quantum-lyapunov-programme.md) — latest exact finite-time paired-rate goal, operational construction versus intrinsic no-go, open alternative objects; earlier failures retained.
+- [Notebook map and failure ledger](matejs-notes-research-map.md) — original ideas, exact source lines, collaborative attempts and where each stopped; check before calling a proposal new.
 - [Exact observable sensitivity](theorems/observable-sensitivity-closed-dynamics.md) — proved bounds, hidden-tangent obstruction and regular-qubit control.
 - [Readout closure](theorems/readout-dynamics-closure.md) — when probabilities/expectations admit autonomous equations.
+- [Classical chaos from quantum velocities](theorems/coherent-reconstruction-chaos.md) — reconstructed horseshoe, projection strain and exact tangent mismatch.
+- [Stationary quantum current and classical chaos](theorems/stationary-current-chaos.md) — autonomous 18-dimensional source, parcel horseshoe and revival obstruction to a quantum tag.
+- [Analytical LaTeX outcome](../latex/quantum-lyapunov-research-archive.tex) — exact finite-time spectral-pair control, qualified no-go theorems and intrinsic-chaos gap.
 
 ## Other research
 - [OE optimum](theorems/all-outcome-obsen-global-maximum.md) — proved all-finite-outcome pure-state result.

@@ -1,5 +1,11 @@
 # Calculations: choose a topic first
 
+**Cleanup 2026-11-25:** kicked-top- and SYK-named scripts and outputs were
+removed at the user's request, except `code/kicked_top_instantaneous_povm_pga.py`,
+which is also imported by rotor scripts. Mixed-model calculations were retained
+because they contain other models too; some now lack deleted inputs. Older
+references below and in research notes may point to removed files.
+
 - `code/`: runnable scripts and shared helpers; existing imports and filenames are unchanged.
 - `results/`: preserved data, figures, tables and logs. Read the associated note/JSON summary before opening arrays or full logs.
 - [Command catalog](CATALOG.md): selected commands, dependencies, fixtures, parameters and overwrite warnings. Search for the model/task; do not load it routinely.

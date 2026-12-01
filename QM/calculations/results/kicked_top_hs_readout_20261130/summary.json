@@ -1,0 +1,189 @@
+{
+  "status": "final finite-time numerical experiment; not an asymptotic exponent",
+  "command": "python calculations/code/kicked_top_hs_readout_20261130.py",
+  "script_sha256": "313c7fc592a6ad4c71288a8a82e56fd60a1ffcea4323987218519615027b565f",
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.2.3",
+    "scipy": "1.15.1",
+    "matplotlib": "3.10.0"
+  },
+  "parameters": {
+    "seed": 20261130,
+    "epsilon": 1e-06,
+    "j": 10,
+    "dimension": 21,
+    "k": [
+      0,
+      3,
+      6
+    ],
+    "kicks": 100,
+    "generators": 20,
+    "theta": "pi/2",
+    "phi": "pi/4",
+    "pvm": "seven contiguous three-level Jz projectors, ascending m"
+  },
+  "method": "X0=exp(-i epsilon A) rho exp(i epsilon A)-rho. Y=sum Tr(P X)/Tr(P rho) sqrt(rho) P sqrt(rho). Normalize X by initial ||Y||HS, then after each unitary kick rescale X by the real positive ||Y||HS and accumulate its log. Reference rho and its square root evolve unperturbed. No kick derivative.",
+  "initial_visibility": [
+    0.0511117016607789,
+    0.03162230201256082,
+    0.03153545620627887,
+    0.04142086488298344,
+    0.04432277381116193,
+    0.033138365115193615,
+    0.03530083125729578,
+    0.027747943635567106,
+    0.051911603713064094,
+    0.04615569984843189,
+    0.037550211497593904,
+    0.03926120323198524,
+    0.03530968182549856,
+    0.04962969688185754,
+    0.03746047079198916,
+    0.026768655778354883,
+    0.04924727006586815,
+    0.03965032995607785,
+    0.026836124619567393,
+    0.051030233678837085
+  ],
+  "kick_100": {
+    "0": {
+      "rates": [
+        -1.6608936448392343e-15,
+        -6.256106743762757e-15,
+        1.9384494009955234e-15,
+        -1.3744561044859439e-15,
+        -5.895284260759581e-15,
+        -1.1018963519404679e-16,
+        3.018141292443488e-15,
+        -6.938893903907228e-17,
+        7.471800955727304e-16,
+        -6.217248937900876e-16,
+        1.376676550535194e-16,
+        -9.664491429361988e-16,
+        -6.933342788784103e-16,
+        -2.9265478929119126e-15,
+        2.292610545850948e-15,
+        8.881784197001252e-16,
+        -4.3298697960381104e-16,
+        -1.3633538742396922e-15,
+        -1.5265566588595902e-15,
+        4.463096558993129e-16
+      ],
+      "min_median_mean_max": [
+        -6.256106743762757e-15,
+        -5.273559366969494e-16,
+        -7.214367991892345e-16,
+        3.018141292443488e-15
+      ],
+      "positive_count": 0
+    },
+    "3": {
+      "rates": [
+        0.004806615715807947,
+        0.003080825626049055,
+        0.002939564121352817,
+        0.002223341704183727,
+        -0.0014907701087078546,
+        0.006469365613983901,
+        0.003088897341460541,
+        0.008877097888750952,
+        0.0008272217624320627,
+        0.0020529489951189223,
+        0.005794383441272058,
+        0.0028382835122189713,
+        -0.004200892145964731,
+        0.00042218817834534407,
+        0.004826576371877504,
+        0.005474617497744737,
+        -0.0022347550992794065,
+        0.005250401236558488,
+        0.008158259971993528,
+        0.0003472805598677398
+      ],
+      "min_median_mean_max": [
+        -0.004200892145964731,
+        0.003010194873700936,
+        0.0029775726092533153,
+        0.008877097888750952
+      ],
+      "positive_count": 17
+    },
+    "6": {
+      "rates": [
+        0.0003244409390615066,
+        0.005910434231086428,
+        0.007288978126305102,
+        0.005596089359067593,
+        0.001059736855421853,
+        -0.000799537800406801,
+        0.0020689903897987937,
+        0.0090922710538884,
+        0.0002817369997584701,
+        0.0005140138034979857,
+        0.0053609692276937295,
+        0.0030820953971402634,
+        0.001304405507095292,
+        -0.001904451434602193,
+        0.006116901912781085,
+        0.007343737213356913,
+        -0.003799952121308155,
+        -0.0019993466801653866,
+        0.0027716282074786093,
+        0.00253718390330983
+      ],
+      "min_median_mean_max": [
+        -0.003799952121308155,
+        0.0023030871465543118,
+        0.0026075162545129657,
+        0.0090922710538884
+      ],
+      "positive_count": 16
+    }
+  },
+  "checks": {
+    "0": {
+      "max_log_telescope_error": 8.881784197001252e-14,
+      "max_physical_norm_relative_drift": 2.5091040356528538e-14,
+      "max_post_rescale_error": 2.4424906541753444e-15,
+      "max_state_trace_error": 4.1249582162093666e-15,
+      "max_state_hermiticity_error": 3.4655858877525664e-15,
+      "max_root_square_error": 1.0727164850150843e-14,
+      "min_state_eigenvalue": 0.004761904761903505,
+      "min_probability": 0.01428571428583602,
+      "min_visibility": 0.007859498623440493,
+      "max_four_kick_revival_log_error": 6.256106743762757e-13
+    },
+    "3": {
+      "max_log_telescope_error": 4.529709940470639e-14,
+      "max_physical_norm_relative_drift": 1.27675647831893e-14,
+      "max_post_rescale_error": 6.661338147750939e-16,
+      "max_state_trace_error": 5.774640817774498e-15,
+      "max_state_hermiticity_error": 3.4453046587869916e-15,
+      "max_root_square_error": 7.354508223331927e-15,
+      "min_state_eigenvalue": 0.004761904761903745,
+      "min_probability": 0.014285714285836061,
+      "min_visibility": 0.007859498623440493,
+      "max_four_kick_revival_log_error": 0.0
+    },
+    "6": {
+      "max_log_telescope_error": 2.398081733190338e-14,
+      "max_physical_norm_relative_drift": 2.0650148258027912e-14,
+      "max_post_rescale_error": 5.551115123125783e-16,
+      "max_state_trace_error": 1.863327192410671e-15,
+      "max_state_hermiticity_error": 3.700048825988253e-15,
+      "max_root_square_error": 5.54925386355189e-15,
+      "min_state_eigenvalue": 0.004761904761903487,
+      "min_probability": 0.014285714285836065,
+      "min_visibility": 0.00785949862344049,
+      "max_four_kick_revival_log_error": 0.0
+    }
+  },
+  "tolerances": {
+    "maximum_check": 1e-09,
+    "positivity": "strict positive",
+    "positive_count_zero_cutoff": 1e-12
+  },
+  "limitations": "One state and seven-outcome measurement; 20 matched directions; no sampling uncertainty or asymptotic claim. Only stroboscopic visibility sampled; small readout visibility makes rates sensitive. k=0 kick 100 is a four-kick revival."
+}

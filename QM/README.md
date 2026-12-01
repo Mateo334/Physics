@@ -15,9 +15,9 @@ Choose a topic in the [calculation guide](calculations/README.md), then inspect 
 The previously advertised `kicked_top_simple.py` and `kicked_top_random_pvms.py` are absent from this checkout (2026-11-25). Their [historical results and prerequisites](notes/calculations/kicked-top-simple-povms-lyapunov.md#run-and-find-results) remain documented; recover verified originals before rerunning.
 
 ## OpenCode
-Run `opencode` here and select `quantum-research`. Shared rules: `AGENTS.md`; primary and three specialist prompts: `.opencode/agents/`; on-demand GitHub sync: `.opencode/skills/github-sync/SKILL.md`. A configured model is required; downloading papers requires network access. Review research output before incorporating it into the thesis.
+Run `opencode` from the workspace root and select `quantum-research`. Shared rules and `.opencode/` configuration are at the workspace root. A configured model is required; downloading papers requires network access. Review research output before incorporating it into the thesis.
 
 ### Research workflow
-- [Research cycle](.opencode/skills/research-cycle/SKILL.md) loads for substantial investigations, proposals and restarts, not every question. It screens notebook overlap, fixes the scientific question, tries a decisive small test, then checkpoints in the existing topic note.
+- [Research cycle](../../.opencode/skills/research-cycle/SKILL.md) loads for substantial investigations, proposals and restarts, not every question. It screens notebook overlap, fixes the scientific question, tries a decisive small test, then checkpoints in the existing topic note.
 - Ask naturally: “Is this already in my notebook?”, “Find the cheapest test of this idea”, “Checkpoint this investigation”, or “Resume the Lyapunov programme from its checkpoint”. These are requests, not new slash commands.
 - Checkpoints preserve scope, evidence, rejected routes and the next step; they are not automatic proof certification. Bulk “push” / “pull” remains separate and does not launch a research audit.

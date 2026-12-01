@@ -1,0 +1,211 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{url}
+\DeclareMathOperator{\Tr}{Tr}
+\begin{document}
+\begin{center}
+{\large\bfseries Exact finite-time quantum tangent rates}\\
+Analytical outcome, 26 November 2026
+\end{center}
+
+\noindent\textbf{Question and status.}
+For a nonzero physical preparation tangent $v_0$ propagated to $v_t$,
+define the finite-time rate
+\[
+ \lambda_t(v_0)=\frac{1}{t}\log\frac{\|v_t\|}{\|v_0\|},\qquad t>0.
+\]
+Its extrema at a given horizon are the logarithms of the singular values
+of the tangent map divided by $t$; the optimizing directions can depend
+on that horizon. They need not be realized by one fixed $v_0$ at all times.
+Below an exact closed finite-dimensional construction has paired nonzero
+finite-time singular rates relative to one fixed final detector. It is
+detector-relative visibility, not an intrinsic chaotic divergence.
+There are no intervening measurements, conditioning, semiclassical
+approximations, numerical arguments, or model-specific assumptions.
+
+\medskip\noindent\textbf{Generic spectral-pair construction.}
+Let $H$ be any autonomous Hermitian Hamiltonian on $\mathbb C^d$,
+$d\ge2$, with orthonormal eigenvectors $|0\rangle,|1\rangle$ and
+$E_0\ne E_1$. Put $\omega=(E_1-E_0)/\hbar$. The rays in their span form
+an exactly invariant $\mathbb{CP}^1$. In its chart
+\[
+ |\psi(z)\rangle=\frac{|0\rangle+z|1\rangle}{\sqrt{1+|z|^2}},
+ \quad z=x+iy,\quad z_t=e^{-i\omega t}z_0.
+\]
+Set $Q=\sqrt{2\hbar}\,x/\sqrt{1+|z|^2}$ and
+$P=\sqrt{2\hbar}\,y/\sqrt{1+|z|^2}$. On this chart the physical
+symplectic form is $dQ\wedge dP$ with convention
+$\iota_{X_h}\Omega=dh$, and the exact expectation Hamiltonian is
+\[
+ h=E_0+\frac{\omega}{2}(Q^2+P^2),\qquad
+ \dot Z=\omega JZ,\quad \dot v=\omega Jv,\quad
+ J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+Here $Z=(Q,P)^T$ and $v$ is the derivative of an actual family of
+preparations. We use the stationary eigenray $z=0$ as base; its tangent
+still rotates.
+
+Define $X=|0\rangle\langle1|+|1\rangle\langle0|$ and
+$Y=-i|0\rangle\langle1|+i|1\rangle\langle0|$, extended by zero on the
+orthogonal complement. Fix $0<b<a<1$ and the four final-only effects
+\[
+ E_{x\pm}=\frac{I\pm aX}{4},\qquad
+ E_{y\pm}=\frac{I\pm bY}{4}.
+\]
+They form a POVM with strictly positive effects. On independent copies,
+its classical Fisher metric at the base is
+$F_0=\operatorname{diag}(2a^2,2b^2)$ in $(x,y)$; it is regular locally
+on the chosen surface. In Fisher-orthonormal coordinates the tangent map
+at this same stationary base is
+\[
+ A_t=\operatorname{diag}(a,b)R_{-\omega t}
+      \operatorname{diag}(a^{-1},b^{-1}),
+ \qquad \det A_t=1,
+\]
+where $R_\theta$ is the usual planar rotation. With $r=a/b>1$ and
+$B=(r-r^{-1})/2$, direct calculation of $A_t^TA_t$ gives
+\[
+ \sigma_\pm(t)=\exp\!\left[\pm
+ \operatorname{arsinh}\!\bigl(B|\sin\omega t|\bigr)\right].
+\]
+Thus the two singular rates are exactly opposite and nonzero whenever
+$\sin\omega t\ne0$. The determinant is one because the base and endpoint
+are the same point and the map preserves its symplectic area; no
+renormalization has been imposed. More generally, symplecticity alone
+does not guarantee reciprocal singular values for arbitrary endpoint
+metrics: compatible metrics suffice, while accidental pairing may occur
+at a common base point, as here.
+
+For $0<t\le T\le\pi/(2|\omega|)$, concavity gives
+\[
+ \sigma_+(t)\ge e^{\gamma_T t},\qquad
+ \sigma_-(t)\le e^{-\gamma_T t},\qquad
+ \gamma_T=\frac{\operatorname{arsinh}(B\sin|\omega|T)}{T}>0.
+\]
+These are horizon-dependent singular envelopes, not simultaneous
+growth and decay claims for fixed singular directions. Nevertheless,
+for $\theta=|\omega|t$, $D=r-r^{-1}$, and fixed initial
+Fisher-unit vectors $w_\pm=(1,\pm\operatorname{sgn}\omega)/\sqrt2$,
+\[
+ \|A_tw_\pm\|^2
+ =1\pm D\sin\theta\cos\theta+\tfrac12D^2\sin^2\theta.
+\]
+Both directions respectively expand and contract throughout every
+$0<t\le T<|\omega|^{-1}\arctan(2/D)$; continuity of
+$t^{-1}\log\|A_tw_\pm\|$ supplies a common positive expansion
+and negative contraction rate bound on that interval. These fixed vectors are
+\emph{not} generally the optimizing singular directions. The maximum gain is
+$r$ at a quarter-turn, and both singular values return to one at a
+half-turn. The initial Fisher eigenvalue ratio is $r^2$: increasing gain
+costs detector calibration anisotropy. The unitary-invariant quantum
+Fisher metric instead gives unit singular values. This periodic regular
+control therefore displays no intrinsic chaotic divergence.
+
+The four-effect metric need not resolve the whole sphere: at the
+equator its rank can drop. A fixed third quadrature readout with
+positive weight can make the metric regular on all of $\mathbb{CP}^1$,
+at the cost of changing the displayed Fisher constants. For $d>2$
+neither construction resolves tangents outside the selected
+$\mathbb{CP}^1$; no full-$\mathbb{CP}^{d-1}$ resolving claim is made.
+
+\medskip\noindent\textbf{Operational finite-window bound.}
+Let $\mathcal Q$ denote the pure-state quantum Fisher quadratic form and $F_E$
+the Fisher form of a fixed POVM with positive outcome probabilities on
+the observed compact orbit. For prescribed unitary evolution, the
+Braunstein--Caves bound and unitary invariance imply
+\[
+ F_E(V_t)\le\mathcal Q(V_t)=\mathcal Q(V_0).
+\]
+If the detector uniformly resolves the relevant tangent bundle with
+$F_E(V)\ge\alpha\mathcal Q(V)$, $0<\alpha\le1$, then every singular value of
+transport between the initial and final Fisher metrics lies in
+$[\sqrt\alpha,1/\sqrt\alpha]$. Consequently, sustained gain at least
+$e^{\lambda t}$ on $[0,T]$, with $\lambda>0$, requires
+$T\le\log(1/\alpha)/(2\lambda)$. A finite full-rank-effect
+informationally complete POVM has such an $\alpha>0$ on compact pure
+state space. This is a calibration-dependent window bound, not a
+prohibition of transient gain.
+
+\medskip\noindent\textbf{Exact best-tag no-go.}
+Let a compact preparation domain $\mathcal X$ be invariant under a
+fixed finite-dimensional unitary $V$, and let a continuous physical tag
+$q:\mathcal X\to\mathcal Y=q(\mathcal X)$ satisfy all-preparation
+closure $q(Vx)=F(q(x))$. Forward fiber preservation holds for every
+iterate. Unitary recurrence gives $V^{n_j}\to I$ for some $n_j\to\infty$;
+continuity then makes the fibers backward invariant as well. Hence $F$
+is a homeomorphism, with inverse induced by $V^{-1}$.
+
+For any fixed copy number $k$, take all POVMs on $k$ identical copies
+whose probabilities are constant on tag fibers. Conjugation by
+$V^{\otimes k}$ bijects this class with itself, including in reverse.
+Thus the accessible probability curves and their optimal directional
+Hellinger speeds agree before and after the interval. Wherever this
+best-test speed is a regular resolving tangent norm, every interval
+singular value is exactly one. This does not apply to a restricted
+fixed detector, invisible directions, closure only on selected
+preparations, or objects whose perturbations are not preparation
+tangents.
+
+\medskip\noindent\textbf{Full pure-state compatibility obstruction.}
+On horizontal tangents let $g_{\rm FS}=\operatorname{Re}\langle
+\cdot,\cdot\rangle$ and $\omega_{\rm FS}=\operatorname{Im}\langle
+ \cdot,\cdot\rangle$; then $\mathcal Q=4g_{\rm FS}$ and the normalized physical
+symplectic form is $\Omega=\omega_{\rm phys}/\hbar=2\omega_{\rm FS}$.
+For a single-copy POVM on the full pure-state manifold, the
+Gill--Massar bound is
+\[
+ \operatorname{tr}(\mathcal Q^{-1}F_E)\le d-1.
+\]
+If $F_E$ is positive and compatible with this \emph{same} $\Omega$,
+its volume equals that of $\mathcal Q/2$. The $2(d-1)$ eigenvalues of
+$\mathcal Q^{-1}F_E$ then have product $2^{-2(d-1)}$; the trace bound and
+arithmetic--geometric mean force every eigenvalue to equal $1/2$.
+Thus $F_E=\mathcal Q/2$, which is unitary invariant, and all tangent singular
+values are one. Compatibility itself is possible, for example for the
+continuous covariant POVM; the conclusion is not a claim that such
+metrics cannot exist. It does not exclude restricted symplectic
+surfaces, other normalizations or operational metrics, or accidental
+pairing.
+
+\medskip\noindent\textbf{History and metric qualifications.}
+For autonomous finite-dimensional evolution, matrix entries of
+Heisenberg-evolved detector observables are finite exponential sums.
+Analyticity makes their linear span over any nonempty open time interval
+equal to the all-time span. The unital adjoint-closed algebra they
+generate therefore stabilizes for every positive horizon; on a
+regular orientation-perturbation stratum so does its Hilbert--Schmidt
+projector's derivative. No nontrivial tangent cocycle follows from that
+projector. If instead independent retained records have additive Fisher
+matrices $G_t=G_u+\int_u^t I_s r(s)\,ds$, with positive semidefinite
+integrand, all generalized gains are at least one, excluding nontrivial
+reciprocal pairing. These statements do not cover all possible
+ordered-history objects or physical forgetting.
+
+Even a regular smooth metric can manufacture a chosen finite-time
+spectrum: in a flow-box with flow coordinate $s$, choose transverse
+symplectic coordinates $(q,p)$ and metric
+$e^{2\kappa s}dq^2+e^{-2\kappa s}dp^2$, extended smoothly over a
+finite segment. The unchanged transverse tangent has factors
+$e^{\pm\kappa t}$ there. This compatible but deliberately engineered
+metric is not by itself a physically motivated operational norm.
+
+\medskip\noindent\textbf{Conclusion and rejected routes.}
+The spectral-pair result meets the literal finite-time, closed-unitary
+and physical-tangent requirements with a fixed readout, but does not
+solve the stronger intrinsic quantum-chaos problem. That problem remains
+open; the stated no-go results do not rule out every alternative
+physical object. Earlier instantaneous entropy-rate optimization,
+projected or reconstructed classical flows, conditioned dynamics and
+mixed temporal boundary transfers do not establish the requested
+intrinsic closed-system tangent stretching. Their scope and detailed
+proof status are recorded in
+\texttt{notes/open-problems/quantum-lyapunov-programme.md}
+relative to \texttt{projects/chaos/}. No novelty claim is made.
+
+\medskip\noindent\textbf{References.}
+S.\ L.\ Braunstein and C.\ M.\ Caves, Phys.\ Rev.\ Lett.\ \textbf{72},
+3439 (1994), abstract, DOI: 10.1103/PhysRevLett.72.3439.
+R.\ D.\ Gill and S.\ Massar, Phys.\ Rev.\ A \textbf{61}, 042312 (2000),
+Sec.\ IV, Theorem I, Eq.\ (27),
+\url{https://arxiv.org/html/quant-ph/9902063v2}.
+\end{document}

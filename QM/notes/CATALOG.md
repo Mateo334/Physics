@@ -11,6 +11,9 @@ The full pre-cleanup index is retained here. Start with `INDEX.md`; use this cat
 - [Current research context](RESEARCH_CONTEXT.md) — scope, conclusions and boundaries; [workspace operations](workspace-operations.md) holds sync checkpoints and technical history.
 
 ## Definitions and theorem notes
+
+- [Coherent reconstruction and classical chaos](theorems/coherent-reconstruction-chaos.md) — driven-sphere horseshoe argument, projection-strain identity and exact spin-1 derivative counterexample; not an exact quantum factor.
+- [Stationary current and classical chaos](theorems/stationary-current-chaos.md) — uniform-density 18-dimensional realization, analytical parcel horseshoe, finite-cover check and physical-tag obstruction.
 - [Observable sensitivity with exact closed dynamics](theorems/observable-sensitivity-closed-dynamics.md) — retain rho and its tangent; accessibility fraction, hidden-tangent infinite-gain criterion, regular-qubit counterexample, transport geometry and fixed quadratic strain.
 - [Exact readout-dynamics closure](theorems/readout-dynamics-closure.md) — necessary and sufficient commutator-span criterion for all-state closure; affine flow and tangent equation, explicit nonclosure witness and restricted-family caveat.
 - [Quantum Hamiltonian and tangent geometry](theorems/quantum-hamiltonian-tangent-geometry.md) — exact projective-state isometry versus operator-valued displacement tangent; ordered Hessian replacement, semiclassical limits, Gaussian counterexample, standalone LaTeX (not compile-tested).
@@ -32,6 +35,8 @@ The full pre-cleanup index is retained here. Start with `INDEX.md`; use this cat
 - [Binary shifts: source check and exact ALF calculation](papers/binary-shift-alf.md) — Størmer §9; zero-CNT examples have an explicit ALF partition of rate log 2; exact local-partition supremum.
 
 ## Numerical calculations
+
+- [Kicked-top Haar-pure-state energy spread K=2,4,6](calculations/kicked-top-haar-energy-spread.md) — 5000 samples per K, distribution plot and exact Haar invariance; no chaos contrast for this ensemble and common instantaneous generator.
 - [Quantum tangent geometry checks](calculations/quantum-tangent-geometry.md) — exact Gaussian centroid growth with constant QFI/overlap; seeded ordered polynomial derivative versus incorrect commuting Hessian.
 - [Resolved rotor: 100-state mean energy uncertainty times ln2](calculations/rotor-100coherent-energy-ln2.md) — d512, K4–12, random position centers and p0=0, first kick; plot with standard errors and d1024 cutoff check.
 - [Two-state rotor energy uncertainty](calculations/kicked-rotor-d2-energy.md) — K=8–13, fixed hbar=2pi/64, immediately after first kick; analytic two-state check and severe-truncation caveat.
@@ -60,8 +65,11 @@ The full pre-cleanup index is retained here. Start with `INDEX.md`; use this cat
 - [Simple kicked-top code and classical Lyapunov comparison](calculations/kicked-top-simple-povms-lyapunov.md) — paper/random-axis POVMs, 20-state and 20-PVM averages, tangent-map exponents, and window-sensitive short-time entropy slopes.
 - [Kicked-top observational entropy](calculations/kicked-top-observational-entropy.md) — j=200, four fixed POVMs; single-state plots and 20-coherent-state averages for k=4,5,6,7 through 20 kicks.
 - [SYK fixed-POVM observational entropy](calculations/syk-observational-entropy.md) — four plots: occupation and particle-number PVMs and their unsharp counterparts; N=16, one disorder realization.
+- [Continuous SYK8 Benettin readout](calculations/syk8-benettin-readout.md) — 20 random generators, full-rank reference, HS readout rescaling and finite-time gain distribution.
 - [Kicked-top Frechet check](calculations/kicked-top-frechet.md) — spin 10, fixed Jz measurement; finite-difference verification through 200 kicks, semilog plots and exponential fits show no convincing growth in tested windows.
 
 ## Open problems and conjectures
 - [Intermediate linear observational-entropy growth](open-problems/observational-entropy-linear-growth.md) — conditional conjecture; commuting-POVM counterexample to a universal chaos implication.
 - [K-property and positive ALF: proof foundations](open-problems/k-property-positive-alf.md) — tracial formulation, an exact conditional-expectation sufficient condition, and the remaining gap to the general implication.
+- [Mixed kicked-top reconstruction](calculations/mixed-top-reconstruction.md) — directional Benettin readout and classical control.
+- [Pure SYK diagonal readout](calculations/pure-syk-diagonal.md) — phase perturbation, quadratic and quartic controls.

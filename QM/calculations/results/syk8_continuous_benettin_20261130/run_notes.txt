@@ -1,0 +1,25 @@
+Run from projects/chaos:
+  python calculations/code/syk8_continuous_benettin.py
+
+The script hash, package versions, parameters, thresholds, outputs and checks
+are in summary.json. Existing output directories are not overwritten.
+
+The Jordan-Wigner Majoranas have chi^2=I/2. Products of four distinct
+Majoranas are Hermitian, so the requested Hamiltonian has no extra i^2
+factor; adding it would reverse the sign of H and is not the stated model.
+The fixed rank-4 projectors are onto consecutive groups of four basis states.
+Generators have Frobenius norm one, and the perturbation itself is rescaled
+to HS norm one at each Benettin step, with its scalar norm tracked separately.
+The physical readout evolves both rho and its positive square root unitarily.
+Its finite-time rate is an endpoint ratio, not an asymptotic exponent.
+
+Repair: the first pilot run failed the invisible-tangent assertion before
+creating any output: the chosen |0><1|+|1><0| tangent connects opposite
+fermion-parity sectors, invisible to these parity-preserving H and projectors.
+The test was changed to |0><3|+|3><0|, which is invisible initially but has
+a nonzero readout at t=1. No results were overwritten.
+
+The time step convergence control uses exact matrix exponentials and an
+independent spectral evolution, rather than an explicit second-dt run.
+It validates selected shared times and underlying norm telescoping, not a
+continuous-time search for zero crossings or numerical quadrature convergence.

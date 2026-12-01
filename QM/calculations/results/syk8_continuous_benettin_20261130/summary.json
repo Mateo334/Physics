@@ -1,0 +1,81 @@
+{
+  "status": "final for specified finite instance; no asymptotic inference",
+  "command": "python calculations/code/syk8_continuous_benettin.py",
+  "script_sha256": "134afd881dd1346b0f254c79964df552880a30c21f66bda206b80c3d7bdf2cc8",
+  "seed": 20261130,
+  "epsilon": 1e-06,
+  "dt": 0.1,
+  "end": 20,
+  "generators": 20,
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.2.3",
+    "scipy": "1.15.1",
+    "matplotlib": "3.10.0"
+  },
+  "rate_definition": "log(||delta rho_cg(t)||_HS / ||delta rho_cg(0)||_HS)/t",
+  "t20_rates": [
+    0.00243702098504875,
+    -0.0016462336380638355,
+    -0.0178086990082058,
+    -0.03719514955001639,
+    0.02612973501870659,
+    -0.024327580756944897,
+    -0.20046567635487583,
+    0.014101700180445962,
+    -0.009070037479542763,
+    -0.0504709550917518,
+    -0.11893882254186719,
+    -0.007983039560992056,
+    -0.020774253365921164,
+    0.0042237637287795,
+    0.015040044279624746,
+    -0.01470689780050527,
+    -0.055143341380509935,
+    -0.014022402855491662,
+    0.0935356962474597,
+    -0.021739346567911613
+  ],
+  "t20_summary": {
+    "min": -0.20046567635487583,
+    "median": -0.014364650327998465,
+    "mean": -0.021941223775626743,
+    "max": 0.0935356962474597
+  },
+  "readout_ratio_t20_range": [
+    0.018145847594875343,
+    6.4929302098636015
+  ],
+  "checks": {
+    "clifford_max_frobenius": 8.881784197001252e-16,
+    "h_hermiticity_frobenius": 0.0,
+    "rho_min_eigenvalue_over_grid": 0.006249999999999024,
+    "min_q_over_grid": 0.07658595897073926,
+    "max_trace_error": 3.4692987371798303e-10,
+    "max_rho_hermiticity": 3.2070998100900647e-15,
+    "max_step_norm_drift": 2.220446049250313e-16,
+    "max_rescaled_vs_direct_norm_relative_error": 6.994405055138486e-15,
+    "max_direct_readout_error_over_initial_tangent_norm": 1.883322131085954e-15,
+    "tangent_derivative_error": 1.668619015793253e-10,
+    "readout_derivative_error": 2.675241216189465e-11,
+    "derivative_fd_step": 0.0001,
+    "finite_difference_max_relative_errors": {
+      "0.0001": 3.1863299978646696e-05,
+      "1e-05": 3.186322621270444e-06,
+      "1e-06": 3.186717944469482e-07,
+      "1e-07": 3.1654425551040004e-08
+    },
+    "invisible_initial_readout": 0.0,
+    "invisible_readout_at_1": 0.005694498690986963,
+    "minimum_sampled_readout": 2.697647911892343e-10,
+    "minimum_initial_readout": 2.206652411947971e-09
+  },
+  "thresholds": {
+    "clifford_and_hermiticity": 1e-12,
+    "trace": 1e-07,
+    "direct_readout": 1e-10,
+    "derivatives": 1e-08
+  },
+  "interval_convergence": "exact exp(-iH dt); direct spectral propagation checked at 5 times, equivalent to unrescaled arbitrary subdivision",
+  "zero_readout": "rates undefined if initial readout zero; intermediate zero gives log singularity; sampled grid positive does not rule out between-grid zeros"
+}

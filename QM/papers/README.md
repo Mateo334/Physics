@@ -1,9 +1,24 @@
 # Paper annotations
 
+## Majewski–Marciniak (2005): On quantum Lyapunov exponents
+- PDF: `majewski-marciniak-quantum-lyapunov-2005.pdf`; https://arxiv.org/abs/quant-ph/0510224.
+- Checked arXiv v1 §3.2–3.4, especially Eqs. (3.2)–(3.4), (3.9)–(3.10): compares horocyclic and translation-derivative exponent definitions; emphasizes that differentiating an observable orbit under a translation action is not automatically identical to varying an initial condition in the strict dynamical-map sense. Precise operational protocols matter.
+- The fixed-frame torus derivation rate is related to this prior literature, not presented as a new definition. See `../notes/open-problems/quantum-lyapunov-programme.md` for the separate mean-response bound.
+
+## Sapin–Jauslin–Weigert (2005): Quantum Anosov relations
+- PDF: `sapin-jauslin-weigert-quantum-anosov-2005.pdf`; https://arxiv.org/abs/quant-ph/0510211.
+- Checked arXiv v1 §2, definitions 1–2 and Eq. (2): directional upper exponents from Weyl-translation derivations and Heisenberg observables; §5.2, Theorem 3: a configurational quantum cat system with quantum Anosov directions. §3 treats a classically driven skew product in an enlarged Hilbert space; do not conflate that setting with a general autonomous finite-dimensional system.
+- This is direct precedent for derivation-based quantum Lyapunov notions. The distinct noncommutative-torus example and its domain/operational questions are in `../notes/open-problems/quantum-lyapunov-programme.md`; no novelty or general entropy theorem is claimed.
+
+## Young (2013): Mathematical theory of Lyapunov exponents
+- PDF: `young-mathematical-theory-lyapunov-exponents-2013.pdf`; https://cims.nyu.edu/~lsy/papers/theory-lyapunov-exponents.pdf; J. Phys. A 46, 254001, DOI 10.1088/1751-8113/46/25/254001.
+- Checked printed pp. 2–4 and 7–10: tangent growth along a trajectory; invariant measure and typicality; itinerary entropy; Ruelle inequality and Pesin equality under stated assumptions; and cancellation between locally expanding episodes. A saddle's invariant measure can have positive exponent but zero entropy (p. 7).
+- This is a classical review, not a quantum correspondence theorem. See `../notes/open-problems/quantum-lyapunov-programme.md` for implications and limitations.
+
 ## Soledad Gonzalo Cogno collection
-- Dedicated subfolder: [soledad_gonzalo_cogno/](soledad_gonzalo_cogno/README.md).
+- Dedicated subfolder: [neuroscience collection](../../neuroscience/papers/soledad_gonzalo_cogno/README.md).
 - Source-grounded summaries cover single-neuron dynamics, balanced visual networks, population codes, neural sequences and model uncertainty; reading/access status is recorded per paper.
-- Physicist-oriented introduction: `../latex/soledad_gonzalo_cogno_intro.tex` (standalone; not compile-tested).
+- Physicist-oriented introduction: `../../neuroscience/soledad_gonzalo_cogno_intro.tex` (standalone; not compile-tested).
 
 ## Gharibyan–Hanada–Swingle–Tezuka (2019): Quantum Lyapunov Spectrum
 - PDF: `Gharibyan_Hanada_Swingle_Tezuka_2019_Quantum_Lyapunov_spectrum_1809.01671v2.pdf`; https://arxiv.org/pdf/1809.01671v2; JHEP 04 (2019) 082, DOI 10.1007/JHEP04(2019)082.
@@ -63,3 +78,16 @@
 # Additional source checked 2026-11-25
 
 - `Wang_Wang_Wu_2020_Physical_Distance_Quantum_Chaos.pdf`: Zhenduo Wang, Yijie Wang and Biao Wu, *Genuine Quantum Chaos and Physical Distance Between Quantum States*, arXiv:2007.06244v2 (2020), journal reference Phys. Rev. E 103, 042209 (2021), DOI 10.1103/PhysRevE.103.042209. Source https://arxiv.org/pdf/2007.06244v2. Checked pp. 1–5: Wasserstein distances between probabilities in a physically metrized basis, explicitly a pseudometric on states (§II); proposed Lyapunov expression (§IV A) explicitly interpreted only before wavepacket spreading, not a strict infinite-time limit. Detailed assessment: `../notes/papers/wang-wang-wu-physical-distance.md`. Numerical sections not independently verified.
+## Battelli–Fečkan (2005): transverse cycles and homoclinic orbits
+
+- PDF: `battelli-feckan-heteroclinic-homoclinic-2005.pdf`; [open source](https://dml.cz/handle/10338.dmlcz/133114).
+- *From transverse heteroclinic cycles to transverse homoclinic orbits*, Mathematica Slovaca 55 (2005), 295–305.
+- Printed p. 298 (PDF p. 5), after Theorem 1, explicitly recalls the general diffeomorphism implication from transverse connections in both directions to transverse homoclinic intersections, via the inclination/λ-lemma. Their specialized Theorem 1 is not applied verbatim to the spin example.
+- Use and limitations: `../notes/theorems/coherent-reconstruction-chaos.md`. Download and targeted text extraction checked; no new numerical result.
+
+## Cesa–Martin–Struyve (2016): stationary Bohmian chaos
+
+- PDF: `cesa-martin-struyve-stationary-bohmian-chaos-2016.pdf`; [primary text](https://arxiv.org/html/1603.01387v2).
+- *Chaotic Bohmian trajectories for stationary states*, J. Phys. A 49, 395301 (2016), DOI 10.1088/1751-8113/49/39/395301.
+- Checked §§1, 2.1, Eqs. (1)–(2): guidance trajectories and the distinction from quantum-state chaos; §2.3: constants of motion; §4.1, Eqs. (30)–(32): stationary pure-state three-dimensional examples, with numerical chaos evidence not rerun here.
+- Prior art, not proof for our mixed, uniform-density finite-dimensional construction. The auxiliary-path and physical-tag distinctions are essential: `../notes/theorems/stationary-current-chaos.md`. No novelty or general ergodicity claim.

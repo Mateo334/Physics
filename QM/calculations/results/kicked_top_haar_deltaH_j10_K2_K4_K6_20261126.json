@@ -1,0 +1,45 @@
+{
+  "description": "Haar-random initial pure states, same 5000 vectors for all K",
+  "model": "j=10, d=21; U_K=exp(-i K Jz^2/(2j)) exp(-i pi Jy/2); psi(t=1.1)=exp(-i 0.1 pi Jy) U_K psi(0); H_R=pi Jy",
+  "seed": 20261126,
+  "samples": 5000,
+  "strengths": [
+    2,
+    4,
+    6
+  ],
+  "haar_mean_deltaH_squared_exact": 345.4361540381275,
+  "pairwise_ks_distance": {
+    "2,4": 0.0158,
+    "2,6": 0.0148,
+    "4,6": 0.0128
+  },
+  "statistics": {
+    "K2": {
+      "mean": 18.490197620123283,
+      "median": 18.49197239754058,
+      "q05": 15.568670045878086,
+      "q95": 21.402098678315266,
+      "mean_square": 345.04347052559365
+    },
+    "K4": {
+      "mean": 18.45946030863496,
+      "median": 18.46220335857732,
+      "q05": 15.502961535883687,
+      "q95": 21.428588220537872,
+      "mean_square": 343.9928042037754
+    },
+    "K6": {
+      "mean": 18.477878760054185,
+      "median": 18.460820453678018,
+      "q05": 15.647582004671133,
+      "q95": 21.41782597719062,
+      "mean_square": 344.5476662213463
+    }
+  },
+  "python": "3.11.9",
+  "numpy": "2.2.3",
+  "scipy": "1.15.1",
+  "script_sha256": "960a3d2f12c562e1c561a3d06cd6812cad63c79543db0b95c9478da36e55f6df",
+  "source_spin_sha256": "9cdaf9d05168182f05aec529da913a5c90b383ae3288dc029f45bcaf06c25e5c"
+}

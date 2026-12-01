@@ -1,0 +1,278 @@
+{
+  "status": "provisional pilot",
+  "seed": 20261126,
+  "rng": "numpy default_rng PCG64",
+  "command": "python calculations/code/check_obsen_random_start_alignment_20261126.py",
+  "m": 2,
+  "iterations_limit": 1000,
+  "projection_tol": 1e-10,
+  "residual_step": 0.03,
+  "improvement_threshold": 1e-12,
+  "python": "3.11.9",
+  "numpy": "2.2.3",
+  "scipy": "1.15.1",
+  "check_script_sha256": "b3532a0d5552e6fb6bea54472707b6f9c8603eec4a84112a3a8e68303728ffe5",
+  "optimizer_sha256": "794623379fb8587332f9da9f9c69ffe4cbf2d2af240a368b9c25cf6aedf6954b",
+  "results": [
+    {
+      "d": 2,
+      "start_rate": 0.05183172421005813,
+      "coefficient": 1.3254868387693945,
+      "exact_coefficient": 1.3254868386983634,
+      "gap": -7.103118093709782e-11,
+      "p_star": 0.9167782798004823,
+      "selected_outcome": 1,
+      "effect_frobenius_distance": 2.7693019977654457e-07,
+      "pair_frobenius_distance": 3.9163844435468e-07,
+      "effect_overlap": 0.999999999998338,
+      "projected_gradient_residual": 1.504873536497569e-06,
+      "min_effect_eigenvalue": -4.5137532600492136e-11,
+      "completeness_error": 0.0,
+      "status": "no improving step",
+      "iterations": 22,
+      "effect_blocks_real": [
+        [
+          [
+            0.0832217805232968,
+            -0.27621715329079477
+          ],
+          [
+            -0.27621715329079477,
+            0.9167782195234645
+          ]
+        ],
+        [
+          [
+            0.9167782194767032,
+            0.27621715329079477
+          ],
+          [
+            0.27621715329079477,
+            0.08322178047653554
+          ]
+        ]
+      ],
+      "effect_blocks_imag": [
+        [
+          [
+            0.0,
+            -1.6255280455115776e-07
+          ],
+          [
+            1.6255280455115776e-07,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            1.6255280455115776e-07
+          ],
+          [
+            -1.6255280455115776e-07,
+            0.0
+          ]
+        ]
+      ],
+      "complement_weights": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "d": 2,
+      "start_rate": 0.4984367084522975,
+      "coefficient": 1.3254868387694405,
+      "exact_coefficient": 1.3254868386983634,
+      "gap": -7.10771441703173e-11,
+      "p_star": 0.9167782798004823,
+      "selected_outcome": 1,
+      "effect_frobenius_distance": 2.5719421979649514e-07,
+      "pair_frobenius_distance": 3.637275538001702e-07,
+      "effect_overlap": 0.999999999998343,
+      "projected_gradient_residual": 1.3976066578019234e-06,
+      "min_effect_eigenvalue": -4.5137976689701986e-11,
+      "completeness_error": 0.0,
+      "status": "no improving step",
+      "iterations": 19,
+      "effect_blocks_real": [
+        [
+          [
+            0.08322181756231868,
+            -0.27621720917822734
+          ],
+          [
+            -0.27621720917822734,
+            0.9167781824844431
+          ]
+        ],
+        [
+          [
+            0.9167781824376813,
+            0.27621720917822734
+          ],
+          [
+            0.27621720917822734,
+            0.08322181751555688
+          ]
+        ]
+      ],
+      "effect_blocks_imag": [
+        [
+          [
+            0.0,
+            -4.4901041228075323e-08
+          ],
+          [
+            4.4901041228075323e-08,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            4.4901041228075323e-08
+          ],
+          [
+            -4.4901041228075323e-08,
+            0.0
+          ]
+        ]
+      ],
+      "complement_weights": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "d": 21,
+      "start_rate": -1.004303360705982,
+      "coefficient": 3.546043547106258,
+      "exact_coefficient": 3.546043546988445,
+      "gap": -1.178133146595428e-10,
+      "p_star": 0.7456296371824902,
+      "selected_outcome": 0,
+      "effect_frobenius_distance": 3.0176095613935693e-07,
+      "pair_frobenius_distance": 4.2675443676695125e-07,
+      "effect_overlap": 0.9999999999961857,
+      "projected_gradient_residual": 1.7493607159722433e-06,
+      "min_effect_eigenvalue": -4.2843673053738485e-11,
+      "completeness_error": 0.0,
+      "status": "no improving step",
+      "iterations": 26,
+      "effect_blocks_real": [
+        [
+          [
+            0.7456298228950273,
+            0.43550659020575744
+          ],
+          [
+            0.43550659020575744,
+            0.2543701770583602
+          ]
+        ],
+        [
+          [
+            0.2543701771049727,
+            -0.43550659020575744
+          ],
+          [
+            -0.43550659020575744,
+            0.7456298229416398
+          ]
+        ]
+      ],
+      "effect_blocks_imag": [
+        [
+          [
+            0.0,
+            7.922314229436465e-09
+          ],
+          [
+            -7.922314229436465e-09,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            -7.922314229436465e-09
+          ],
+          [
+            7.922314229436465e-09,
+            0.0
+          ]
+        ]
+      ],
+      "complement_weights": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "d": 21,
+      "start_rate": -0.17280037447646146,
+      "coefficient": 3.546043547106045,
+      "exact_coefficient": 3.546043546988445,
+      "gap": -1.1760015183881478e-10,
+      "p_star": 0.7456296371824902,
+      "selected_outcome": 1,
+      "effect_frobenius_distance": 3.700228197682438e-07,
+      "pair_frobenius_distance": 5.232912901037858e-07,
+      "effect_overlap": 0.9999999999961631,
+      "projected_gradient_residual": 2.145089860410152e-06,
+      "min_effect_eigenvalue": -4.284383958719218e-11,
+      "completeness_error": 0.0,
+      "status": "no improving step",
+      "iterations": 29,
+      "effect_blocks_real": [
+        [
+          [
+            0.25437013493508315,
+            -0.4355065664215396
+          ],
+          [
+            -0.4355065664215396,
+            0.7456298651115293
+          ]
+        ],
+        [
+          [
+            0.7456298650649169,
+            0.4355065664215396
+          ],
+          [
+            0.4355065664215396,
+            0.25437013488847066
+          ]
+        ]
+      ],
+      "effect_blocks_imag": [
+        [
+          [
+            0.0,
+            -6.439487426661388e-10
+          ],
+          [
+            6.439487426661388e-10,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            6.439487426661388e-10
+          ],
+          [
+            -6.439487426661388e-10,
+            0.0
+          ]
+        ]
+      ],
+      "complement_weights": [
+        1.0,
+        0.0
+      ]
+    }
+  ]
+}
