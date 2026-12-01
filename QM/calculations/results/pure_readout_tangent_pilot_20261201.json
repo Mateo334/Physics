@@ -1,0 +1,1144 @@
+{
+  "status": "provisional finite-time pilot, not asymptotic",
+  "command": "python calculations/code/pure_readout_tangent_pilot_20261201.py",
+  "sha256": "f87b96e97d2b15b22dd40ac06349e13b902931187bc55ef127ade78ac1d4e073",
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.2.3",
+    "scipy": "1.15.1"
+  },
+  "parameters": {
+    "seed": 20261201,
+    "theta": 1.3353248352586276,
+    "phi": 0.3529855185040639,
+    "j": [
+      10,
+      30,
+      80
+    ],
+    "k": [
+      0,
+      6
+    ],
+    "steps": 12,
+    "fd_epsilon": 1e-06,
+    "check_tolerance": 2e-07,
+    "rank_absolute_tolerance": 1e-10
+  },
+  "method": "Six fixed effects (I +/- J_a/j)/6, with calibrated classical response (1 +/- x_a)/6. Initial tangent coordinates theta and sin(theta)*phi. J_n is 6x2 probability Jacobian; initial thin QR J_0=Q_0 R_0. Singular values of J_n R_0^-1; QR transport R_n R_(n-1)^-1 telescopes. Identical construction for classical map. Single uninterrupted unitary evolution; finite differences propagate independently.",
+  "checks": {
+    "fd": 5.626983046180811e-10,
+    "qr": 9.930136612989092e-16,
+    "norm": 1.0880185641326534e-14,
+    "trace_derivative": 5.123377700828417e-14,
+    "unitarity": 6.513675292740398e-14
+  },
+  "blind_control_initial_jz_pvm_rank": 1,
+  "results": {
+    "j10_k0": [
+      {
+        "n": 0,
+        "quantum_sv": [
+          1.0,
+          1.0
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 2.5995975878821176e-16
+      },
+      {
+        "n": 1,
+        "quantum_sv": [
+          1.0000000000000004,
+          0.9999999999999996
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 2.1438403057009287e-16
+      },
+      {
+        "n": 2,
+        "quantum_sv": [
+          1.0000000000000007,
+          0.9999999999999998
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 4.789847645020972e-16
+      },
+      {
+        "n": 3,
+        "quantum_sv": [
+          1.000000000000001,
+          0.9999999999999998
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 4.426265162169226e-16
+      },
+      {
+        "n": 4,
+        "quantum_sv": [
+          1.0000000000000018,
+          0.9999999999999993
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 7.542756410186808e-16
+      },
+      {
+        "n": 5,
+        "quantum_sv": [
+          1.0000000000000022,
+          0.9999999999999993
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 7.934648693043614e-16
+      },
+      {
+        "n": 6,
+        "quantum_sv": [
+          1.0000000000000029,
+          0.9999999999999993
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 8.683482346486609e-16
+      },
+      {
+        "n": 7,
+        "quantum_sv": [
+          1.0000000000000024,
+          0.9999999999999991
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 8.370377822471992e-16
+      },
+      {
+        "n": 8,
+        "quantum_sv": [
+          1.0000000000000033,
+          0.9999999999999993
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 1.2138020195227346e-15
+      },
+      {
+        "n": 9,
+        "quantum_sv": [
+          1.000000000000004,
+          0.9999999999999993
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 1.2000525625895343e-15
+      },
+      {
+        "n": 10,
+        "quantum_sv": [
+          1.0000000000000042,
+          0.9999999999999989
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 1.3933112786034451e-15
+      },
+      {
+        "n": 11,
+        "quantum_sv": [
+          1.0000000000000042,
+          0.9999999999999991
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 1.3082725063389794e-15
+      },
+      {
+        "n": 12,
+        "quantum_sv": [
+          1.0000000000000056,
+          0.9999999999999984
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 1.5677610801051698e-15
+      }
+    ],
+    "j10_k6": [
+      {
+        "n": 0,
+        "quantum_sv": [
+          1.0,
+          1.0
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 2.5995975878821176e-16
+      },
+      {
+        "n": 1,
+        "quantum_sv": [
+          1.2846997843308066,
+          0.4746425967927044
+        ],
+        "classical_sv": [
+          1.6213664765575893,
+          0.6167637079330479
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.02555138341664822
+      },
+      {
+        "n": 2,
+        "quantum_sv": [
+          2.0237550116831087,
+          0.7369202311466757
+        ],
+        "classical_sv": [
+          8.776417319142379,
+          0.11394171033992255
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.17904670222031605
+      },
+      {
+        "n": 3,
+        "quantum_sv": [
+          1.4637273274281386,
+          0.19916859039094442
+        ],
+        "classical_sv": [
+          9.107823751042968,
+          0.10979571271188554
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.18076153284377308
+      },
+      {
+        "n": 4,
+        "quantum_sv": [
+          0.6333127298213473,
+          0.41744165304699454
+        ],
+        "classical_sv": [
+          2.429716509291,
+          0.41157064874692
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.22090618110625368
+      },
+      {
+        "n": 5,
+        "quantum_sv": [
+          0.546667955271241,
+          0.12555587672386767
+        ],
+        "classical_sv": [
+          1.9670337478428601,
+          0.5083796864678325
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.22388402849451108
+      },
+      {
+        "n": 6,
+        "quantum_sv": [
+          1.3467424112767412,
+          0.36941274748062114
+        ],
+        "classical_sv": [
+          7.789843725639392,
+          0.1283722800123208
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.25556250165711647
+      },
+      {
+        "n": 7,
+        "quantum_sv": [
+          1.3058969750556653,
+          0.37676806033922905
+        ],
+        "classical_sv": [
+          41.06495550650629,
+          0.024351664032403658
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.2316807603339305
+      },
+      {
+        "n": 8,
+        "quantum_sv": [
+          1.1250663522889326,
+          0.5627959402176494
+        ],
+        "classical_sv": [
+          138.81182408537327,
+          0.007203997257348296
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.23914352666624678
+      },
+      {
+        "n": 9,
+        "quantum_sv": [
+          1.1446140889583514,
+          0.5197254007448422
+        ],
+        "classical_sv": [
+          222.06884401737,
+          0.00450310805383564
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.27132942995894116
+      },
+      {
+        "n": 10,
+        "quantum_sv": [
+          1.0634676829505365,
+          0.14446575138882156
+        ],
+        "classical_sv": [
+          1297.6215505568728,
+          0.0007706407153712951
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.2831327815505341
+      },
+      {
+        "n": 11,
+        "quantum_sv": [
+          0.9070406758669799,
+          0.5402299991051247
+        ],
+        "classical_sv": [
+          3463.8204830622744,
+          0.00028869856423295386
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.2836483753355187
+      },
+      {
+        "n": 12,
+        "quantum_sv": [
+          1.0295096230382645,
+          0.4677957043961194
+        ],
+        "classical_sv": [
+          12269.878046521448,
+          8.150040239857915e-05
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.21890066298841662
+      }
+    ],
+    "j30_k0": [
+      {
+        "n": 0,
+        "quantum_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 1.2936199464062934e-16
+      },
+      {
+        "n": 1,
+        "quantum_sv": [
+          1.0000000000000013,
+          1.0000000000000009
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 1.8088599778815462e-16
+      },
+      {
+        "n": 2,
+        "quantum_sv": [
+          1.0000000000000004,
+          0.9999999999999999
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 2.691897363525767e-16
+      },
+      {
+        "n": 3,
+        "quantum_sv": [
+          1.0000000000000018,
+          1.0000000000000004
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 2.2785049717608346e-16
+      },
+      {
+        "n": 4,
+        "quantum_sv": [
+          1.0000000000000029,
+          1.0000000000000018
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 8.245485757422283e-16
+      },
+      {
+        "n": 5,
+        "quantum_sv": [
+          1.0000000000000042,
+          1.0000000000000029
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 1.061266620950265e-15
+      },
+      {
+        "n": 6,
+        "quantum_sv": [
+          1.0000000000000038,
+          1.0000000000000016
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 5.931130932667741e-16
+      },
+      {
+        "n": 7,
+        "quantum_sv": [
+          1.0000000000000049,
+          1.0000000000000022
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 1.1677150339985193e-15
+      },
+      {
+        "n": 8,
+        "quantum_sv": [
+          1.0000000000000064,
+          1.0000000000000029
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 1.6965852786257111e-15
+      },
+      {
+        "n": 9,
+        "quantum_sv": [
+          1.0000000000000078,
+          1.0000000000000036
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 2.0871455823143775e-15
+      },
+      {
+        "n": 10,
+        "quantum_sv": [
+          1.0000000000000062,
+          1.0000000000000018
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 1.7151599723105817e-15
+      },
+      {
+        "n": 11,
+        "quantum_sv": [
+          1.0000000000000073,
+          1.0000000000000036
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 2.06301437820154e-15
+      },
+      {
+        "n": 12,
+        "quantum_sv": [
+          1.0000000000000093,
+          1.0000000000000049
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 2.67337097421361e-15
+      }
+    ],
+    "j30_k6": [
+      {
+        "n": 0,
+        "quantum_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 1.2936199464062934e-16
+      },
+      {
+        "n": 1,
+        "quantum_sv": [
+          1.4991267374072683,
+          0.5609488740252867
+        ],
+        "classical_sv": [
+          1.6213664765575893,
+          0.6167637079330479
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.009508155200156977
+      },
+      {
+        "n": 2,
+        "quantum_sv": [
+          4.6574431222092665,
+          0.8393397785614226
+        ],
+        "classical_sv": [
+          8.776417319142379,
+          0.11394171033992255
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.10322032896046897
+      },
+      {
+        "n": 3,
+        "quantum_sv": [
+          2.4160688906121472,
+          0.2781442246918254
+        ],
+        "classical_sv": [
+          9.107823751042968,
+          0.10979571271188554
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.10649539306039026
+      },
+      {
+        "n": 4,
+        "quantum_sv": [
+          1.0461975031143995,
+          0.2691601692452269
+        ],
+        "classical_sv": [
+          2.429716509291,
+          0.41157064874692
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.19454727259495375
+      },
+      {
+        "n": 5,
+        "quantum_sv": [
+          0.7016877263238143,
+          0.28548511416647543
+        ],
+        "classical_sv": [
+          1.9670337478428601,
+          0.5083796864678325
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.19975043383960958
+      },
+      {
+        "n": 6,
+        "quantum_sv": [
+          1.0458587513713669,
+          0.2568609068376141
+        ],
+        "classical_sv": [
+          7.789843725639392,
+          0.1283722800123208
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.23911347729013263
+      },
+      {
+        "n": 7,
+        "quantum_sv": [
+          1.013854332320733,
+          0.24172810944630194
+        ],
+        "classical_sv": [
+          41.06495550650629,
+          0.024351664032403658
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.2506732577900668
+      },
+      {
+        "n": 8,
+        "quantum_sv": [
+          0.8136706959785703,
+          0.22986211819988236
+        ],
+        "classical_sv": [
+          138.81182408537327,
+          0.007203997257348296
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.27063858392260143
+      },
+      {
+        "n": 9,
+        "quantum_sv": [
+          1.3617998481146343,
+          1.1411539747025043
+        ],
+        "classical_sv": [
+          222.06884401737,
+          0.00450310805383564
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.24809192090136928
+      },
+      {
+        "n": 10,
+        "quantum_sv": [
+          1.121512816638372,
+          0.8921130871506315
+        ],
+        "classical_sv": [
+          1297.6215505568728,
+          0.0007706407153712951
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.26661897828264924
+      },
+      {
+        "n": 11,
+        "quantum_sv": [
+          0.8403841947457129,
+          0.5130047741678029
+        ],
+        "classical_sv": [
+          3463.8204830622744,
+          0.00028869856423295386
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.2579221138945789
+      },
+      {
+        "n": 12,
+        "quantum_sv": [
+          1.0363157399486564,
+          0.16391050563814646
+        ],
+        "classical_sv": [
+          12269.878046521448,
+          8.150040239857915e-05
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.24049593673498426
+      }
+    ],
+    "j80_k0": [
+      {
+        "n": 0,
+        "quantum_sv": [
+          1.0,
+          1.0
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 1.0005024227161092e-15
+      },
+      {
+        "n": 1,
+        "quantum_sv": [
+          0.9999999999999989,
+          0.9999999999999947
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 2.6948023297739525e-16
+      },
+      {
+        "n": 2,
+        "quantum_sv": [
+          0.9999999999999982,
+          0.9999999999999953
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 2.0590663458558624e-16
+      },
+      {
+        "n": 3,
+        "quantum_sv": [
+          0.9999999999999957,
+          0.9999999999999944
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 8.59751075984102e-16
+      },
+      {
+        "n": 4,
+        "quantum_sv": [
+          0.9999999999999972,
+          0.9999999999999957
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 6.189463218474314e-16
+      },
+      {
+        "n": 5,
+        "quantum_sv": [
+          0.9999999999999949,
+          0.9999999999999927
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 1.894152816802008e-15
+      },
+      {
+        "n": 6,
+        "quantum_sv": [
+          0.9999999999999937,
+          0.9999999999999923
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 1.6028403721459263e-15
+      },
+      {
+        "n": 7,
+        "quantum_sv": [
+          0.9999999999999931,
+          0.9999999999999907
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 2.617426409173678e-15
+      },
+      {
+        "n": 8,
+        "quantum_sv": [
+          0.9999999999999929,
+          0.9999999999999903
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 2.3032346325069823e-15
+      },
+      {
+        "n": 9,
+        "quantum_sv": [
+          0.9999999999999909,
+          0.9999999999999892
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 3.4825108451173897e-15
+      },
+      {
+        "n": 10,
+        "quantum_sv": [
+          0.9999999999999915,
+          0.9999999999999887
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 3.32452139494009e-15
+      },
+      {
+        "n": 11,
+        "quantum_sv": [
+          0.9999999999999891,
+          0.9999999999999871
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 4.388350175685226e-15
+      },
+      {
+        "n": 12,
+        "quantum_sv": [
+          0.9999999999999895,
+          0.9999999999999869
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 4.101878653241528e-15
+      }
+    ],
+    "j80_k6": [
+      {
+        "n": 0,
+        "quantum_sv": [
+          1.0,
+          1.0
+        ],
+        "classical_sv": [
+          1.0,
+          0.9999999999999999
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 1.0005024227161092e-15
+      },
+      {
+        "n": 1,
+        "quantum_sv": [
+          1.574362569035746,
+          0.5948540947112642
+        ],
+        "classical_sv": [
+          1.6213664765575893,
+          0.6167637079330479
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.003690436210230949
+      },
+      {
+        "n": 2,
+        "quantum_sv": [
+          6.8038033651155425,
+          0.5395798989530054
+        ],
+        "classical_sv": [
+          8.776417319142379,
+          0.11394171033992255
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.04960777715996341
+      },
+      {
+        "n": 3,
+        "quantum_sv": [
+          2.70332923467152,
+          0.48486617901407525
+        ],
+        "classical_sv": [
+          9.107823751042968,
+          0.10979571271188554
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.054063301155013524
+      },
+      {
+        "n": 4,
+        "quantum_sv": [
+          2.2996472252691764,
+          0.703800281651657
+        ],
+        "classical_sv": [
+          2.429716509291,
+          0.41157064874692
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.16602165322914184
+      },
+      {
+        "n": 5,
+        "quantum_sv": [
+          1.242840947089652,
+          0.5046762614866682
+        ],
+        "classical_sv": [
+          1.9670337478428601,
+          0.5083796864678325
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.16981226766511145
+      },
+      {
+        "n": 6,
+        "quantum_sv": [
+          1.1018199675543754,
+          0.4489081499489817
+        ],
+        "classical_sv": [
+          7.789843725639392,
+          0.1283722800123208
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.19545739881640653
+      },
+      {
+        "n": 7,
+        "quantum_sv": [
+          0.6957130601960364,
+          0.13748665792521095
+        ],
+        "classical_sv": [
+          41.06495550650629,
+          0.024351664032403658
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.24138177992342857
+      },
+      {
+        "n": 8,
+        "quantum_sv": [
+          1.0015503092729643,
+          0.6493466086173056
+        ],
+        "classical_sv": [
+          138.81182408537327,
+          0.007203997257348296
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.2551640517980057
+      },
+      {
+        "n": 9,
+        "quantum_sv": [
+          1.1942778455524345,
+          0.2605753488699591
+        ],
+        "classical_sv": [
+          222.06884401737,
+          0.00450310805383564
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.24301522457778893
+      },
+      {
+        "n": 10,
+        "quantum_sv": [
+          0.8609863094678585,
+          0.3051404797829936
+        ],
+        "classical_sv": [
+          1297.6215505568728,
+          0.0007706407153712951
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.24636432440382372
+      },
+      {
+        "n": 11,
+        "quantum_sv": [
+          0.7908354297057157,
+          0.22707309653741647
+        ],
+        "classical_sv": [
+          3463.8204830622744,
+          0.00028869856423295386
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.24298237409090664
+      },
+      {
+        "n": 12,
+        "quantum_sv": [
+          0.7687371168516208,
+          0.5195474959229557
+        ],
+        "classical_sv": [
+          12269.878046521448,
+          8.150040239857915e-05
+        ],
+        "quantum_rank": 2,
+        "classical_rank": 2,
+        "probability_mismatch_l2": 0.22826942680523346
+      }
+    ]
+  },
+  "limitations": "One seeded coherent state, one smooth six-outcome detector, no ensemble, no scaling or asymptotic claim. Classical k=6 is a chaotic-regime parameter, not proof this orbit is chaotic. QR transitions require full rank; Jz PVM counterexample fails at initialization."
+}

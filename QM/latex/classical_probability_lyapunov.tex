@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\title{Probability-response growth and classical Lyapunov exponents}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Classical probability response}
+Let $M$ be a finite-dimensional Riemannian phase space, and let
+$\phi^t$ be a differentiable flow. A fixed differentiable readout
+$p:M\to\mathbb R^m$ assigns probabilities $p_i(x)\geq 0$ with
+$\sum_i p_i(x)=1$. For an initial point $x_0$ and tangent
+$v_0\in T_{x_0}M$, define
+\begin{align}
+ x_t&=\phi^t(x_0),&
+ v_t&=D\phi^t(x_0)v_0,\\
+ \delta p(t)&=Dp(x_t)v_t.
+\end{align}
+Thus the probability perturbation is the derivative with respect to the
+initial condition of the evolved probabilities. The full phase-space
+point and tangent are retained; the probabilities need not evolve
+autonomously.
+
+In local coordinates, if $\dot x=F(x)$, then
+\begin{align}
+ \dot v^a&=\partial_b F^a(x)v^b,\\
+ \dot p_i&=\partial_a p_i(x)F^a(x),\\
+ \delta\dot p_i
+ &=\left(
+   \partial_b\partial_a p_i(x)F^a(x)
+   +\partial_a p_i(x)\partial_b F^a(x)
+  \right)v^b.
+\end{align}
+The last line is the variation of $\dot p_i$, not in general a
+closed equation in $\delta p$.
+
+\section{Finite-time growth}
+For one direction with $\delta p(0)\ne0$, its probability-response rate is
+\begin{equation}
+ \gamma_p(t;v_0)=\frac1t
+ \log\frac{\|Dp(x_t)D\phi^t(x_0)v_0\|}
+ {\|Dp(x_0)v_0\|}.
+\end{equation}
+This is a directional rate; it need not equal a singular-value
+finite-time exponent for an arbitrary chosen direction.
+
+For $k$ initial tangents $v_1,\ldots,v_k$, let $V_0$ be the map
+whose columns are these tangents, and set
+\begin{equation}
+ P_t=Dp(x_t)D\phi^t(x_0)V_0.
+\end{equation}
+Assume $P_0$ has full column rank and take its thin QR factorization
+$P_0=Q_0R_0$. The initially probability-normalized response is
+$P_tR_0^{-1}$, and its finite-time singular-value rates are
+\begin{equation}
+ \gamma_i^{(p)}(t)=\frac1t
+ \log\sigma_i(P_tR_0^{-1}).
+\end{equation}
+Zero singular values correspond to loss of readout resolution and
+give rate $-\infty$. If $P_0$ is rank deficient, this calibration is
+not defined for the selected frame.
+
+For comparison, when $k=\dim M$ and $V_0$ is an orthonormal basis,
+the standard finite-time Lyapunov exponents are
+\begin{equation}
+ \lambda_i(t)=\frac1t
+ \log\sigma_i\!\left(D\phi^t(x_0)\right),
+\end{equation}
+where singular values use the Riemannian metrics at the initial and
+final points. For discrete dynamics replace $\phi^t$ by $f^n$ and
+divide by $n$ or by elapsed physical time.
+
+\section{When the two constructions agree}
+Suppose that along the trajectory the readout differential satisfies
+\begin{equation}
+ \langle Dp(x)v,Dp(x)w\rangle_{\mathbb R^m}
+ =c^2\langle v,w\rangle_x
+\end{equation}
+for all tangent vectors, with the same constant $c>0$ at the initial
+and final points. Then $Dp$ preserves tangent geometry up to a common
+constant. For a full orthonormal initial frame,
+\begin{equation}
+ \sigma_i(P_tR_0^{-1})
+ =\sigma_i\!\left(D\phi^t(x_0)\right),
+ \qquad
+ \gamma_i^{(p)}(t)=\lambda_i(t).
+\end{equation}
+Indeed, $P_0^TP_0=c^2I$ and $R_0=cO$ for an orthogonal matrix
+$O$, while $P_t^TP_t=c^2V_0^*(D\phi^t)^*D\phi^tV_0$.
+With a restricted initial frame, the same statement applies to the
+restriction of the tangent map to its span.
+
+More generally, an injective readout defines the pullback metric
+$g_x^{(p)}(v,w)=\langle Dp(x)v,Dp(x)w\rangle$. Probability
+rates are tangent-map rates measured in this metric, not necessarily
+in the originally chosen phase-space metric. If the readout is blind
+to a tangent direction, this pullback is only a seminorm.
+
+\section{Example: spin-sphere readout}
+For a classical unit spin $x=(x_1,x_2,x_3)\in S^2$, take six
+probabilities
+\begin{equation}
+ p_{a,\pm}(x)=\frac{1\pm x_a}{6},
+ \qquad a=1,2,3.
+\end{equation}
+They are nonnegative and sum to one. For every tangent vector $v$,
+\begin{equation}
+ \|Dp(x)v\|^2
+ =\sum_{a,\pm}\left(\frac{\pm v_a}{6}\right)^2
+ =\frac{\|v\|^2}{18}.
+\end{equation}
+With the sphere's induced Euclidean metric, the condition above holds
+with $c=1/\sqrt{18}$. Therefore, for any differentiable spin
+dynamics and any finite time, the calibrated classical probability
+response has exactly the standard tangent-map singular values.
+This statement is classical: it does not by itself establish
+convergence of a quantum probability response to the classical one.
+
+\section{QR implementation}
+Let $V_0R_0^{-1}$ be the initially normalized full tangent frame.
+At each step propagate the \emph{full} frame with the classical
+tangent map, take a thin QR factorization of its probability
+responses, and multiply the full propagated frame by the inverse
+triangular factor. If all required response matrices have full column
+rank, the time-ordered product of these triangular factors has the
+same singular values as the direct calibrated response. Sums of
+logarithms of individual QR diagonal entries give frame-dependent
+Gram--Schmidt rates; at finite time they are not generally the
+singular-value rates above.
+\end{document}
