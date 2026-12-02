@@ -1,6 +1,6 @@
 # Research navigation
 
-Start each QM conversation with [quick context](QUICK_CONTEXT.md), then select the task-relevant note below; consult [current context](RESEARCH_CONTEXT.md) for additional scope/status. Expand only for missing evidence. Do not preload catalogs, notebook, archive, PDFs or arrays, or reread unchanged context.
+Start each QM conversation with [quick context](QUICK_CONTEXT.md), then select the task-relevant note below; consult [current context](RESEARCH_CONTEXT.md) for additional scope/status. Expand only for missing evidence. Do not preload catalogs, notebook, PDFs or arrays, or reread unchanged context.
 
 ## Current question: closed finite-dimensional quantum Lyapunov dynamics
 - [Decision ledger](open-problems/quantum-lyapunov-programme.md) — latest exact finite-time paired-rate goal, operational construction versus intrinsic no-go, open alternative objects; earlier failures retained.
@@ -23,4 +23,3 @@ Start each QM conversation with [quick context](QUICK_CONTEXT.md), then select t
 ## Sources, deliverables and workspace
 - [Papers](../papers/README.md) — source annotations; [LaTeX](../latex/README.md) — originals versus generated deliverables and compile status.
 - [Workspace operations](workspace-operations.md) — GitHub sync and technical history; pre-move root paths are historical.
-- [Reorganization record](archive/2026-11-25-README.md) — preserved originals, integrity baseline and cleanup checks.

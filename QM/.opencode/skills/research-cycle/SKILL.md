@@ -1,6 +1,6 @@
 ---
 name: research-cycle
-description: Screen new quantum-research proposals, plan decisive tests, and resume or checkpoint substantial investigations without repeating rejected ideas.
+description: Screen new quantum research proposals, plan decisive tests, and resume or checkpoint substantial investigations without repeating rejected ideas.
 ---
 
 # Evidence-first research cycle
@@ -61,7 +61,7 @@ the user requests a survey. State what either outcome would and would not settle
 
 ## 4. Leave a restart point, not another transcript
 
-Only quantum-research updates canonical notes. At a substantial stopping point,
+The shared research agent owns canonical notes; delegates edit only when assigned. At a substantial stopping point,
 update the existing topic note, retaining evidence and correcting superseded claims.
 Reuse its decision/next-step section; add a short checkpoint only if needed:
 

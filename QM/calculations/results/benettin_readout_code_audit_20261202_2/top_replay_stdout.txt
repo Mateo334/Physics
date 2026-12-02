@@ -1,0 +1,60 @@
+{
+  "kick_100": {
+    "0": [
+      -6.256106743762757e-15,
+      -5.273559366969494e-16,
+      -7.214367991892345e-16,
+      3.018141292443488e-15
+    ],
+    "3": [
+      -0.004200892145964731,
+      0.003010194873700936,
+      0.0029775726092533153,
+      0.008877097888750952
+    ],
+    "6": [
+      -0.003799952121308155,
+      0.0023030871465543118,
+      0.0026075162545129657,
+      0.0090922710538884
+    ]
+  },
+  "checks": {
+    "0": {
+      "max_log_telescope_error": 8.881784197001252e-14,
+      "max_physical_norm_relative_drift": 2.5091040356528538e-14,
+      "max_post_rescale_error": 2.4424906541753444e-15,
+      "max_state_trace_error": 4.1249582162093666e-15,
+      "max_state_hermiticity_error": 3.4655858877525664e-15,
+      "max_root_square_error": 1.0727164850150843e-14,
+      "min_state_eigenvalue": 0.004761904761903505,
+      "min_probability": 0.01428571428583602,
+      "min_visibility": 0.007859498623440493,
+      "max_four_kick_revival_log_error": 6.256106743762757e-13
+    },
+    "3": {
+      "max_log_telescope_error": 4.529709940470639e-14,
+      "max_physical_norm_relative_drift": 1.27675647831893e-14,
+      "max_post_rescale_error": 6.661338147750939e-16,
+      "max_state_trace_error": 5.774640817774498e-15,
+      "max_state_hermiticity_error": 3.4453046587869916e-15,
+      "max_root_square_error": 7.354508223331927e-15,
+      "min_state_eigenvalue": 0.004761904761903745,
+      "min_probability": 0.014285714285836061,
+      "min_visibility": 0.007859498623440493,
+      "max_four_kick_revival_log_error": 0.0
+    },
+    "6": {
+      "max_log_telescope_error": 2.398081733190338e-14,
+      "max_physical_norm_relative_drift": 2.0650148258027912e-14,
+      "max_post_rescale_error": 5.551115123125783e-16,
+      "max_state_trace_error": 1.863327192410671e-15,
+      "max_state_hermiticity_error": 3.700048825988253e-15,
+      "max_root_square_error": 5.54925386355189e-15,
+      "min_state_eigenvalue": 0.004761904761903487,
+      "min_probability": 0.014285714285836065,
+      "min_visibility": 0.00785949862344049,
+      "max_four_kick_revival_log_error": 0.0
+    }
+  }
+}

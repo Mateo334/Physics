@@ -8,7 +8,8 @@
 - Never expose or commit secrets.
 - Stay in the workspace; edit only assigned files. Preserve manuscripts/data;
   ask before destructive operations.
-- Only quantum-research maintains canonical notes and indexes.
+- The shared research agent maintains canonical notes and indexes; delegates edit
+  them only when explicitly assigned.
 
 ## Context
 
@@ -17,7 +18,8 @@ re-read it when its contents may have changed. For research, follow notes/INDEX.
 to the relevant topic note; use RESEARCH_CONTEXT.md for additional scope/status.
 Delegates use supplied context first. Read more only for missing assumptions/evidence;
 reuse unchanged context. Search CATALOG.md headings before reading sections.
-Prefer local sources; go online as needed. archive/ is history.
+Prefer local sources; go online as needed. Keep useful history in canonical notes;
+use Git for superseded versions rather than creating archive copies.
 Request bounded tool output: paths/sections or summaries, not full files/logs.
 Report new findings, not repeated background; retain necessary evidence and caveats.
 

@@ -13,4 +13,14 @@
 - No convincing sustained exponential growth in tested windows. For kappa=6, the 0–20 Hessian log-fit rate is 0.00769781 per kick, with R²=0.0144230: not a Lyapunov exponent. This does not refute classical chaos or exclude other parameter regimes.
 - [Proved bound; numerically evaluated value] Common-instrument full-history relative entropy is bounded by the initial quantum relative entropy, here 0.04460888859994434 nats. This does not automatically bound its initial-state Hessian or predict saturation. Repeated weak measurements were not simulated.
 
-See [full historical details](../archive/kicked-top-frechet-history.md) for formulas, convergence tables, fit windows, tolerances and limitations; [theorem note](../theorems/fixed-povm-relative-entropy-derivative.md) for the analytic statements.
+See [reproducibility details](kicked-top-frechet-reproducibility.md) for formulas, convergence tables, fit windows, tolerances and limitations; [theorem note](../theorems/fixed-povm-relative-entropy-derivative.md) for the analytic statements.
+
+## Measurement protocols and uncomputed alternative
+- [Proved] A common instrument's nested full-record KL divergence is nondecreasing and bounded by the initial quantum relative entropy. Separate final-only experiments can oscillate: there is generally no classical channel from one time's outcome distribution to the next. Full-history observational entropy instead decreases under refinement; final-only and discarded-history entropy are different protocols.
+- [Obstruction for rank-one Jz records] After a shared first outcome, both preparations have the same conditional state; subsequent outcomes add no history KL distinguishability.
+- [Proposed, not simulated in the recorded work] A weak alternative uses the effects and Kraus operators below, with suggested η=0.2. It generally retains preparation dependence after conditioning. The November 15 handoff's pending final-only entropy plots were subsequently completed; see [entropy calculations](kicked-top-simple-povms-lyapunov.md). That completion is not a weak-history simulation.
+
+```latex
+E_m=\eta|m\rangle\langle m|+(1-\eta)I/d,
+\qquad K_m=\sqrt{E_m}.
+```

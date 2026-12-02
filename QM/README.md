@@ -15,7 +15,7 @@ Choose a topic in the [calculation guide](calculations/README.md), then inspect 
 The previously advertised `kicked_top_simple.py` and `kicked_top_random_pvms.py` are absent from this checkout (2026-11-25). Their [historical results and prerequisites](notes/calculations/kicked-top-simple-povms-lyapunov.md#run-and-find-results) remain documented; recover verified originals before rerunning.
 
 ## OpenCode
-Run `opencode` from the workspace root and select `quantum-research`. Shared rules and `.opencode/` configuration are at the workspace root. A configured model is required; downloading papers requires network access. Review research output before incorporating it into the thesis.
+Run `opencode` from `QM/` or the repository root and select `Wallace's worst nightmare`. The shared agent and default configuration live at the repository root in `.opencode/agents/research.md` and `opencode.json`; QM-specific instructions are in `QM/AGENTS.md`. A configured model is required; downloading papers requires network access. Review research output before incorporating it into the thesis.
 
 ### Research workflow
 - [Research cycle](.opencode/skills/research-cycle/SKILL.md) loads for substantial investigations, proposals and restarts, not every question. It screens notebook overlap, fixes the scientific question, tries a decisive small test, then checkpoints in the existing topic note.

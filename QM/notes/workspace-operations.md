@@ -16,12 +16,9 @@ with shared OpenCode configuration at the repository root. The earlier
 
 ## Technical history
 - [Working LaTeX terminal workaround](opencode-latex-fix.md): user-confirmed Unicode-cell renderer fix; restoring the old cache backup or refreshing/reinstalling the cache can remove it. Graphical rendering remained affected by the legacy API.
-- Full plugin versions, diagnostic paths, temporary instrumentation, failure causes, test scope and superseded statuses are preserved verbatim in [pre-cleanup context](archive/2026-11-25-notes-RESEARCH_CONTEXT.md#opencode-plugins-verified-2026-11-22). These are historical checkpoints, not current verification or authorization to modify external files.
+- The 2026-11-22 plugin-list check covered DCP 3.2.1, Plannotator 0.29.2, notifier 1.1.3, LaTeX 0.2.0 and ponytail 5.3.3 on OpenCode 2.3.2; it did not functionally verify compression, browser interaction or alerts. The failing `@p4r4d0xb0x/opencode-dcp` fork raised `Schema.isStartsWith is not a function`; the exact dependency-resolution mismatch was not established. These versions are historical observations, not current pins. The actionable rendering diagnosis and test scope are in the linked LaTeX fix.
 - `opencode.cmd` avoids the blocked PowerShell shim. No service restart was needed for configuration changes; the terminal workaround required reopening the client.
 - Compiler checks on 2026-11-25 found neither pdflatex nor tectonic. Prior standalone TeX is not compile-tested.
-
-## Preservation
-See [cleanup record](archive/2026-11-25-README.md). Its 11 files were flattened into `notes/archive/` with a `2026-11-25-` prefix; former subdirectory separators became hyphens. Their contents remain unchanged, so their internal paths describe the original layout, not active navigation. Do not routinely read them or repeat already resolved diagnostic steps.
 
 ## Workflow audit — 2026-11-25
 - Preserved primary `quantum-research` plus programmer/skeptic/writer, scientific validation requirements, result statuses and standalone TeX default. Shortened primary/writer prompts; bounded delegation now uses supplied context first and returns evidence/paths rather than repeated background or full artifacts.

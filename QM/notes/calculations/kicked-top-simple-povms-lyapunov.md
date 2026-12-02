@@ -20,4 +20,4 @@ No stable linear-regime quantum rate, quantum Pesin equality, j-scaling or full 
 
 Recorded checks cover coherent states, unitarity, measurement partitions, probabilities/entropy bounds, affine-fit toys, classical Jacobian and sphere-map checks, averaging and regression agreement. Figures were visually inspected. The shortened POVM LaTeX was not compile-tested.
 
-Read [the detailed historical record](../archive/kicked-top-simple-povms-lyapunov-history.md) for tables, tolerances, source locations, environment and update chronology; [source note](../papers/observational-entropy-kicked-top.md) for the paper conventions.
+Read [reproducibility details](kicked-top-simple-povms-lyapunov-reproducibility.md) for tables, tolerances, source locations, environment and update chronology; [source note](../papers/observational-entropy-kicked-top.md) for the paper conventions.

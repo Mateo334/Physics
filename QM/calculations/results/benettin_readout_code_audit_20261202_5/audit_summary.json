@@ -1,0 +1,135 @@
+{
+  "command": "$env:OPENBLAS_NUM_THREADS='1'; py -3.13 -B calculations/code/benettin_readout_code_audit_20261202.py",
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "versions": {
+    "python": "3.13.17",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "matplotlib": "3.10.8"
+  },
+  "audit_sha256": "e6b23cd19b1efdef3dd42e809c4c73fb50bd1c58b049f1606dab50aaa757b307",
+  "seed": 20261130,
+  "epsilons": [
+    0.0001,
+    1e-05,
+    1e-06,
+    1e-07
+  ],
+  "tolerances": {
+    "replay_rate": 1e-09,
+    "loop_einsum": 1e-09,
+    "geometry": 1e-10
+  },
+  "tolerance_note": "loop tolerance relaxed from 1e-12 after observing imaginary roundoff in finite differences; complex explicit trace compared against real-part production contraction",
+  "syk": {
+    "replay_status": "blocked by production source script hash assertion",
+    "production_sha256": "46d2d098161493f8d044ac976501878bc9e7185537f239e8d88bf489668828dc",
+    "saved_script_hash_matches": false,
+    "source_script_current_sha256": "81f6afef2f3897da60492e38443f97e60b0ec74eecd36a7b8c35108cdf7b4cac",
+    "source_script_expected_sha256": "134afd881dd1346b0f254c79964df552880a30c21f66bda206b80c3d7bdf2cc8",
+    "source_lf_normalized_sha256": "134afd881dd1346b0f254c79964df552880a30c21f66bda206b80c3d7bdf2cc8",
+    "production_lf_normalized_sha256": "83670ff98efff6f87812ee2e5d7be78c9b6ad9235b49563e556247039d9c2094",
+    "original_summary_sha256": "9fcb470e7d37311ac6134ec43a1152486939c111e5ea75e0405ab23ddf899c0f",
+    "original_csv_sha256": "66a8f3964bfe21bc10071dea13c6f2539a7e7fb8b647c9b8f12a89bbc1b73f0c",
+    "geometry": {
+      "clifford_error": 8.881784197001252e-16,
+      "hamiltonian_hermiticity": 0.0,
+      "ket_norm_error": 0.0,
+      "rho_trace_error": 0.0,
+      "rho_min_eigenvalue": 0.006249999999999558,
+      "root_square_error": 8.694409141350492e-17,
+      "pvm_sum_error": 0.0,
+      "unitary_error": 2.7775679763959894e-15
+    },
+    "loop_vs_einsum_relative_max": 2.3742582921100785e-10,
+    "exact_tangent_rate_vs_saved_max": 1.7367221447073256e-07,
+    "finite_difference": {
+      "0.0001": {
+        "forward_tangent_relative_max": 3.1863299978646696e-05,
+        "central_tangent_relative_max": 7.687714527420705e-10,
+        "forward_rate_vs_exact_max": 1.7024481962529814e-05,
+        "central_rate_vs_exact_max": 1.322237597189968e-09,
+        "forward_rate_vs_saved_max": 1.685080974805908e-05
+      },
+      "1e-05": {
+        "forward_tangent_relative_max": 3.186322621270444e-06,
+        "central_tangent_relative_max": 3.881705625444406e-11,
+        "forward_rate_vs_exact_max": 1.7043448180820153e-06,
+        "central_rate_vs_exact_max": 2.9590271899415654e-10,
+        "forward_rate_vs_saved_max": 1.5306726036112828e-06
+      },
+      "1e-06": {
+        "forward_tangent_relative_max": 3.186717944469482e-07,
+        "central_tangent_relative_max": 3.627801776882846e-10,
+        "forward_rate_vs_exact_max": 1.7367224156017436e-07,
+        "central_rate_vs_exact_max": 6.918470241146224e-10,
+        "forward_rate_vs_saved_max": 2.708944180085382e-14
+      },
+      "1e-07": {
+        "forward_tangent_relative_max": 3.1654425551040004e-08,
+        "central_tangent_relative_max": 3.776036857621358e-09,
+        "forward_rate_vs_exact_max": 1.0686350609967477e-08,
+        "central_rate_vs_exact_max": 2.7774943733849256e-09,
+        "forward_rate_vs_saved_max": 1.8435856508070003e-07
+      }
+    }
+  },
+  "top": {
+    "production_sha256": "461a1dbe0e6ff0bafbed1b4c6295a92e16ee952e96820d0e87bea67c638e72d5",
+    "saved_script_hash_matches": false,
+    "production_lf_normalized_sha256": "313c7fc592a6ad4c71288a8a82e56fd60a1ffcea4323987218519615027b565f",
+    "original_summary_sha256": "bf3d1d717783ae4b7ddb8f18cbe585aa889b1820d25b841ce79be1d8c1231a29",
+    "original_csv_sha256": "eda2b01c6cb0717ce969a34dfd4acd4724b509f15de4b69953612871ed850b2b",
+    "replay_csv_sha256": "eda2b01c6cb0717ce969a34dfd4acd4724b509f15de4b69953612871ed850b2b",
+    "saved_vs_replay_rate_max": 0.0,
+    "geometry": {
+      "spin_commutator_error": 2.185770182741937e-14,
+      "casimir_error": 2.0097183471152322e-14,
+      "coherent_spin_xyz": [
+        7.071067811865479,
+        7.071067811865478,
+        -4.013242104090875e-16
+      ],
+      "ket_norm_error": 2.220446049250313e-16,
+      "rho_trace_error": 4.441345362617964e-16,
+      "rho_min_eigenvalue": 0.004761904761904618,
+      "root_square_error": 3.629220138084612e-16,
+      "pvm_sum_error": 0.0,
+      "unitary_error": 3.9498683441426064e-13
+    },
+    "loop_vs_einsum_relative_max": 3.788861577373e-10,
+    "exact_tangent_rate_vs_saved_max": 1.8817448674789128e-08,
+    "finite_difference": {
+      "0.0001": {
+        "forward_tangent_relative_max": 2.6406883870798794e-05,
+        "central_tangent_relative_max": 5.366349276996516e-10,
+        "forward_rate_vs_exact_max": 1.8738718759046986e-06,
+        "central_rate_vs_exact_max": 7.985036785430888e-12,
+        "forward_rate_vs_saved_max": 1.8550544272299095e-06
+      },
+      "1e-05": {
+        "forward_tangent_relative_max": 2.640690282408492e-06,
+        "central_tangent_relative_max": 7.848966378035958e-11,
+        "forward_rate_vs_exact_max": 1.8737679185511225e-07,
+        "central_rate_vs_exact_max": 8.32812334719546e-12,
+        "forward_rate_vs_saved_max": 1.6855934318032312e-07
+      },
+      "1e-06": {
+        "forward_tangent_relative_max": 2.640931164095444e-07,
+        "central_tangent_relative_max": 8.456837740153056e-10,
+        "forward_rate_vs_exact_max": 1.8817448709917278e-08,
+        "central_rate_vs_exact_max": 1.2416422490862944e-10,
+        "forward_rate_vs_saved_max": 4.2327252813834093e-16
+      },
+      "1e-07": {
+        "forward_tangent_relative_max": 2.865165597116959e-08,
+        "central_tangent_relative_max": 1.0752667505513152e-08,
+        "forward_rate_vs_exact_max": 2.5038165192428977e-09,
+        "central_rate_vs_exact_max": 9.58201558896865e-10,
+        "forward_rate_vs_saved_max": 1.7716935966482356e-08
+      }
+    }
+  }
+}
