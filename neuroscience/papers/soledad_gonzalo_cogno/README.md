@@ -3,7 +3,7 @@
 The author is **Soledad Gonzalo Cogno**, computational neuroscientist at NTNU. This folder supports the user's requested concise introduction for a theoretical physicist.
 
 ## Start here
-- Standalone introduction: [`../../latex/soledad_gonzalo_cogno_intro.tex`](../../latex/soledad_gonzalo_cogno_intro.tex).
+- Standalone introduction: [`../../soledad_gonzalo_cogno_intro.tex`](../../soledad_gonzalo_cogno_intro.tex).
 - Publication-list source, checked 2026-11-24: https://gonzalocognolab.com/publications/
 - Completed 2026-11-25: eight listed works covered from accessible full texts (including the short 2015 conference abstract and the 2026 preprint); the ninth, the 2013 AIP contribution, is metadata-only and explicitly not summarized scientifically. Preprint/final versions are not counted twice.
 - Summaries distinguish full-text reading, abstract-only checks, and inaccessible PDFs. Author-listed does not imply peer-reviewed: the 2026 recurrent-network work is a preprint.

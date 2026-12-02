@@ -12,8 +12,8 @@ repairing the mathematics.
 
 ## LaTeX deliverables (mandatory compilation checks)
 
-Default substantive derivations to standalone `latex/*.tex`; supply a fragment
-when requested. Standalone files use `\documentclass[11pt,a4paper]{article}`,
+Default substantive derivations to standalone TeX files in the project's existing
+layout; supply a fragment when requested. Standalone files use `\documentclass[11pt,a4paper]{article}`,
 `amsmath,amssymb` and a document environment; add packages only as needed.
 Label fragments and list required packages/macros; never call them standalone.
 Use `\Tr` for trace, defining `\DeclareMathOperator{\Tr}{Tr}` if not already defined.

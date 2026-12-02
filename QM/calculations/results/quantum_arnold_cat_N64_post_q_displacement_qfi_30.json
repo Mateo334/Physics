@@ -1,0 +1,37 @@
+{
+  "N": 64,
+  "hbar": 0.0024867959858108648,
+  "classical_map": [
+    [
+      2,
+      1
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "initial_center": [
+    0.25,
+    0.25
+  ],
+  "parameter": "q-displacement delta applied after n iterations",
+  "family": "rho_n(delta)=exp(-i delta P/hbar)rho_n exp(i delta P/hbar)",
+  "momentum_branch": "P|m>=(m/N)|m>, m=0,...,63, G=P/hbar=2*pi*m",
+  "qfi_at_selected_iterations": {
+    "0": 804.2477193452942,
+    "1": 1608.4954386379395,
+    "2": 15512.22614646711,
+    "3": 52609.38062885415,
+    "5": 53930.72438581,
+    "10": 55995.07283634407,
+    "20": 53868.93043310181,
+    "30": 53961.368037406355
+  },
+  "qfi_max": 67495.49969599818,
+  "qfi_min": 804.2477193452942,
+  "max_norm_error": 6.661338147750939e-15,
+  "single_site_translation_error": 2.780582690908292e-16,
+  "initial_fidelity_qfi_relative_error": 3.0137146709819705e-08,
+  "warning": "Post-evolution displacement; torus momentum branch affects continuous-parameter QFI; not time-translation or POVM Fisher information."
+}

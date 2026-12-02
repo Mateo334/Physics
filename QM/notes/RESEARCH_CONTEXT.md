@@ -23,4 +23,4 @@ Original notebook: `latex/Matejs_notes.tex`, containing two concatenated documen
 ## Retrieval and operations
 Start with [INDEX](INDEX.md), then only the relevant note. Full inventories: `notes/CATALOG.md`, `calculations/CATALOG.md`. Preserve original paths for papers, code, data and manuscripts. Read archives only for historical specifics.
 No pdflatex/tectonic was found on 2026-11-25; generated TeX must not be called compile-tested. Do not restore deliberately removed material to `latex/fixed_povm_relative_entropy_derivative.tex`.
-GitHub: `Mateo334/Physics`, branch `main`, workspace maps to `QM/`; use `github-sync` for bulk push/pull. No research-context or checkpoint-note loading required.
+GitHub: `Mateo334/Physics`, branch `main`; the repository root contains `QM/`, `neuroscience/`, `math/` and shared configuration. Use the shared `github-sync` skill for repository-wide bulk push/pull. No research-context or checkpoint-note loading required.

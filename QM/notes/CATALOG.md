@@ -25,7 +25,7 @@ The full pre-cleanup index is retained here. Start with `INDEX.md`; use this cat
 
 ## Literature
 - [Wang–Wang–Wu physical distance](papers/wang-wang-wu-physical-distance.md) — Wasserstein basis probabilities; pseudometric and explicit finite-time interpretation of a formally asymptotic exponent.
-- [Soledad Gonzalo Cogno reading collection](../papers/soledad_gonzalo_cogno/README.md) — computational-neuroscience papers, source annotations and a concise physicist-oriented standalone [LaTeX introduction](../latex/soledad_gonzalo_cogno_intro.tex); access limitations recorded, not compile-tested.
+- [Soledad Gonzalo Cogno reading collection](../../neuroscience/papers/soledad_gonzalo_cogno/README.md) — computational-neuroscience papers, source annotations and a concise physicist-oriented standalone [LaTeX introduction](../../neuroscience/soledad_gonzalo_cogno_intro.tex); access limitations recorded, not compile-tested.
 - [Geometric quantum mechanics sources](papers/quantum-geometric-mechanics-sources.md) — Ashtekar–Schilling and Hackl et al.; projective Killing flow, variational projection, verified pages and conventions.
 - [Quantum tangent-response sources](papers/quantum-tangent-response-sources.md) — commutator Gram spectrum, OTOC averaging, Moyal derivatives and Goldfriend–Kurchan distinctions; source-check/search ledger.
 - [Deffner: information production and quantum speed limits](papers/deffner-information-production-speed-limit.md) — precise link to our sharp pure-state OE rate, trace-norm/QFI speed and integrated fixed-POVM bound; finite-time rate conventions and Wasserstein-formula caveat.
