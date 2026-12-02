@@ -12,8 +12,9 @@
 
 ## Context
 
-Answer self-contained questions directly, without tools unless verification needs them.
-Research: notes/INDEX.md → topic note; RESEARCH_CONTEXT.md only for missing scope/status.
+At the start of every QM conversation, read `notes/QUICK_CONTEXT.md` before answering;
+re-read it when its contents may have changed. For research, follow notes/INDEX.md
+to the relevant topic note; use RESEARCH_CONTEXT.md for additional scope/status.
 Delegates use supplied context first. Read more only for missing assumptions/evidence;
 reuse unchanged context. Search CATALOG.md headings before reading sections.
 Prefer local sources; go online as needed. archive/ is history.
