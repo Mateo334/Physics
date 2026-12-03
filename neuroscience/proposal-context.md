@@ -19,6 +19,8 @@ For discrete position bins, posterior entropy is minus the sum of probability ti
 
 [Heuristic] Candidate question: **Does uncertainty appear in the shape of the population representation, in its temporal fluctuations, or both, and which predicts behavior?** A possible starting model is a stochastic recurrent network representing a spatial variable. No implementation or computation performed.
 
+A generic dissipative rate RNN is not symplectic/Hamiltonian; ring-like population trajectories alone do not imply symplectic geometry. Such structure requires an explicitly suitable model and verified assumptions, not an inference from observed sequences.
+
 ## Literature discussed and evidence limits
 
 - **Schuecker, Goedeke & Helias (2018), Optimal Sequence Memory in Driven Random Networks**, PRX 8, 041029. https://doi.org/10.1103/PhysRevX.8.041029
@@ -34,3 +36,12 @@ For discrete position bins, posterior entropy is minus the sum of probability ti
 ## Current status
 
 Proposal direction remains exploratory. No new scientific result, proof, simulation, biological measurement or validated project novelty is claimed. The next discriminating input is the user's intended biological uncertainty measurement; do not silently substitute generic activity variability for it.
+
+## Proposal fit check (2026-12-03)
+
+- **Objective/scope:** identify defensible, lab-aligned open questions for a sub-one-page pre-interview PhD proposal, without asserting a fixed PhD plan. User wants to know which questions the lab could plausibly address.
+- [From source] Lab homepage https://gonzalocognolab.com/ (read 2026-12-03), sections “Linking connectivity and dynamics in heterogeneous circuits,” “Ultraslow periodic sequences and oscillations,” and “Methods”: explicitly asks how connectivity shapes ordered/disordered responses, how sequences reshape across circuits/functions, and how flexible population codes arise; explicitly says current emphasis is whether ultraslow oscillations/sequences occur in **free foraging and sleep**. Describes rate/spiking models, data analysis and experiment-guiding hypotheses. This is evidence of thematic fit, not access to a particular dataset or a commitment to test an applicant's hypothesis.
+- [From source] Nature 2024 Discussion and 2026 Braun preprint (local detailed annotation: `papers/soledad_gonzalo_cogno/sequences.md`, especially lines 82–86, 169–177): MEC sequences observed during wheel/immobility; generating circuit, timescale and functional role not established. Braun trains recurrent models and tests perturbations **in simulation**, including a recording-trained network that may stop progressing after perturbation; it does not perturb living MEC. Plausible proposal direction: **whether sequence organization and perturbation susceptibility change with behavioral state (exploration vs sleep/immobility)**. Controls must distinguish genuine periodic ordered sequences from slow state modulation, locomotion and phase-extraction artifacts; data availability for sleep/free-foraging is unconfirmed.
+- [Heuristic] Alternate targeted question: which recurrent-network features generate robust sequences versus stationary or disordered activity across input/state changes? Test in rate/spiking models with prescribed input changes; compare sequence persistence, phase drift and recovery after perturbation, and benchmark against published MEC phenomenology. Mechanism is not established by matching unperturbed trajectories; experimental perturbations are not guaranteed.
+- [Unresolved] A proposal **about represented uncertainty** needs an uncertainty manipulation and an independent readout (e.g. ambiguous evidence with decisions/behavior), not merely trial-to-trial MEC variability or sequence irregularity. The public lab description does not confirm such a task/dataset. Avoid making this the default proposal until user or PI identifies one.
+- **Checkpoint:** most directly supported immediate proposal is state dependence of ultraslow sequences, phrased as hypothesis and feasible analysis/model plan rather than promised discovery. Next discriminating input: exact invitation/advertisement and any dataset/task Soledad mentioned, plus user's preference between sequence dynamics and uncertainty coding. No novelty search beyond lab homepage and already annotated local papers, no dataset check, no new computation.
