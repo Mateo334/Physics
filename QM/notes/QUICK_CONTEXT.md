@@ -1,7 +1,7 @@
-# QM quick context — read at the start of every QM conversation
+# Lyapunov programme overview — on demand only
 
 - **plyap / plyaps** = the user's shorthand for **probabilistic Lyapunov exponent(s)**: a classical–quantum probability-readout sensitivity construction, not a typo for ordinary Lyapunov exponents. Classical readouts use a Markov kernel; quantum readouts use POVM probabilities. The full underlying state and its tangent remain available; readout closure is not required. A POVM alone does not specify post-measurement dynamics. See [plyap context](theorems/observable-sensitivity-closed-dynamics.md#classical-gaussian-coordinate-readout--2026-12-01).
-- **Current priority:** an exactly closed finite-dimensional quantum system with a physically calibrated, finite-time paired Lyapunov spectrum and a stated exponential window; analytical investigation, not reliant on specific models or simulations. A precise no-go is acceptable. Final-only measurements on independent copies are permitted; conditioning, backaction-generated dynamics, nonlinear QM and semiclassical approximation are not substitutes.
+- **Programme target:** see [scope and priority](RESEARCH_CONTEXT.md#scope-and-priority). This is not a request to resume shelved work.
 - **Do not conflate** detector-dependent finite-time visibility gain with intrinsic chaos, or assume classical and quantum probability-tangent growth agree. Preserve the finite-time question rather than replacing it with an asymptotic zero-rate result.
 - **Quick route checks — why they did not solve the target:**
   - Unitary state tangents preserve invariant norms; this is a fixed-system obstruction, not a universal quantum-chaos no-go. Nonlinearity or noninvertibility alone does not fix it.

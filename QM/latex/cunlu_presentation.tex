@@ -1,0 +1,122 @@
+\documentclass[11pt,a4paper]{beamer}
+\usepackage{amsmath,amssymb}
+\DeclareMathOperator{\Tr}{Tr}
+\title{Quantum chaos: Dynamical entropy and Lyapunov exponents}
+\author{}
+\date{}
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Motivation: Classical Lyapunov exponents}
+  Classical trajectories and their perturbations form a coupled system:
+  \[
+    \dot z=J\nabla H(z),\qquad
+    \dot{\delta z}=JD^2H(z(t))\delta z.
+  \]
+  For closed quantum dynamics, the actual state tangent satisfies
+  \[
+    \dot\rho=-i[H,\rho],\qquad
+    \dot{\delta\rho}=-i[H,\delta\rho].
+  \]
+  \begin{itemize}
+    \item The Benettin algorithm: from classical to quantum
+    \item Quantum norms are unitarily invariant
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Resolving the Hamiltonian equations}
+  \textbf{Probabilistic Lyapunov exponents.}
+  Instead of studying the unitary evolution, study observables such as
+  probabilities obtained using the pinching map:
+  \[
+    \dot{\tau}(t)=-iF([H,\rho(t)]),\qquad
+    \dot{\delta\tau}(t)=-iF([H,\delta\rho(t)]),
+  \]
+  where $F(\rho)=\rho_{\text{diag}}$.
+
+  \medskip
+  \textbf{Petz-recovered coarse-grained state.}
+  Use the following map to reconstruct a perturbed state from its
+  probabilities, using the reference (unperturbed) state:
+  \[
+    \rho_{\rm cg}
+      =\sum_{i:q_i>0}\frac{p_i}{q_i}
+        \sqrt{\rho}\Pi_i\sqrt{\rho},
+  \]
+  where $p_i$ are the perturbed probabilities,
+  $q_i=\Tr(\Pi_i\rho)$, and $p_i=0$ whenever $q_i=0$.
+\end{frame}
+
+\begin{frame}{Generating history-effect cones}
+  For a finite-dimensional system with time evolution $U$, choose Kraus
+  operators $X_i$ with $\sum_i X_i^\dagger X_i=I$. Let
+  \[
+    K_{\mathbf i}=U^{N-1}X_{i_N}U^\dagger
+      \cdots U^\dagger X_{i_1},\qquad
+    \Pi_{\mathbf i}=K_{\mathbf i}^\dagger K_{\mathbf i}.
+  \]
+  \textbf{Result.} One specific history is such that, for every state
+  $\rho$ and $\epsilon>0$, all sufficiently large $N$ admit
+  \footnote{For IC POVMs this is a known result for at most $d^2$ steps.}
+  \[
+    \left\|\rho-\sum_{\mathbf i}c_{\mathbf i}\Pi_{\mathbf i}\right\|
+    <\epsilon,\qquad c_{\mathbf i}\geq 0.
+  \]
+  This sequence converges exponentially fast.
+  % Check the precise hypotheses, quantifiers and IC-POVM footnote.
+\end{frame}
+
+\begin{frame}{Rate of observational entropy}
+  Fix a POVM $E_i$, with nonzero $V_i=\Tr E_i$, and set
+  $p_i(t)=\Tr(E_i\rho_t)$. Observational entropy is defined as
+  \[
+    S_{\rm obs}(\rho)=-\sum_i p_i\log\frac{p_i}{V_i}.
+  \]
+  Along $\dot\rho=-i[H,\rho]$, the rate of observational entropy is
+  \[
+    \frac{dS_{\rm obs}}{dt}
+      =i\sum_i\Tr(E_i[H,\rho_t])
+        \log\frac{p_i(t)}{V_i}.
+  \]
+  Here the displayed derivative assumes $p_i(t)>0$ for all $i$.
+
+  \textbf{Result:}
+  \[
+    \max\bigg(\frac{dS_{\rm obs}}{dt}\bigg)\propto\Delta H.
+  \]
+  % Specify the optimization, definition of Delta H and assumptions.
+  % Add the reference connecting observational entropy rate and
+  % Lyapunov exponents.
+\end{frame}
+
+\begin{frame}{Invariant area / parallelogram}
+\small
+Parametrize the density matrix as
+\[
+  \rho=\rho_0+\sum_i\lambda_iX_i\geq 0,
+\]
+where $\rho_0$ is a stationary state and $X_i$ are traceless Hermitian
+operators. Consider the parallelepiped
+\[
+  \Omega=\left\{
+    \rho=\rho_0+\sum_i\lambda_iX_i:
+    \vec{\lambda}\in[0,r_1]\times\cdots\times[0,r_n]
+  \right\},
+\]
+assuming all points in $\Omega$ are positive. If the span of the
+generators is invariant, they evolve according to
+\[
+  -i[H,X_i]=\sum_j A_{ij}X_j,
+  \qquad G_{ij}=\Tr(X_iX_j).
+\]
+Here $A$ depends on the basis and $G$ is its Gram matrix. We obtain
+\[
+  AG+GA^T=0,
+\]
+corresponding to an orthogonal evolution in the Hilbert--Schmidt geometry.
+\end{frame}
+
+\end{document}

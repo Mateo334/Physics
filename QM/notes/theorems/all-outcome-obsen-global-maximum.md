@@ -18,6 +18,10 @@ For one fixed finite-dimensional Hamiltonian, ordered energies `E_1<=...<=E_d`, 
 
 For a general pure preparation `psi=sum_n c_n |E_n>`, `DeltaH²=sum_{n<m}|c_n|²|c_m|²(E_n-E_m)²`. It depends on the state's spectral weights, not only on an unfolded nearest-neighbor spacing distribution; even for a fixed spectrum an eigenstate has zero rate, while a balanced superposition of extreme levels attains `C_d(E_d-E_1)/(2 hbar)`. A universal state- and measurement-independent relation to level repulsion therefore does not follow. A useful further test would have to fix a physically motivated preparation/readout family *before* comparing dynamical and spectral ensembles; the present optimized instantaneous rate does not establish such a connection.
 
+## Directional interpretation [Candidate proof]
+
+For any unit horizontal u at ψ (FS real inner product Re⟨u|w⟩), freeze the binary analyzer ζ=√a ψ−√(1−a)u at a=p*. Then dp₁[w]=−2√(a(1−a)) Re⟨u|w⟩, so dS[w]=C_d Re⟨u|w⟩ and classical FI on w is 4(Re⟨u|w⟩)². Time velocity corresponds to u=−iη. Every horizontal w is a possible unitary velocity (generator iℏ(|w⟩⟨ψ|−|ψ⟩⟨w|)), hence the all-outcome bound gives max dS[w]=C_d||w||. All maximizing differentials for nonzero w coincide by real Cauchy–Schwarz, not necessarily the POVMs. Reoptimizing on transported initial tangents therefore gives no stretching under common U. Fixed initial optimizer instead reads a projection. For L=ln(d−1), x=2p*−1 solves x(L+2atanh x)=2, hence x=2/L+O(L⁻³), C_d=L+2/L+O(L⁻³), not L+o(1/L).
+
 ## Global certificate, not a merging assumption
 
 Normalize speed to one, so dotrho=-X, X=|0><1|+|1><0|. For every PSD effect set a=E00, b=Re E01, c=E11, V=Tr E. The rate is the sum of f(E)=2b ln(a/V), with zero-probability contributions defined by the actual zero derivative.

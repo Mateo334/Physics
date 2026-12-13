@@ -1,0 +1,1991 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{physics}
+\usepackage{hyperref}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{verbatim}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\definecolor{gold}{RGB}{212,175,55}
+\usepackage{derivative}
+\newcommand{\x}{$(X,T,\mu) $ }
+\newcommand{\afl}{h_{\text{AFL}}}
+\newcommand{\diag}{h_{\text{DIAG}}}
+\newcommand{\rafl}{\rho_{\text{AFL}}}
+\newcommand{\rdiag}{\rho_{\text{DIAG}}}
+\newcommand{\qx}{$(\mathcal{A},\Theta,\omega) $ }
+\newcommand{\sigsub}{$\sigma-$algebra}
+\title{Overview - diploma}
+\date{March 2026}
+
+\begin{document}
+\tableofcontents
+\section{Classical overview}
+Sections 1 and 2 are a very simplified recap of the facts known. Calculations start at section 3. Also section 4 is more less a recap. 
+\subsection{Definitions, notation}
+\x is a triplet, for which
+
+\begin{itemize}
+    \item X is a measurable space with a $\sigma$-algebra of measurable sets 
+    \item T is measurable, which means $A\in\Sigma \implies T^{-1}(A)\in \Sigma$ 
+    \item X is endowed with a T-invariant, positive normalized measure $\mu$, such that $\mu(X) = 1$ and $\mu\circ T^{-1} = \mu$
+\end{itemize}
+\subsubsection{Partitions}
+\begin{itemize}
+    \item A finite measurable partition P of \x is any collection of measurable subsets $P_i\subseteq X, i\in I_P$, $I_P$ an index set of finite cardinality, such that $P_i\cap P_j = \emptyset$ for $i\neq j$ and $\bigcup_{i\in I_P}P_i = X$. $P_j$ are called atoms. 
+    \item A partition P is finer than partition Q if the atoms of Q are unions of atoms of P: $Q_j = \bigcup_{i\in I_j\subseteq I_P}P_i $ for all $j\in I_Q$
+    \item Given P,Q, the partition $P\vee Q = \{P_i \cap Q_j\}$ is the coarsest refinement of P and Q
+\end{itemize}
+
+Next, we have partitions of P, which are defined by
+\begin{equation}
+    P\vee Q = \{A\cap B| A\in P , B\in Q\}
+\end{equation}
+And the partitions at successive times are given by
+\begin{equation}
+    P^{n} = \bigvee_{j=0}^{n-1}T^{-j}(P) = P\vee T^{-1}(P)\vee...\vee T^{1-n}(P)
+\end{equation}
+\subsubsection{Lyapunov exponents}
+Classical Lyapunov exponents are given by
+\begin{equation}
+    \lambda = \lim_{t\to \infty}\frac{1}{t}\log{\left|\left|\frac{D\phi^t(x)\delta x(0)}{\delta x(0)}\right|\right|},
+\end{equation}
+where $\delta x(0)$ is a small perturbation, $\phi^t(x)$ is the flow and the evolution is given by $\delta x(t)=  D\phi^t\delta x(0)$. \\
+\subsubsection{Borel sets}
+We define them through the $\sigma$-algebra, which is a collection of subsets of a topological space $\displaystyle X$ that contains both the empty set and the entire set $\displaystyle X$, and is closed under countable union and complement. \\
+Then we can define Borel algebra to be the smallest one containing all open sets of
+$\displaystyle X$.\\
+\subsubsection{CPTP maps}
+A CPTP map C describes a deterministic quantum evolution, which has the
+following properties:
+\begin{itemize}
+    \item Linear: $C(p_1\rho_1 +p_2\rho_2) = p_1C(\rho_1)+p_2C(\rho_2)$. (Note that $p_1$ and $p_2$ are arbitrary complex scalars, and $\rho_1$, $\rho_2$ any operators, but in this notation we imply that they can be probabilities and density matrices respectively)
+    \item Trace preserving (to preserve total probability = 1): $\Tr C(\rho) = \Tr(\rho)$.
+    \item Positive (to map density matrices to density matrices): If $\rho \geq 0$, then $C(\rho) \geq 0$.
+    \item Completely positive: For every ancillary system B and any positive operator $R_{AB}$ defined on the system $A\otimes B$, applying $C$ on system $A$ and identity map on $B$ preserves positivity $(C\otimes I_B) (R_{AB}) \geq0$
+\end{itemize}
+CPTP map - quantum operation or quantum channel, can be written in finite dimensions as 
+\begin{equation}
+        C(\rho) = \sum_kA_k\rho A_k^+, 
+\end{equation}
+with $\sum_kA_k^+A_k = 1$ and $\rho$ the density matrix. This always constitutes a CPTP map.\\
+\subsubsection{POVM}
+ POVM stands for “positive operator-valued measure.”
+A POVM is a set of positive semi-definite operators $M_a \geq 0$ (called effects), such that $\sum_aM_a = I$. If we do the POVM $M_a$ on the density matrix $\rho$, the probability of outcome a is
+\begin{equation}
+    p_a = \Tr(M_a\rho).    
+\end{equation}
+A simple example of a POVM is a projective measurement where each $M_a$ is an orthogonal projector. POVMs also include things like “with probability 1/2, measure in the Z basis and with probability 1/2, measure in the X basis,” plus more complicated things.
+\subsection{Dynamical entropy}
+From Observational entropy, we start with triplet $(X,T,\mu)$ with $X$ being the phase space, $T$ is a dynamical map and $\mu$ is the measure on the phase space. \\
+Measure-theoretic entropy rate - KS is given by
+\begin{equation}
+    h_\mu(T) = \sup_P{h_\mu(T, P)}.
+\end{equation}
+Here $P = {P_i}$ denotes a (finite) measurable partition.
+\subsection{Generating partition}
+Let \x a measure theoretic dynamical triplet with $\Sigma$ its $\sigma-$algebra. 
+A finite measurable partition $P$ of $X$ is called generating if (T invertible)
+\begin{equation}
+    \sigma \left(\bigvee_{-\infty}^\infty T^{-j}(P)\right)=\Sigma. 
+\end{equation}
+This holds up to sets of measure zero. If $T$ is not invertible, \\
+\begin{equation}
+    \sigma\left(\bigvee_{0}^\infty T^{-j}(P)\right)=\Sigma.
+\end{equation}
+\subsection{Kolmogorov-Sinai theorem} states that if the partition $P$ is generating, then 
+\begin{equation}
+    h_\mu(T) = h_\mu(T, P)
+\end{equation}
+
+Pesin theorem states that for a $C^{1+\alpha}$ diffeomorphism $T$ on a compact manifold $M$, with an invariant absolutely continuous measure, the KS entropy is given by 
+\begin{equation}
+    h_\mu(T) = \int_M\sum_{\lambda>0}\lambda(x) d\mu(x),
+\end{equation}
+with counting multiplicities in the sum. 
+\section{Quantum overview}
+Operator A of a unital $C^*$ algebra $\mathcal{A}$ is positive if it is hermitian and its spectrum $\sigma \geq 0$. Positive operators are of the form $A = B^+B$ for some B.  
+
+The von Neumann entropy $S_{vN}$ is given by 
+\begin{equation}
+    S_{vN} = -\text{Tr}(\rho \log \rho).
+\end{equation}
+If we have a specific coarse graining, then the density matrix changes accordingly
+\begin{equation}
+    \rho' = \sum_iP_i\rho P_i,
+\end{equation}
+after which the $S_{vN}$ changes, and we have $S_{vN}' \geq S_{vN}$.
+
+\subsection{Neumark theorem}
+\subsection{Ehrenfest time}
+Is the time during which the Bohr correspondence principle $\hbar \to 0$ remains valid. \\
+For a narrow initial wavepacket, Ehrenfest theorem says that the avg of quantum operators are close to the corresponding classical avgs.\\
+In systems with integrable classical dynamics, $\tau_E \propto 1/\hbar$. In the chaotic dynamics, $\tau_E \propto \frac{|\ln{\hbar}|}{h}$, where $h$ is the classical ks entropy. 
+\subsection{OTOC}
+Out of time ordered correlators are typically defined by the following relation
+\begin{equation}
+    C_T = \langle[V(t),W(0)]^+[V(t),W(0)]\rangle,
+\end{equation}
+which reduces if both operators are hermitian to
+\begin{multline}
+    C_T = -\langle[V(t),W(0)]^2\rangle = -\langle(VW-WV)^2\rangle = \\-\langle(VWVW-VWWV-WVVW+WVWV)\rangle.
+\end{multline}
+If the operators are hermitian and unitary, then
+\begin{multline}
+   -\langle(VWVW-VWWV-WVVW+WVWV)\rangle = \\ 
+   -\langle VWVW\rangle+2\langle I\rangle-\langle WVWV\rangle.
+\end{multline}
+Now, as in usual literature [ref], we can define $F(t) = \langle VWVW\rangle$ and its complex conjugate $F^*(t) = \langle WVWV\rangle$. So, finishing 
+\begin{equation}
+    C_T = 2 - F(t) - F(t)^* = 2 - 2\mathrm{Re} F(t),
+\end{equation}
+or 
+\begin{equation}
+    C_T = 2 - 2F(t),
+\end{equation}
+if $F(t)$ is real.\\
+Now, if we have the usual time evolution on $V$
+\begin{equation}
+    V(t) = U^+_tV(0)U_t
+\end{equation}
+then the assumption on $V(t)$ hermitian and unitary translates to $V(0)$.\\
+We can also take the infinite temperature case
+\begin{equation}
+    \langle A\rangle = \Tr\left(\frac{A}{d}\right),
+\end{equation} 
+where $\rho$ is the density matrix and $d$ the dimension.\\
+Then we have, using the unnormalised trace
+\begin{multline}
+    2\Tr(I) - 2\Tr(VWVW) = 2d - 2d\langle VWVW\rangle = 2d(1-\langle VWVW\rangle )
+\end{multline}
+\subsection{AFL entropy}
+We will begin with the Alicki-Fannes entropy in this section. \\
+A state w is a positive normalised linear functional $w: \mathcal{A} \to \mathbb{C}$. For a hermitian observable, $w(A) = \langle A\rangle$ . If A is not hermitian, it can be decomposed into hermitian and anti hermitian parts, with $w(A)$ being generally complex. \begin{equation}
+    A = \frac{A+A^*}{2} + i\frac{A-A^*}{2i}
+\end{equation} \\
+We also have an automorphism $\theta$ which describes the time evolution of observables, as in the Heisenberg picture.\\
+We require the state to be invariant under the dynamics, ie. $w\circ \theta = w$. For Hamiltonian dynamics, this includes states whose density operators commute with the Hamiltonian.\\ 
+A positive map $\Phi$ satisfies $a\geq 0 \implies \Phi(a) \geq 0$, where $a\geq0$ means $a = bb^*$ for some $b\in\mathcal{A}$.\\
+It is CP if $\Phi \otimes \mathbf{Id}_{M_n}$ is positive for $\forall n\in\mathbb{N}$. \\Basically it remains positive when extended to $A \otimes M_k(\mathbb{C})$, where  $M_k(\mathbb{C})$ is the algebra of $k\cross k$ complex matrices. For finite dim matrix algebras, CP map admits a Kraus decomposition, which are OPUs if the map is trace preserving (CPTP). \\
+OPUs are a set of operators that fulfill $\sum_i A^*_iA_i = \mathbf{1}$. We define their composition as
+\begin{equation}
+    X\circ Y = \{x_iy_j\}_{i,j},
+\end{equation}and note, that their composition is also an OPU. Using $\theta$, we can define their successive time refinements.\\
+\begin{equation}
+    Z^{(n)} = \theta^{(n-1)}(Z)\circ\dots\circ\theta(Z)\circ Z
+\end{equation}
+$\theta$ is a unital $^*$-automorphism, so $\{\theta(Z_i)\}$ is again an OPU. \\
+We then define a density matrix for each of the OPU as $\rho(Z)_{ij} = w(Z^*_jZ_i)$ for all i,j. It is trace is 1 and it is positive semi definite. Tracing out the last factor gives
+\begin{equation}
+    \text{Tr}_{n+1}(\rho(Z^{(n+1)})) = \rho(Z^{(n)})
+\end{equation}
+Now we can define the afl entropy per OPU as 
+\begin{equation}
+    h_w(\theta, Z) = \limsup_{n\to\infty}{\frac{1}{n}S(\rho(Z^{(n)})})
+\end{equation}
+where we have again the discrete time dynamical system, $A_0\subseteq A$ is a theta-invariant unital subalgebra and $Z\subset A_0$ is an OPU. Now, the AFL entropy relative to $A_0$ is
+\begin{equation}
+    h_w(\theta, A_0) = \sup_{Z\subset A_0}h_w(\theta,Z)
+\end{equation} 
+This definition also reduces to the classical KS if we take $A = L^\infty(M,\mu)$, $\theta(f) = f\circ T^{-1}$ and $w(f) = \int f d\mu$.\\
+
+We can now define the trace distance between two density matrices as 
+\begin{equation}
+    \Phi(\rho,\sigma) = \frac{1}{2}\text{Tr}|\rho-\sigma|,
+\end{equation}
+where $|A| = \sqrt{A^*A}$. We have $0\leq \Phi(.,.) \leq 1$. \\
+We then have the Fannes-Audenaert inequality:\\
+$\rho, \sigma$ are density matrices on a d dimensional Hilbert space with $\epsilon = \frac{1}{2}\text{Tr}|\rho-\sigma|$. Then
+\begin{equation}
+    |S(\rho) - S(\sigma)| \leq \epsilon \log(d-1) + h (\epsilon). 
+\end{equation}
+Here $h(\epsilon) = -\epsilon\log \epsilon - (1-\epsilon)\log(1-\epsilon) $ is the binary entropy.\\
+Then the AF inequality (2004) states: Let $\rho_{AB}$ and $\sigma_{AB}$ be density matrices on $H_A \otimes H_B$ with $d_A$ the dimension of $H_A$ finite and $\epsilon = \text{Tr}|\rho_{AB}-\sigma_{AB}|$. Then
+\begin{equation}
+    |S(A|B)_\rho- S(A|B)_\sigma| \leq 4\epsilon log(d_A) + 2h(\epsilon)
+\end{equation}
+There also exists a Winter Uniform continuity bound which is a little tighter than the previous. \\
+
+The AFL entropy of finite dimensional systems vanishes.\\
+For a translation invariant quantum spin chain the OPU $Z = \{\frac{e_{ij}}{\sqrt{d}}\}_{i,j =1}^d$ is generating (AF). \\
+The finite time entropy is bounded regardless of refinement by $2 \log d $, which alone implies the vanishing in fin dim systems.  \\
+
+Definition of the afl density matrix: 
+Given a partition $X = (x_1, ...,x_k)$, the refined partition under n steps of the dynamics is 
+\begin{equation}
+    X^{(n)} = (\theta^{(n-1)}(x_{i_n})...\theta(x_{i_2})x_{i_1})_{i_1,...,i_n}^k
+\end{equation}
+or in other words, the multi-index $\mathbf{i} = (i_1,...,i_n)$ ranges over $\{1,...,k\}^n$ and the corresponding operator is 
+\begin{equation}
+    x_\mathbf{i} = \theta^{(n-1)}(x_{i_n})...\theta(x_{i_2})x_{i_1}
+\end{equation}
+then the density matrix is indexed by the multiindices $\mathbf{i},\mathbf{j}$,
+\begin{equation}
+    \rho_{\mathbf{i},\mathbf{j}}^{(n)} = w(x_\mathbf{j}^*x_\mathbf{i}).
+\end{equation}
+\subsection{CNT entropy}
+
+\section{Calculations}
+\subsection{Rank one partitions}
+Here we will focus on rank one partitions that do not have to be projections, nor orthogonal to each other. We start with the following Kraus operators
+\begin{equation}
+    x_i = \sqrt{\lambda_i}\ket{\psi_i}\bra{\phi_i},
+\end{equation}
+where $\lambda_i$ denote the normalization explicitly, so we have the norm of the $\phi,\psi$ equal to one. \\
+The OPU is $\{x_i\}$. The $E_i$ are the associated POVM effects
+\begin{equation}
+    E_i = x_i^*x_i.
+\end{equation}
+And these fulfill the partiton of unity
+\begin{equation}
+    \sum_i^kx_i^*x_i = \sum_i^k\lambda_i\ket{\phi_i}\bra{\phi_i} = 1.
+\end{equation}
+Now we can compute the $\afl$ and $\diag$. However in the definition for the $\afl$, from the original paper, there are used only finite number operational partitions of unity, and the entropy is identically zero for finite dimensional systems, so by itself $\afl \neq 0$ only for infinite systems and at least one infinite rank element of the operational partition. So for only rank one operational partitions, this entropy must be either zero, or undefined. We can however focus on the case without suprema and without the limit for which this case would not be zero. With this in mind, we still calculate the entropies for rank one measurements to get a better "feel" of how it behaves. 
+\subsubsection{$\afl$}
+Similarly as in the dynamical entropy document, we have for the case $m = 1$ \begin{multline}
+    \rho_{ij}^{AF}[X] = Tr[x_iwx_j^*] = Tr\left[\sqrt{\lambda_i\lambda_j}\ket{\psi_i}\bra{\phi_i}w\ket{\phi_j}\bra{\psi_j}\right] = \\\sqrt{\lambda_i\lambda_j} \braket{\psi_j}{\psi_i}\bra{\phi_i}w\ket{\phi_j}
+\end{multline}
+Further, we can take the case $m = 2$ to see more clearly what is happening
+\begin{multline}
+    \rho_{ij}^{AF}[\Theta(X)\circ X] = Tr[Ux_{i_2}U^+x_{i_1}wx_{\Tilde{i}_1}^*Ux_{\Tilde{i}_2}^*U^+] = Tr[x_{i_2}U^+x_{i_1}wx_{\Tilde{i}_1}^*Ux_{\Tilde{i}_2}^*] = \\ \sqrt{\lambda_{i_1}\lambda_{i_2}\lambda_{\Tilde{i}_1}\lambda_{\Tilde{i}_2}}\braket{\psi_{\Tilde{i}_2}}{\psi_{i_2}}\bra{\phi_{i_2}}U^+\ket{\psi_{i_1}}\bra{\phi_{i_1}}w\ket{\phi_{\Tilde{i}_1}}\bra{\psi_{\Tilde{i}_1}}U\ket{\phi_{\Tilde{i}_2}}
+\end{multline}
+And now for $m=3$ to complete the picture
+\begin{multline}
+\rho_{\mathbf{i}\mathbf{j}}^{AF}
+[\Theta^2(X)\circ\Theta(X)\circ X]
+=
+\operatorname{Tr}\left[
+U^2x_{i_3}U^{+2}Ux_{i_2}U^+x_{i_1}w
+x_{\tilde{i}_1}^{*}Ux_{\tilde{i}_2}^{*}U^+
+U^2x_{\tilde{i}_3}^{*}U^{+2}
+\right]
+\\
+=
+\operatorname{Tr}\left[
+x_{i_3}U^+x_{i_2}U^+x_{i_1}w
+x_{\tilde{i}_1}^{*}Ux_{\tilde{i}_2}^{*}Ux_{\tilde{i}_3}^{*}
+\right]
+\\
+=
+\sqrt{
+\lambda_{i_1}\lambda_{i_2}\lambda_{i_3}
+\lambda_{\tilde{i}_1}
+\lambda_{\tilde{i}_2}
+\lambda_{\tilde{i}_3}
+}
+\braket{\psi_{\tilde{i}_3}}{\psi_{i_3}}
+\bra{\phi_{i_3}}U^+\ket{\psi_{i_2}}
+\bra{\phi_{i_2}}U^+\ket{\psi_{i_1}}
+\bra{\phi_{i_1}}w\ket{\phi_{\tilde{i}_1}}
+\bra{\psi_{\tilde{i}_1}}U\ket{\phi_{\tilde{i}_2}}
+\bra{\psi_{\tilde{i}_2}}U\ket{\phi_{\tilde{i}_3}}.
+\end{multline}
+From here, we can generalize to any m 
+\begin{multline}
+\rho_{\mathbf{i}\mathbf{\tilde{i}}}^{AF}
+[\Theta^{m-1}(X)\circ\Theta^{m-2}(X)...\circ X]
+= \\
+\sqrt{
+\lambda_{i_m}\lambda_{i_{m-1}}...\lambda_{i_1}
+\lambda_{\tilde{i}_1}...
+\lambda_{\tilde{i}_{m-1}}
+\lambda_{\tilde{i}_m}
+}
+\braket{\psi_{\tilde{i}_m}}{\psi_{i_m}}
+\prod_{l=2}^m{\left(\bra{\phi_{i_l}}U^+\ket{\psi_{i_{l-1}}}\right)}
+\bra{\phi_{i_1}}w\ket{\phi_{\tilde{i}_1}}
+\prod_{l=2}^m{\left(\bra{\psi_{\tilde{i}_{l-1}}}U\ket{\phi_{\tilde{i}_l}}\right)} 
+=\\
+\braket{\psi_{\tilde{i}_m}}{\psi_{i_m}}
+\bra{\phi_{i_1}}w\ket{\phi_{\tilde{i}_1}}
+\sqrt{\lambda_{i_1}\lambda_{\tilde{i}_1}} \times\prod_{l=2}^m{\sqrt{\lambda_{i_l}\lambda_{\tilde{i}_l}}\left(\bra{\phi_{i_l}}U^+\ket{\psi_{i_{l-1}}}\bra{\psi_{\tilde{i}_{l-1}}}U\ket{\phi_{\tilde{i}_l}}\right)} = 
+\\
+\braket{\psi_{\tilde{i}_m}}{\psi_{i_m}}
+\bra{\phi_{i_1}}w\ket{\phi_{\tilde{i}_1}}
+\prod_{l=1}^m{\sqrt{\lambda_{i_l}\lambda_{\tilde{i}_l}}}\times\prod_{l=2}^m{\left(\bra{\phi_{i_l}}U^+\ket{\psi_{i_{l-1}}}\bra{\psi_{\tilde{i}_{l-1}}}U\ket{\phi_{\tilde{i}_l}}\right)}
+\end{multline}
+Now, we can simplify this result. If we choose the thermal state $w=\frac{\mathbb{1}}{d}$ and follow the same notation as the previous authors, ie. $u_{ij\tilde{i}\tilde{j}} = U_{ij}U^+_{\tilde{j}\tilde{i}}$, define the Gram matrix $G_{ab} = \braket{a}{b}$, change the bra and kets accordingly: $\ket{i_k}\equiv \ket{\psi_{i_{k}}}$ and $\ket{i_k'}\equiv \ket{\phi_{i_{k}}}$we get
+\begin{multline}
+\frac{1}{d}\braket{\tilde{i}_m}{i_m}
+\braket{i_1'}{\tilde{i}_1'}
+\prod_{l=1}^m{\sqrt{\lambda_{i_l}\lambda_{\tilde{i}_l}}}\times\prod_{l=2}^m{\left(\bra{i_l'}U^+\ket{i_{l-1}}\bra{\tilde{i}_{l-1}}U\ket{\tilde{i}_l'}\right)} = \\
+\frac{1}{d}G_{\tilde{i}_mi_m}
+G_{i_1'\tilde{i}_1'}
+\prod_{l=1}^m{\sqrt{\lambda_{i_l}\lambda_{\tilde{i}_l}}}\times\prod_{l=2}^m{\left(U^+_{i_l'i_{l-1}}U_{\tilde{i}_{l-1}\tilde{i}_l'}\right)} = \\
+\frac{1}{d}\prod_{l=1}^m{\sqrt{\lambda_{i_l}\lambda_{\tilde{i}_l}}}\times g_{\tilde{i}_mi_mi_1'\tilde{i}_1'}
+\prod_{l=2}^m{\left(u_{\tilde{i}_{l-1}\tilde{i}_l'i_{l-1}i_l'}\right)},
+\end{multline}
+where we also defined the analogous gram-double matrix $g_{aba'b'} = G_{ab}G_{a'b'} = G_{ab}G^+_{b'a'}$. \\
+This can be symbolically written as
+\begin{equation}
+\rho_{\mathbf{i}\mathbf{\tilde{i}}}^{AF}
+[\Theta^{m-1}(X)\circ\Theta^{m-2}(X)...\circ X]
+=\frac{1}{d}\left(\prod_{l=1}^m{\sqrt{\lambda_{i_l}\lambda_{\tilde{i}_l}}}\right)(g\otimes u^{\otimes(m-1)})_{\mathbf{i}\mathbf{\tilde{i}}}.
+\end{equation}
+Now, from the paper, we know that u is pure (should check for higher dimensions, though). Now the gram matrix is rank one, if its vectors are normalised (which, as we have the numerical factor in front, holds) and collinear (Which are strong assumptions). However it need not be pure always, it is sufficient for it to grow sublinearly with $m$ (if we discuss the $\afl$).
+
+\subsubsection{$\diag$}
+Now, we can simplify the calculations by using the diagonal ansatz for the dynamical entropy. This entropy can be nonzero even in finite systems, so we can have finite number of rank one partitions. Starting already from the $m$ being general case, this simplifies trivially by $x_{\tilde{i}} = x_i$, where x is either $\lambda$ or $\psi, \phi$. From here, we have
+\begin{multline}
+\rho_{\mathbf{i}\mathbf{\tilde{i}}}^{DIAG}
+[\Theta^{m-1}(X)\circ...\circ X]
+=\frac{1}{d}G_{i_mi_m}
+G_{i_1'i_1'}
+\prod_{l=1}^m{\sqrt{\lambda_{i_l}\lambda_{i_l}}}\times\prod_{l=2}^m{\left(U^+_{i_l'i_{l-1}}U_{i_{l-1}i_l'}\right)}\delta_{\mathbf{i}\mathbf{\tilde{i}}} = \\
+\frac{1}{d}
+\prod_{l=1}^m{\lambda_{i_l}}\times\prod_{l=2}^m{\left(U^*_{i_{l-1}i_l'}U_{i_{l-1}i_l'}\right)}\delta_{\mathbf{i}\mathbf{\tilde{i}}} = \\
+\frac{1}{d}
+\prod_{l=1}^m{\lambda_{i_l}}\times\prod_{l=2}^m{\left(|U_{i_{l-1}i_l'}|^2\right)}\delta_{\mathbf{i}\mathbf{\tilde{i}}}.
+\end{multline}
+Thus we have an easier way of calculating this density matrix.
+\subsection{Inequality between $h_{AFL}$ and $h_{diag}$}
+I'm not sure if this has been done somewhere or is somehow seen trivially, but I will calculate it nevertheless. We take one specific partition $X$ and start from the relative entropy
+\begin{multline}
+    D_{KL}(\rafl||\rdiag) = Tr[\rafl(\log\rafl-\log\rdiag)] =\\ -S_{VNAFL} - Tr[\rafl \log\rdiag], 
+\end{multline}
+where $S_{VNAFL}$ is the Von Neumann entropy of the afl density matrix. Now, since $log\rdiag$ is purely diagonal, we have 
+\begin{multline}
+    -S_{VNAFL} - Tr[\rafl \log\rdiag] =  
+    -S_{VNAFL} - Tr[\rdiag \log\rdiag] = \\
+    -S_{VNAFL} + S_{VNDIAG} \geq 0 
+\end{multline}
+So that 
+\begin{equation}
+    S_{VNDIAG} \geq S_{VNAFL}. 
+\end{equation}
+Note that this holds for any partition, so if we take the supremum, this holds for the dynamical entropies as well
+\begin{equation}
+    \diag \geq \afl.
+\end{equation}
+Thus we have an upper bound on the AFL entropy that is easier to calculate. 
+\subsection{$\diag - \afl$}
+In this section we could try to focus on the difference between these two entropies and how it behaves = essentially study only the coherence histories (off diag elements). 
+\subsection{Interpretation of $\diag$}
+What is its interpretation? From [ref ALF book], we have that:  "one can interpret the AFL entropy as the asymptotic rate of
+information provided by repeated,coarse-grained observations of the time-evolution". We could say that the diagonal version corresponds to the same interpretation, just with "throwing away" the off diagonal coherence of history labels of the measurements. 
+\subsection{Time scaling}
+We know that the $\afl$ cannot generally fulfil the time-scaling issue [ref]. However the proof presented there for the upper bound holds for the diagonal version as well, since nothing in the proof is essentially changed
+\begin{equation}
+    \diag(\Theta^q) \geq q\diag(\Theta).
+\end{equation}
+Now, the authors mention that strong continuity is used in the CNT statement of the equality, so we could try to focus on that?
+
+
+\section{Quantum Kolmogorov complexity}
+\subsection{Introduction to the notation}
+We have the OPU $X = \{x_1,...,x_k\}$. Each time step (discrete) contributes a $k$ dimensional history register. We can relabel the OPUs as is done in the afl definition to give $\mathbf{i} = (i_1,...,i_n)$, $i_m \in \{1,...,k\}$ . \\
+For the definition of the QKC we need the notion of words. These in our notation will be normalised vectors $\ket{\psi_n} = \sum_{\mathbf{i}}c_\mathbf{i}\ket{\mathbf{i}}$.\\
+Now we note that if we were to use the $\diag$, we could just use the classical KC, since there are no coherences between histories. \\
+Now the afl density matrix, as usual is written as 
+\begin{equation}
+    \rafl^{(n)} = \sum_{\mathbf{i}\mathbf{j}}\rho_{\mathbf{i}\mathbf{j}}^{(n)}\ket{\mathbf{i}}\bra{\mathbf{j}},
+\end{equation}
+where the vectors are defined as 
+\begin{equation}
+    \ket{\mathbf{i}} = \ket{i_1...i_n}
+\end{equation}
+This matrix can be diagonalised,
+\begin{equation}
+    \rafl^{(n)} = \sum_{\alpha}\lambda_{\alpha, n} \ket{\alpha n}\bra{\alpha n}.
+\end{equation}
+Next we use the typicality theory and \textbf{assume} that AEP (Asymptotic equipartition property) for the distribution of the eigenvalues holds.\\
+Now we fix one OPU $X$. For the $\afl$ we have
+\begin{equation}
+    \afl (\theta, X) = \limsup_{n\to\infty}{\frac{1}{n}S(\rho(X^{(n)})})
+\end{equation}
+Then we can say that $\forall \delta > 0$ small, almost all the weight of $\rafl$ is composed of the eigenvectors that are in the range
+\begin{equation}
+    I_{n, \delta} = \{\alpha: 2^{-n(\afl(\theta, X)+\delta)} \leq \lambda_{\alpha, n} \leq2^{-n(\afl(\theta, X)-\delta)}\}.
+\end{equation}
+
+We then define the projector onto the subspacce spanned by these eigenvectors 
+\begin{equation}
+    P_{n,\delta} = \sum_{\alpha \in I_{n, \delta}} \ket{\alpha n} \bra{{\alpha n}}
+\end{equation}
+We then define the dimension of the typical subspace
+\begin{equation}
+    D_{n,\delta} = \text{rank}P_{n,\delta} = \#I_{n,\delta}
+\end{equation}
+Now, from the AEP assumption, we have (Need to prove this for some systems) 
+\begin{equation}
+    \lim_{n\to\infty}\text{Tr}(\rafl^{(n)}P_{n,\delta}) = 1.
+\end{equation}
+\subsection{Comparing $\rafl$ with the ones used in Quantum Brudno theorem}
+From this paper [https://arxiv.org/pdf/quant-ph/0506080], we know that the Von Neumann entropy rate characterised by density matrices of an ergodic stationary quantum source (ESQS). \\
+The paper starts with an already stationary ergodic infinite-chain state, whereas our matrices are initially constructed from a dynamical system and an OPU.\\
+By definition, for a fixed OPU $X$, the $\afl$ equals the VN entropy rate.\\
+
+An element of $\mathcal{X}^{(n+1)}$ is indexed by
+$(\mathbf{i},i_{n+1})\in\{1,\ldots,k\}^{n+1}$ and equals
+$X_{(\mathbf{i},i_{n+1})} = \Theta^n(X_{i_{n+1}})\,X_{\mathbf{i}}$.
+The density matrices that are produced by the partitions are compatible, since
+\begin{align*}
+\left(\Tr_{n+1}\rho[\mathcal{X}^{(n+1)}]\right)_{\mathbf{i},\mathbf{j}}
+  &= \sum_{i_{n+1}=1}^k \rho[\mathcal{X}^{(n+1)}]_{(\mathbf{i},i_{n+1}),(\mathbf{j},i_{n+1})} \\
+  &= \sum_{i_{n+1}=1}^k \omega\!\left(X_{\mathbf{j}}^*\Theta^n(X_{i_{n+1}}^*)\,\Theta^n(X_{i_{n+1}})
+     X_{\mathbf{i}}\right) \\
+  &= \omega\!\left(X_{\mathbf{j}}^*
+     \Theta^n\!\left(\sum_{i_{n+1}}X_{i_{n+1}}^* X_{i_{n+1}}\right)
+     X_{\mathbf{i}}\right) \\
+  &= \omega\!\left(X_{\mathbf{j}}^*\Theta^n(\mathbf{1})X_{\mathbf{i}}\right)
+   = \omega\!\left(X_{\mathbf{j}}^* X_{\mathbf{i}}\right)
+   = \rho[\mathcal{X}^{(n)}]_{\mathbf{i},\mathbf{j}}.
+\end{align*}
+And for stationarity it suffices to show that the tracing out of the first element is equal to the same $\rho$. Now we have an analogous convention for the indexes, just the other way around (We change the notation specifically for $\mathbf{i}$) $(i_{1},\mathbf{i})\in\{1,\ldots,k\}^{n+1}$. 
+\begin{equation}
+    X_\mathbf{i} = \Theta^{n-1}(X_{i_{n+1}})\circ....\circ X_{i_{2}}
+\end{equation}
+\begin{align*}
+\left(\Tr_{1}\rho[\mathcal{X}^{(n+1)}]\right)_{\mathbf{i},\mathbf{j}}
+  &= \sum_{i_1=1}^k \rho[\mathcal{X}^{(n+1)}]_{(i_{1},\mathbf{i}),(i_{1}, \mathbf{j})} \\
+  &= \sum_{i_1=1}^k \omega\!\left((X_{i_1}^*)\Theta(X_{\mathbf{j}}^*)\,
+     \Theta(X_{\mathbf{i}})(X_{i_1})\right)\\
+  &= 
+   \sum_{i_1=1}^k \omega\!\left((X_{i_1}^*)\Theta(X_{\mathbf{j}}^*\,
+     X_{\mathbf{i}})(X_{i_1})\right)\\
+  &=  \omega\!\left(\sum_{i_1=1}^k(X_{i_1}^*)\Theta(X_{\mathbf{j}}^*\,
+     X_{\mathbf{i}})(X_{i_1})\right),
+\end{align*}
+where in the last equality we used the fact that $w$ is a linear functional and the sum is finite.\\
+And this $\textbf{need not}$ always be equal to $\rho[\mathcal{X}^{(n)}]_{\mathbf{i},\mathbf{j}}$.\\
+However if we denote $\omega\!\left(\sum_{i_1=1}^k (X_{i_1}^*)A(X_{i_1})\right) \equiv \omega\!\left(\Psi(A)\right)$, then the sufficient condition for stationarity is 
+\begin{equation}
+    w\circ\Psi\circ\Theta = w\circ\Theta,
+\end{equation}
+so we have 
+\begin{equation}
+    w\circ\Psi = w.
+\end{equation}
+We can now ask whether there is an easier assumption on the $\rdiag$, but it is not generally stationary as well. 
+Now if we assume that for a fixed partition $X$, the induced history state is stationary and ergodic $X \in \mathcal{E}$, we can use the results (corollary) of the Quantum Brudno theorem (QBT). There exists a sequence $\{q_n^X\}_n^\infty$ such that for the fixed partition
+\begin{equation}
+    	\label{QKCAFL}
+    \lim_{n\to\infty}
+    \frac{1}{n}QC^{\searrow 0}(q_n^X)=
+    h_{\mathrm{AFL}}(\Theta;X),
+\end{equation}
+where $q_n$ are rank one projections selected from the subspaces given by the QBT and dependent on the partition $X$.   $QC^{\searrow 0}(q_n)$ is the Quantum Kolmogorov complexity and is defined as 
+\begin{equation}
+    QC_M^{\searrow 0}(\rho)
+    =
+    \min\left\{
+        \ell(\sigma):
+        \left\|\rho-M(k,\sigma)\right\|_{\mathrm{Tr}}
+        \leq \frac{1}{k}, \forall k\in\mathbb{N}
+    \right\},
+\end{equation}
+where $\sigma$ is a quantum program, $l(\sigma)$ is its length in qubits, $M(k,\sigma)$ is the machine's output for the given program with a given accuracy number $k$ as an additional input. $\rho$ is the target quantum state that the system must reproduce. \\
+Taking the supremum over \eqref{QKCAFL} over all OPUs whose induced history states are stationary and ergodic, gives
+\begin{equation}
+    	\label{QKCAFLSUP}
+    \sup_{X\in\mathcal{E}}\lim_{n\to\infty}
+    \frac{1}{n}QC^{\searrow 0}(q_n^X)=\sup_{X\in\mathcal{E}}
+    h_{\mathrm{AFL}}(\Theta;X)\leq h_{\mathrm{AFL}}(\Theta),
+\end{equation}
+So to actually get something meaningful out of this, it would be nice to have
+\begin{equation}
+    \sup_{X\in\mathcal{E}}
+    h_{\mathrm{AFL}}(\Theta;X)= h_{\mathrm{AFL}}(\Theta),
+\end{equation}
+for systems in which $\mathcal{E}$ exists and is nonempty.\\
+To summarize, we note that to impose the Quantum Brudno on the afl entropy, we would need to discuss only the stationary and ergodic system. So, we could for example look at partitions that fulfil these conditions to relate the afl to algorithmic complexity. 
+\section{Generating partitions}
+We start at the equation 83 in the dynam. entropy pdf. We make a new notation $w_{i^{m'}} = \text{Tr}(w\prod_{i^{m'}}^\alpha)$.  So we get
+\begin{align*}
+    -\sum_{i^m}\text{Tr}\left[w\prod_{i^m}^\beta\right]\ln\text{Tr}\left[w\prod_{i^m}^\beta\right]\\
+    &=-\sum_{i^m}\text{Tr}\left[w\sum_{i^{m'}}p(i^m|i^{m'})\prod_{i^{m'}}^\alpha\right]\ln\text{Tr}\left[w\sum_{i^{m'}}p(i^m|i^{m'})\prod_{i^{m'}}^\alpha\right]\\
+    &=-\sum_{i^m}\left[\sum_{i^{m'}}w_{i^{m'}}p(i^m|i^{m'})\right]\ln\left[\sum_{i^{m'}}w_{i^{m'}}p(i^m|i^{m'})\right]
+\end{align*}
+And now we want to use Jensen's theorem on the function $f = -\text{xlnx}$, which is concave. However the sum $\sum_{i^{m'}}p(i^m|i^{m'}) \neq 1$. So we have
+\begin{equation}
+f\left(\frac{\sum_{i^{m'}}w_{i^{m'}}p(i^m|i^{m'})}{\sum_{i^{m'}}p(i^m|i^{m'})}\right) \geq \frac{\sum_{i^{m'}}p(i^m|i^{m'})f\left(w_{i^{m'}}\right) }{\sum_{i^{m'}}p(i^m|i^{m'})} = -\frac{\sum_{i^{m'}}p(i^m|i^{m'})w_{i^{m'}}\ln\left(w_{i^{m'}}\right) }{\sum_{i^{m'}}p(i^m|i^{m'})}
+\end{equation}
+So we will multiply the original equation by a factor of one, once in the linear argument and once in the log. 
+
+\begin{align*}
+-&\sum_{i^m}
+\left[
+\sum_{i^{m'}}w_{i^{m'}}p(i^m\mid i^{m'})
+\right]
+\ln\left[
+\sum_{i^{m'}}w_{i^{m'}}p(i^m\mid i^{m'})
+\right]
+\\
+&=
+-\sum_{i^m}\sum_{i^{m'}}p(i^m\mid i^{m'})
+\left[
+\frac{
+\sum_{i^{m'}}w_{i^{m'}}p(i^m\mid i^{m'})
+}{
+\sum_{i^{m'}}p(i^m\mid i^{m'})
+}
+\right]
+\nonumber\\
+&\qquad\times
+\left\{
+\ln\left[
+\frac{
+\sum_{i^{m'}}w_{i^{m'}}p(i^m\mid i^{m'})
+}{
+\sum_{i^{m'}}p(i^m\mid i^{m'})
+}
+\right]+\ln\left[\sum_{i^{m'}}p(i^m\mid i^{m'})\right]\right\}\\
+&\geq
+-\sum_{i^m}\sum_{i^{m'}}p(i^m\mid i^{m'})
+\left[
+\frac{
+\sum_{i^{m'}}w_{i^{m'}}\text{ln}(w_{i^{m'}}) p(i^m\mid i^{m'})
+}{
+\sum_{i^{m'}}p(i^m\mid i^{m'})
+}
+\right]
+\nonumber\\
+&\qquad
+ -\sum_{i^m}\sum_{i^{m'}}p(i^m\mid i^{m'})
+\left[
+\frac{
+\sum_{i^{m'}}w_{i^{m'}}p(i^m\mid i^{m'})
+}{
+\sum_{i^{m'}}p(i^m\mid i^{m'})
+}
+\right]
+\nonumber
+\left\{\ln\left[\sum_{i^{m'}}p(i^m\mid i^{m'})\right]\right\} \\
+&=
+-\sum_{i^m}
+\left[
+\sum_{i^{m'}}w_{i^{m'}}\text{ln}(w_{i^{m'}}) p(i^m\mid i^{m'})
+\right]
+\nonumber\\
+&\qquad
+ -\sum_{i^m}
+\left[
+\sum_{i^{m'}}w_{i^{m'}}p(i^m\mid i^{m'})
+\right]
+\nonumber
+\left\{\ln\left[\sum_{i^{m'}}p(i^m\mid i^{m'})\right]\right\}
+\end{align*}
+Furthermore, to illustrate the effects of the post-processing, we ascribe $H^\alpha = -\lim_{m\to\infty}\frac{1}{m}h^\alpha$ and similarly for $\beta$.\\
+We also introduce the notation
+\begin{equation}
+r_{i^m}
+:=
+\sum_{i^{m'}}w_{i^{m'}}p(i^m\mid i^{m'}),
+\qquad
+l_{i^m}
+:=
+\sum_{i^{m'}}p(i^m\mid i^{m'}).
+\end{equation}
+Using the normalization, we obtain
+\begin{equation}
+-h^\beta_m
+\geq
+-h^\alpha_{m'}
+-
+\sum_{i^m}r_{i^m}\ln l_{i^m} \equiv-h^\alpha_{m'}
+-f_{mm'}.
+\end{equation}
+Where we defined $f_{mm'} = \sum_{i^m}r_{i^m}\ln l_{i^m}$. Now we can divide by $m$ to get
+\begin{equation}
+-\frac{h^\beta_m}{m}
+\geq 
+\frac{-h^\alpha_{m'}}{m}
+-\frac{f_{mm'}}{m}.
+\end{equation}
+Now, we need to have a relation between the $m$ and $m'$ to send them to infinity. We can take $m'$ to be a function of $m$. We impose (the most trivial condition) that $\frac{m'}{m} \to 1$, so after the limiting step, we have  
+\begin{equation}
+H^\beta
+\geq
+H^\alpha
+-
+\lim_{m\to\infty}
+\frac{1}{m}
+\sum_{i^m}r_{i^m}\ln l_{i^m}.
+\end{equation}
+Thus to prove that the QKS are the same for any generating partition, we would like to prove
+\begin{equation}
+    \lim_{m\to\infty}
+\frac{1}{m}
+\sum_{i^m}r_{i^m}\ln l_{i^m} = 0.
+\end{equation}
+We note that this is not a necessary condition for the QKS to be equal, however it is sufficient and intuitively the easiest case.\\
+And also we need to justify the assumption that asymptotically $m$ is the same as $m'$. This is the equivalent of choosing the selected subsequence discussed in the pdf.\\
+Then we would have proven that if $\alpha$ and $\beta$ are generating, then the $H^\alpha$ and $H^\beta$ are the same, since we can reverse their roles. 
+\section{Continuous time evolution}
+As in the pdf, we have the two definitions of the QKS, one with the fixed total time of interaction and the other with the fixed interaction time and total time going to infinity. \\
+As per the section with the ehrenfest time, the latter definition cannot exhibit semiclassical correspondence.\\
+If we then concentrate on the former, with the given total time $T \lesssim\tau_E$ for numerical simulations, we could try to infer some correspondence with the classical KS.\\
+Now, in the pdf, equation 55 should be diverging if we send $m \to \infty$. So I have calculated a different expansion based on first logarithming the $|q|^2$, then changing the sum to a Riemann integral and only then doing the expansion in the exponential. The result still does not exhibit the Zeno effect and the lowest order reads
+\begin{equation}
+    |q|^2 = \exp\left\{-\frac{(\Delta H)^2T^2m}{3}\right\}.
+\end{equation}
+So the limiting case is zero for the norm squared. 
+\section{Generating coarse graining}
+A POVM is IC (informationally complete), if it spans the space of hermitian operators, ie
+\begin{equation}
+    \text{span}\{\Pi_{i}\} = \text{Herm}(\mathcal{H})
+\end{equation}
+Now, we want to find out what specific relation holds for the history POVM elements $\{\Pi_{i^N}\}$.\\
+So we have the logical string
+\begin{equation}
+    \exists \{\Pi_{i}\} \quad \forall \rho \quad \exists N_0 \in \mathbb{N} \forall N \geq N_0 \quad \exists c_{i^N} \subset \mathbb{R}; \rho = \sum_{\mathbf{i^N}} c_{\mathbf{i^N}}^{(N,\rho)}\Pi_{i}{\mathbf{i^N}}^{(N)},   
+\end{equation}
+and for this to hold, the history POVM elements have to essentially be IC.\\
+This requirement cannot hold for PVMs as we prove here.\\
+Let
+\[
+\mathcal{P}=\{P_i\}_{i=1}^r
+\]
+be a PVM.\\
+Define the POVM elements by
+\[
+\Pi_{\mathbf{i}^N}
+=
+P_{i_1}^{(1)}
+P_{i_2}^{(2)}
+\cdots
+P_{i_N}^{(N)}
+P_{i_N}^{(N)}
+\cdots
+P_{i_2}^{(2)}
+P_{i_1}^{(1)}.
+\]
+
+Define
+\[
+Q_i:=P_i^{(1)}.
+\]
+Since unitary evolution preserves the projective structure,
+for every history $\mathbf{i}^N$, the first evolved projector occurs on both
+sides of the corresponding history effect. Therefore
+\[
+\Pi_{\mathbf{i}^N}
+=
+Q_{i_1}
+\Pi_{\mathbf{i}^N}
+Q_{i_1}.
+\]
+Consequently, for any two distinct sectors $r\neq s$,
+\[
+Q_r\Pi_{\mathbf{i}^N}Q_s=0.
+\]
+
+Now consider an arbitrary real linear combination of the history effects,
+\[
+A=
+\sum_{\mathbf{i}^N}
+c_{\mathbf{i}^N}\Pi_{\mathbf{i}^N},
+\qquad
+c_{\mathbf{i}^N}\in\mathbb{R}.
+\]
+For $r\neq s$ we have
+\[
+\begin{aligned}
+Q_rAQ_s
+&=
+\sum_{\mathbf{i}^N}
+c_{\mathbf{i}^N}
+Q_r\Pi_{\mathbf{i}^N}Q_s
+\\
+&=0.
+\end{aligned}
+\]
+Hence every operator in the real span of the history POVM is block diagonal
+with respect to the decomposition induced by $\{Q_i\}$:
+\[
+A=\sum_iQ_iAQ_i.
+\]
+It follows that
+\[
+\operatorname{span}_{\mathbb{R}}
+\{\Pi_{\mathbf{i}^N}\}
+\subseteq
+\bigoplus_i
+Q_i\operatorname{Herm}(\mathcal{H})Q_i.
+\]
+
+Let
+\[
+r_i=\operatorname{rank}(Q_i),
+\qquad
+\sum_i r_i=d:=\dim\mathcal{H}.
+\]
+The real dimension of the block-diagonal Hermitian subspace is
+\[
+\sum_i r_i^2.
+\]
+On the other hand,
+\[
+\dim_{\mathbb{R}}\operatorname{Herm}(\mathcal{H})=d^2.
+\]
+Since the projective measurement is nontrivial, at least two of the
+$r_i$ are nonzero. Therefore
+\[
+d^2
+=
+\left(\sum_i r_i\right)^2
+=
+\sum_i r_i^2
++
+2\sum_{i<j}r_ir_j
+>
+\sum_i r_i^2.
+\]
+Thus
+\[
+\dim_{\mathbb{R}}
+\operatorname{span}_{\mathbb{R}}
+\{\Pi_{\mathbf{i}^N}\}
+\leq
+\sum_i r_i^2
+<
+d^2.
+\]
+Therefore
+\[
+\operatorname{span}_{\mathbb{R}}
+\{\Pi_{\mathbf{i}^N}\}
+\neq
+\operatorname{Herm}(\mathcal{H}),
+\]
+for every $N$, and hence the history POVM cannot be informationally complete.\\
+We also note that the POVMs even if non-projective have to be somehow "naturally chosen", as stated in the original paper of AFL. They need to be connected to the dynamics in a ?specific? way. \\
+But for now, sufficient would be to prove that they exist and if they do, then two generating partitions lead to the same QKS.
+\subsection{Numerical}
+Now we focus on iterating N for the history POVM elements and trying the linear combinaiton of the distribution with the elements to be equal to the density matrix. We have a two qubit system with a hamiltonian
+\begin{equation}
+H_0
+=
+\sqrt{2}\,\sigma_x\otimes\sigma_x
++
+\sqrt{3}\,\sigma_z\otimes\sigma_z
++
+\sqrt{5}\,\sigma_x\otimes I
++
+\sqrt{7}\,I\otimes\sigma_z
++
+0.37\,\sigma_y\otimes\sigma_z
++
+0.23\,\sigma_z\otimes\sigma_x,
+\end{equation}
+which we make traceless.\\
+Now, since we focus on the span of the histories of the povm measurements, we can omit the requirement that the sum of the coefficients is equal to one and also that they are semipositive. 
+\section{Gathered from generating afl}
+
+\subsection{Numerical simulation}
+\subsection{Two-qubits}
+$\sigma_0=I$, $\sigma_1=X$, $\sigma_2=Y$, and $\sigma_3=Z$.\\
+For each run we generate a generic two-qubit Pauli Hamiltonian
+\begin{equation}
+H_0=\sum_{\substack{a,b=0\\(a,b)\neq(0,0)}}^3
+J_{ab}\,\sigma_a\otimes\sigma_b,
+\qquad
+J_{ab}\sim\mathcal N(0,1).
+\end{equation}
+The overall energy scale is fixed by normalizing the Hamiltonian
+\begin{equation}
+H=\frac{H_0}{\sqrt{\frac14\Tr(H_0^2)}}.
+\end{equation}
+\subsubsection{Operational partitions}
+Take a POVM $\{E_i\}_{i=1}^n$, we define the corresponding operational partition accordingly
+\[
+X_i=\sqrt{E_i},
+\qquad
+X_i^\dagger X_i=E_i.
+\]
+
+
+For a history $\mathbf i=(i_1,\ldots,i_N)$, define the history operator
+
+$$
+K_{\mathbf i}=\Theta^{N-1}(X_{i_N})\,
+\Theta^{N-2}(X_{i_{N-1}})
+\cdots
+\Theta(X_{i_2})\,
+X_{i_1}.
+$$
+The corresponding history POVM element is $\Pi_{\mathbf i}=K_{\mathbf i}^\dagger K_{\mathbf i}.$\\
+These positive operators are then used to compute the optimisation problem
+\begin{equation}
+\epsilon_N=\min_{c_{\mathbf i}\geq0}
+\left\|\rho-\sum_{\mathbf i}c_{\mathbf i}\Pi_{\mathbf i}
+\right\|.    
+\end{equation}
+
+
+\subsubsection{Unsharp Pauli POVMs.}
+For $A,B\in\{X,Z\}$,
+\begin{equation}
+E_{s,t}^{(A,B)}
+=
+\frac14
+(I+s\eta A)\otimes(I+t\eta B),
+\qquad s,t\in\{-1,+1\},
+\end{equation}
+with $\eta=0.7$. We consider
+\[
+(A,B)=(Z,Z),(X,X),(Z,X),(X,Z),
+\]
+labelled respectively as
+\[
+\text{Unsharp ZZ},\quad
+\text{Unsharp XX},\quad
+\text{Unsharp ZX},\quad
+\text{Unsharp XZ}.
+\]
+
+\subsubsection{Noisy Bell POVM.}
+For the Bell projectors
+\[
+P_j=\ket{B_j}\bra{B_j},
+\qquad
+\ket{B_j}\in
+\{\ket{\Phi^+},\ket{\Phi^-},\ket{\Psi^+},\ket{\Psi^-}\},
+\]
+we define
+\begin{equation}
+E_j=\eta P_j+(1-\eta)\frac{I}{4},
+\qquad j=1,\ldots,4.
+\end{equation}
+
+\subsubsection{Random POVMs.}
+Generate independent complex Gaussian matrices $A_i\in\mathbb C^{4\times4}$ and set
+\begin{equation}
+Q_i=A_iA_i^\dagger,\qquad
+S=\sum_{i=1}^4Q_i,\qquad
+E_i=S^{-1/2}Q_iS^{-1/2}.
+\end{equation}
+Then $\sum_iE_i=I_4$ and $X_i=\sqrt{E_i}$.
+\subsubsection{Random AFL partition.}
+For independent complex Gaussian matrices $A_i$, define
+\begin{equation}
+S=\sum_{i=1}^4A_i^\dagger A_i,
+\qquad
+X_i=A_iS^{-1/2}.
+\end{equation}
+Hence
+\begin{equation}
+\sum_iX_i^\dagger X_i=I_4.
+\end{equation}
+Unlike the previous cases, the $X_i$ need not be Hermitian or positive.
+
+\subsection{SYK model}
+We consider a four-qubit system, corresponding to \(8\) Majorana operators
+
+$$
+\gamma_{2j}
+=
+Z^{\otimes j}\otimes X\otimes I^{\otimes(3-j)},
+\qquad
+\gamma_{2j+1}
+=
+Z^{\otimes j}\otimes Y\otimes I^{\otimes(3-j)},
+\qquad
+j=0,\ldots,3.
+$$
+
+The quartic SYK Hamiltonian is
+
+$$
+H=\sum_{0\leq a<b<c<d\leq 7}
+J_{abcd}\,
+\gamma_a\gamma_b\gamma_c\gamma_d,
+$$
+
+where the coefficients \(J_{abcd}\) are independent real Gaussian random variables. We remove the irrelevant identity component and normalize the Hamiltonian.\\
+For the POVMs, define the local fermionic mode-parity operators
+
+$$
+P_j
+=
+-i\gamma_{2j}\gamma_{2j+1},
+\qquad
+P_j^2=I.
+$$
+
+For two anticommuting Majorana operators \(A\) and \(B\), we use the four-outcome joint unsharp POVM
+
+$$
+E_{st}
+=
+\frac14
+\left[
+I+\eta(sA+tB)
+\right],
+\qquad
+s,t\in\{-1,+1\},
+$$
+
+with
+
+$$
+0\leq\eta\leq\frac1{\sqrt2}.
+$$
+We usually set $\eta = 0.7$.\\
+For two commuting Hermitian observables \(A,B\), with \(A^2=B^2=I\), we use
+
+$$
+E_{st}
+=
+\frac14
+(I+s\eta A)(I+t\eta B),
+\qquad
+s,t\in\{-1,+1\}.
+$$
+
+The specific choices are
+
+$$
+(A,B)=(\gamma_0,P_1),
+\qquad
+(A,B)=(\gamma_2,P_2),
+\qquad
+(A,B)=(P_0,P_1).
+$$
+
+Thus we consider the five natural POVMs
+
+$$
+(\gamma_0,\gamma_1),\quad
+(\gamma_2,\gamma_3),\quad
+(\gamma_0,P_1),\quad
+(\gamma_2,P_2),\quad
+(P_0,P_1),
+$$
+together with three random four-outcome POVMs.
+\subsection{QM kicked top}
+We consider the quantum kicked top with
+
+$$
+J=\frac12,\frac32,\frac72 ,\qquad d=2J+1,
+$$
+
+and Floquet operator
+
+$$
+U_F=
+\exp\!\left(-i\frac{k}{2J}J_z^2\right)
+\exp(-ipJ_y),
+\qquad p=\frac{\pi}{2}.
+$$
+
+We use four natural four-outcome POVMs associated with
+
+$$
+A\in
+\left\{J_z,\,J_x,\,J_y,\,\frac{J_x+J_y+J_z}{\sqrt3}
+\right\}.
+$$
+
+If
+
+$$
+A|a_i\rangle=a_i|a_i\rangle,
+$$
+
+then
+
+$$
+E_i^{(A)}
+=
+\eta |a_i\rangle\langle a_i|
++
+(1-\eta)\frac{I }{4},
+\qquad
+\eta=0.7,
+$$
+\subsection{Commuting POVMs}
+Assume that every POVM element commutes with the Hamiltonian,
+$$
+[E_i,H]=0
+\qquad\forall i.
+$$
+For the Lüders choice,
+$$
+X_i=\sqrt{E_i},
+$$
+we also have
+$$
+[X_i,H]=0.
+$$
+Hence the operational elements are time-invariant, therefore every history operator has the form
+$$
+K_{\mathbf i}
+=
+X_{i_N}X_{i_{N-1}}\cdots X_{i_1},
+$$
+and thus every history POVM element
+
+$$
+\Pi_{\mathbf i}
+=
+K_{\mathbf i}^\dagger K_{\mathbf i}
+$$
+
+also commutes with \(H\),
+
+$$
+[\Pi_{\mathbf i},H]=0.
+$$
+
+Thus every positive linear combination of history effects satisfies
+$$
+\left[
+\sum_{\mathbf i}c_{\mathbf i}\Pi_{\mathbf i},
+H
+\right]=0.
+$$
+
+\section{Obsen rate revisited}
+
+\subsection{Observational entropy and history entropy}
+
+For a fixed coarse-graining $\{P_i0\}$, the observational entropy at time $t$ is determined only by the probabilities of the outcomes of a measurement performed at that particular time,
+
+
+\[
+p_i(t)=\Tr\!\left(P_i\rho(t)\right).
+\]
+
+For a projective coarse-graining, the observational entropy is
+
+\[
+S_{\mathrm{obs}}(t)=-\sum_i p_i(t)
+\log\frac{p_i(t)}{V_i},\qquad V_i=\Tr P_i.
+\]
+
+Thus, $S_{\mathrm{obs}}(t)$ is a \emph{single-time} quantity. It does not retain information about measurement outcomes at previous times.
+
+The history entropy instead describes the uncertainty of the entire sequence of coarse-grained outcomes. For a quantum partition
+
+$$
+\mathcal X=\{X_i\},
+$$
+
+The probability of this history is
+
+$$
+p_{\mathbf{i}}
+=
+\Tr\!\left(
+\rho K_{\mathbf{i}}^\dagger K_{\mathbf{i}}
+\right).
+$$
+
+The entropy of all histories of length $N$ is then
+
+$$
+H_N
+=
+-\sum_{\mathbf{i}}
+p_{\mathbf{i}}\log p_{\mathbf{i}}.
+$$
+
+Unlike observational entropy, $H_N$ contains correlations between successive coarse-grained observations. It can therefore continue to grow as the history becomes longer.\\
+For a discrete-time system such as the kicked top, the rate of this entropy (in its linear regime) is given by 
+$$
+h
+=
+\lim_{N\to\infty}h_N
+=
+\lim_{N\to\infty}\frac{H_N}{N}.
+$$
+
+The essential distinction is therefore
+$$
+S_{\mathrm{obs}}(t)
+\ \text{measures uncertainty of a coarse-graining at one time}
+$$
+whereas
+$$
+H_N
+\ \text{measures uncertainty of an entire coarse-grained history}.
+$$
+
+
+
+\subsection{Classical history entropy and the Kolmogorov--Sinai entropy}
+
+Let
+
+$$
+\mathcal P=\{P_i\}
+$$
+
+be a finite measurable partition of phase space and let $T$ denote the classical dynamics. The $N$-step refined partition is
+
+$$
+\mathcal P^{(N)}
+=
+\mathcal P
+\vee T^{-1}\mathcal P
+\vee\cdots\vee
+T^{-(N-1)}\mathcal P.
+$$
+
+An atom of this refined partition corresponds to a symbolic history with probability
+
+$$
+p_{\mathbf i}
+=
+\mu\!\left(
+P_{i_1}
+\cap
+T^{-1}P_{i_2}
+\cap\cdots\cap
+T^{-(N-1)}P_{i_N}
+\right).
+$$
+
+The Shannon entropy of all histories of length $N$ is
+
+$$
+H_N(\mathcal P)
+=
+-\sum_{\mathbf i}
+p_{\mathbf i}\log p_{\mathbf i}
+=
+H\!\left(\mathcal P^{(N)}\right).
+$$
+
+The entropy rate associated with the partition $\mathcal P$ is
+
+$$
+h_\mu(T,\mathcal P)
+=
+\lim_{N\rightarrow\infty}
+\frac{1}{N}
+H_N(\mathcal P),
+$$
+
+provided the limit exists. \\
+
+\section{Perturbation matrix}
+Let the perturbation matrix be
+\[
+Z(t)=
+\begin{pmatrix}
+\delta\rho_{11}(t) & \delta\rho_{12}(t) & \cdots & \delta\rho_{1n}(t)\\
+\delta\rho_{21}(t) & \delta\rho_{22}(t) & \cdots & \delta\rho_{2n}(t)\\
+\vdots & \vdots & \ddots & \vdots\\
+\delta\rho_{n1}(t) & \delta\rho_{n2}(t) & \cdots & \delta\rho_{nn}(t)
+\end{pmatrix}.
+\]
+
+Each perturbation obeys the von Neumann equation
+
+$$
+\dot{\delta\rho}
+=
+-\frac{i}{\hbar}[H,\delta\rho].
+$$
+
+Element-wise,
+
+$$
+\dot{\delta\rho}_{ij}
+=
+-\frac{i}{\hbar}
+\sum_k
+\left(
+H_{ik}\delta\rho_{kj}
+-
+\delta\rho_{ik}H_{kj}
+\right).
+$$
+
+Equivalently, since
+
+$$
+\delta\rho(t)=U_t\delta\rho(0)U_t^\dagger,
+$$
+
+we have
+
+$$
+\delta\rho_{ij}(t)
+=
+\sum_{kl}
+(U_t)_{ik}\,
+\delta\rho_{kl}(0)\,
+(U_t)^*_{jl},
+$$
+
+and therefore
+
+$$
+Z_{(ij),(kl)}(t)
+=
+(U_t)_{ik}(U_t)^*_{jl},
+$$
+if we set the initial state of this matrix to be the identity.\\
+Hence, up to the vectorization convention,
+
+$$
+Z(t)=U_t\otimes U_t^*.
+$$
+
+Since \(U_t\) is unitary,
+
+$$
+Z^\dagger(t)Z(t)
+=
+(U_t^\dagger U_t)\otimes
+(U_t^T U_t^*)
+=
+I.
+$$
+
+Therefore \(Z(t)\) is unitary. In a QR decomposition,
+
+$$
+Z(t)=Q(t)R(t),
+$$
+
+$$
+|R_{ii}|=1,
+$$
+
+so that
+
+$$
+\lambda_i
+=
+\lim_{T\to\infty}
+\frac1T
+\sum_k \log |R_{ii}^{(k)}|
+=
+0.
+$$
+
+Thus the direct density-matrix tangent evolution gives
+
+$$
+\boxed{\lambda_i=0\qquad\forall i.}
+$$
+\subsection{Normalization}
+Let \(\{\Pi_\alpha\}_{\alpha\in A}\) be a collection of nonzero positive operators. \\
+If we abandon the asymptotic approach for a moment, we can try to find the coefficients $c_\alpha$ to generate the density matrix by
+\begin{equation}
+    \rho=\sum_\alpha c_\alpha \Pi_\alpha,
+\end{equation}
+where $c_\alpha \geq 0$. \\
+We can then define the normalized versions of the operators by
+\begin{equation}
+\sigma_\alpha:=\frac{\Pi_\alpha}{\Tr(\Pi_\alpha)}.
+\end{equation}
+Thus rewriting the equation into
+\begin{equation}
+\rho=\sum_\alpha c_\alpha\Tr(\Pi_\alpha)\sigma_\alpha.
+\end{equation}
+Defining
+\begin{equation}
+p_\alpha:=c_\alpha\Tr(\Pi_\alpha),
+\end{equation}
+we have \(p_\alpha\geq0\). Furthermore, taking the trace gives
+\begin{equation}
+1
+=
+\Tr(\rho)
+=
+\sum_\alpha
+c_\alpha\Tr(\Pi_\alpha)
+=
+\sum_\alpha p_\alpha.
+\end{equation}
+Hence
+\begin{equation}
+\rho
+=
+\sum_\alpha p_\alpha\sigma_\alpha,
+\qquad
+p_\alpha\geq0,
+\qquad
+\sum_\alpha p_\alpha=1.
+\end{equation}
+
+Thus imposing positivity of the coefficients for the unnormalized operators \(\Pi_\alpha\) is mathematically equivalent to imposing positivity and normalization of the coefficients for the normalized operators \(\sigma_\alpha\).\\
+Since each history effect satisfies
+$$
+\Pi_\alpha\geq 0,
+$$
+
+any combination with positive coefficients,
+
+$$
+\sum_\alpha c_\alpha \Pi_\alpha,
+\qquad c_\alpha\geq 0,
+$$
+
+is again a positive operator. Therefore the positive cone generated by the history effects,
+
+$$
+\operatorname{cone}\{\Pi_\alpha\}
+=
+\left\{
+\sum_\alpha c_\alpha\Pi_\alpha:\ c_\alpha\geq0
+\right\},
+$$
+
+is contained entirely in the cone of positive semidefinite operators.\\
+\section{$\lambda$-Variation}
+Here I am continuing with the notes from the following section.\\
+The time derivative is 
+\begin{equation}
+\dot{\delta \rho}=\lim_{t\rightarrow 0} \frac{\delta \rho}{t} =-i[H, \rho] +  \lambda ([\hat H, [\hat A,\rho]]+[[\hat A,\hat{H}], \rho]).
+\end{equation}
+If we were to take the limit $\lambda\to0$ now, then it would be Hamiltonian evolution, ie
+\begin{equation}
+    \lim_{\lambda\rightarrow 0}\dot{\delta \rho}=-i[H, \rho].
+\end{equation}
+We can also try a different approach and compute the variation with respect to the $\lambda$ parameter ($\delta x\to\pdv{x}{\lambda}\delta\lambda$)
+\begin{multline}
+    \delta(U(\lambda)U(t)\rho U(t)^\dag U(\lambda)^\dag)\equiv \delta\rho_{t\lambda} \approx \delta((1+iA\lambda)U(t)\rho U(t)^\dag (1-iA\lambda)) = \\
+    \left(iAU(t)\rho U(t)^\dag (1-iA\lambda) -i (1+iA\lambda)U(t)\rho U(t)^\dag A \right)\delta\lambda = \\
+    \left([iA, U(t)\rho U(t)^\dag] + 2\lambda AU(t)\rho U(t)^\dag A\right )\delta\lambda.
+\end{multline}
+If we take the time derivative of this, we then have
+\begin{equation}
+    \delta\Dot{\rho_{t\lambda}} = \left([A,[H,\rho]] - 2i\lambda A[H,\rho]A\right)\delta\lambda, 
+\end{equation}
+and again taking the limit of $\lambda\to0$, we have
+\begin{equation}
+    \lim_{\lambda\to0}\delta\Dot{\rho_{t\lambda}} = [A,[H,\rho]]\delta\lambda.
+\end{equation}
+
+\section{Variation in parameter space}
+\subsubsection{First vary then evolve}
+So, taking this variation to be linear in its parameter $\lambda$, I would take the two states 
+\[
+    \rho, U(\lambda)\rho U(\lambda)^\dag,
+\]
+compute their tangents $\delta\rho$, and calculate the area of the parallelogram using the gram determinant. Then time-evolve and compute it again. \\
+So at time $t=0$, we have the tangents ($U(\lambda) = \exp(i\lambda A) = 1+i\lambda A + O(\lambda^2)$), $\lambda \in \mathbb{R}$, $A$ hermitian
+\[
+    \delta \rho, \quad \delta\rho' = \delta (U(\lambda)\rho U(\lambda)^\dag) = \delta \rho + i\lambda [A, \delta\rho].
+\]
+Hence the Gram matrix is
+\[
+    G=
+    \begin{pmatrix}
+    \Tr\!\left((\delta\rho)^2\right) & \Tr\!\left(\delta\rho\,\delta\rho'\right)\\
+    \Tr\!\left(\delta\rho\,\delta\rho'\right) & \Tr\!\left((\delta\rho')^2\right)
+    \end{pmatrix}.
+\]
+Now, denoting $\delta\rho = x$ and $i[A,\delta\rho] = y$, we have
+\[
+    \Tr(xy) = \Tr(ix(Ax-xA)) = i\Tr(xAx-x^2A) = 0,
+\]
+by the cyclicity of the trace. Now the determinant comes out to be
+\[
+    \text{det}(G) = \Tr(x^2)\Tr((x+\lambda y)^2) - \Tr(x(x+\lambda y))\Tr((x+\lambda y)x).
+\]
+The $\Tr(x^2)^2$ factors cancel out and leave us with
+\[
+    \text{det}(G) = \Tr(x^2)\Tr(\lambda^2 y^2) = -\lambda^2\Tr((\delta\rho)^2)\Tr([A,\delta\rho]^2).
+\]
+And the corresponding area of the parallelogram is $\mathcal{A} = \sqrt{\text{det}(G)}$. Now we evolve both of them. Our states are now 
+\[
+    U(t)\rho U(t)^\dag, U(t)U(\lambda)\rho U(\lambda)^\dag U(t)^\dag,
+\]
+and while keeping the time operators fixed ($\delta U(t) = 0$) their tangents are
+\[
+    \delta\rho(t) = U(t)\delta\rho U(t)^\dag, \quad \delta\rho'(t) = U(t) \left(\delta \rho + i\lambda [A, \delta\rho]\right) U(t)^\dag,
+\]
+but the Gram determinant is invariant wrt any unitary evolution, so the area stays the same. \\
+\subsubsection{First evolve then vary}
+If we were to compute the area of the latter variation, ie first evolve then vary, then we would have the following tangent at time $t$ (at time $t=0$ this is the same as before)
+\[
+    \quad \delta\rho'(t) = U(t)\delta \rho U(t)^\dag + i\lambda [A, U(t)\delta\rho U(t)^\dag] = \delta \rho(t) + i\lambda [A, \delta\rho(t)].
+\]
+And now the gram determinant is changed, since in the second term, the variation generator $A$ is not evolved. Now still $\Tr(\delta\rho(t)=0)$ and we again decompose them into variables $x = \delta\rho(t)$, $y = i[A, \delta\rho(t)]$. Now still $\Tr(xy) =0$ and the determinant only changes in the $y$ parameter. We have 
+\[
+    \text{det}(G) = \Tr(x^2)\Tr(\lambda^2 y^2) = -\lambda^2\Tr((\delta\rho)^2)\Tr([A,\delta\rho(t)]^2).
+\]
+So now we can turn our focus onto the last multiplicative term
+\[
+    \Tr([A,\delta\rho(t)]^2) = \Tr((A\delta\rho(t) - \delta\rho(t)A)^2) = 2\Tr(A\delta\rho(t)A\delta\rho(t)) - 2\Tr(A\delta\rho(t)\delta\rho(t)A).
+\]
+Now obviously this area of the parallelogram equals the original if the $A$ operators commute with the Hamiltonian. But this seems to be a necessary assumption if we consider all tangent vectors (ie every time $t$).\\
+However the area $\mathcal{A}$ is still a square root of the determinant, so we should maybe not focus only on the linear part in the original approximation and allow second order.
+
+ \section{Parallelogram and further}
+ Ok, focus on pure states and the indistinguishability of states? There was also a notion with the Fisher Information. Either quantum or classical. \\
+ Ok, so the two form is basically the Imaginary part of the scalar product. These are of the tangent vectors. Symplecticity means negative imply positive lyaps. 
+
+ Yes, pure states could be the exact analogy of the classical system. But are the rhos the same as the zs?
+
+ Okay, what about the parallelogram with the rho0 being the pure state? then it also translates, right. 
+
+ Could the basis evolve along with the parameters? 
+ \[
+    \dot \rho  = -i[\rho, \lambda_jX_j]\\
+    \dot\delta\rho = i[X_j, \rho]\delta\lambda_j
+ \]
+
+ Every unitary operator in QM can be interpreted as a change of basis. In classical physics, lyaps are coordinate (eg basis) independent. However not dynamic independent. However in QM, the unitaries describe either the basis change or the dynamics. Hence there can be no chaos in qm
+
+ \textbf{We are stretching the wrong object.}
+ What about some purely diagonal density matrices? Really go for the classical. 
+
+ 
+ Now we can study this equation if this imposes some non-trivial dependency for the state to stay pure under evolution. Seems it should still evolve unitarily. \\
+
+ If we take things from a classical POV, \\
+ Isn't rho the whole system, whereas we should have taken some subpart of it to correspond to the phase space object . \\
+
+ Ok, if we have the lyapunov usual object we work with, the part of phase space, we take exactly all possibilites in that space, whereas if we take some space of density matrices, that corresponds to the probabilities. So we either have to take the space belonging to pure states, or somehow fix it that we are certain which we take - dont take the prob dist. \\
+ Ok, lets denote the space of all density matrices $\Omega$. The pure states are always on the boundary of this space. In two dimensions they form the whole surface, whereas in higher dimensions they generally only form a subspace of this boundary. The rest are the rank deficient density matrices. \\
+
+ Ok, continuing from the dyn entropy. WE have\\
+ A point in phase space (ok, this should be equiv to a pure state), for which we can define the equations based on the hamiltonian flow. Right, we have that as well. Ok, the point in phase space must correspond to sth different. What is it? Its a precise measurement, we have both the position and momentum of a system at one specific time. Once we have this point specified, the dynamics is deterministic. What is the equivalent of knowing precisely everything about the system in QM? Employ sth like a Maxwell demon? Well of course if you take this to be the density matrix of a pure state (or any state), then the evolution is purely deterministic until the point of measurement. Measurement! Could the phase space point be the measurement of multiple states at the same time somehow? 
+
+
+ Suppose we have two non-orthogonal pure states characterized by density matrices $\rho, \sigma$. We know that VN entropy is zero for both of these. That means, for our proposition to hold, we need to have such POVM elements, that
+\[
+    S_{\text{Obsen}}^{(\infty)} (\rho) = S_{\text{Obsen}}^{(\infty)} (\sigma) = 0,
+\]
+For the KL divergence, we have the probabilities as
+\[
+    p_i = \Tr(\rho \Pi_i), \quad q_i = \frac{\Tr(\Pi_i)}{d}, \quad p_i' = \Tr(\sigma \Pi_i), 
+\]
+thus we need the KL divergence to be equal to $\ln d$ for both the distributions. However due to the data processing inequality, we know that both of these relative entropies are $\leq D(\rho||1/d)$, $\leq D(\sigma||1/d)$ respectively. If we plug in for $q_i$ into the relative entropy we end up with an equation for $p$, which is 
+\[
+    \sum_ip_i\ln\frac{p_i}{\Tr(\Pi_i)} = 0,
+\]
+analogously for $p'$. However, since $\norm{\rho} \leq 1$, this implies that the log is not negative only for $p_i = \Tr(\Pi_i)$.
+\[
+    p_i = \Tr(\Pi_i) = \Tr(\bra{\psi}\Pi_i\ket{\psi}),
+\]
+where $\psi$ corresponds to the pure state $\rho$. Thus we can write the POVM as 
+\[
+    \Pi_i = p_i \ket{\psi}\bra{\psi}.
+\]
+The obsen cannot go to VN entropy asymptotically for all density matrices given one fixed povm. If it could, that would mean, we can distinguish asymptotically two non-orthogonal states perfectly. \\
+However, if we were to take n indpendent copies of the same system, then the collective Schur-Weyl measurement on all the states simultaneously reduces this per copy to the VN. \\
+
+Lets try sth. Obsen sum all the trajectories and incorporates the Volumes. Afl sums them also, but uses qm coherences. 
+\[
+    S_{\mathrm{k}}^{(N)}(\rho)=-\sum_{\mathbf{i}\mathbf{j}}\Tr(\rho_{\mathbf{i}\mathbf{j}}\Pi_{\mathbf{i}^N})\ln\left(\frac{\Tr(\rho_{\mathbf{i}\mathbf{j}}\Pi_{\mathbf{i}^N})}{\Tr(\Pi_{\mathbf{i}^N})}\right),
+\]
+where $\rho_{\mathbf{i}\mathbf{j}} = \Tr(\rho K_\mathbf{j}^\dag K_\mathbf{i})$...nope. 
+
+
+\subsection{FMI}
+\[
+    I_{\mathrm{free}}(A(t):B)_{\delta,N}=-\frac{4}{d^2}\ln f_{A(t)|B,\delta,N},\qquad f_{A(t)|B,\delta,N}=\frac{\operatorname{Vol}(S_{A(t)|B,\delta,N})}{\operatorname{Vol}(S_A)},\qquad \operatorname{Vol}(S)=\int_{U(d)}\mathbf{1}_S(VAV^\dagger)\,d\mu_{\mathrm{Haar}}(V)
+\]
+
+\[
+    I_{\mathrm{free}}(A(t):B_1,B_2)_{\delta,N}=-\frac{4}{d^2}\ln f_{A(t)|B_1,B_2,\delta,N},\qquad f_{A(t)|B_1,B_2,\delta,N}=\frac{\operatorname{Vol}(S_{A(t)|B_1,B_2,\delta,N})}{\operatorname{Vol}(S_A)},\qquad \operatorname{Vol}(S)=\int_{U(d)}\mathbf{1}_S(VAV^\dagger)\,d\mu_{\mathrm{Haar}}(V)
+\]
+\[
+    I_{\mathrm{free}}(A(t):B_1\cdots B_k)\geq I_{\mathrm{free}}(A(t):B_1)
+\]
+
+\begin{itemize}
+    \item If you couple some subsystem to an ancilla and act with U on that whole system, how fast does the subsystem go to the ancilla. You can then take the sup over all such subsystems for one fixed U
+    \item if from the classical system you can construct the Unitary, then you would have some correspondence. This would not be the usual phase space in classical, but some specific points for which you can construct the equations of motion from the unitary
+    \item Separability could be a very important notion
+    \item Somehow from the measurement to get the actual classical coarse graining, then you would have won
+\end{itemize}
+\[
+    U=e^{-i\frac{k}{2J}J_z^2}e^{-ipJ_y},\qquad p=\frac{\pi}{2},\qquad d=2J+1
+\]
+\section{Obsen}
+Ok, so minimal count of bits needed to characterize a given microstate. Could we in principle use qubits to do the same things? Sort of have a truly quantum entropy...\\
+Well we pick a subspace, this corresponds to a macrostate. For a microstate, those belong to the macrostate. So maybe instead of enumerating the bits of all the microstates, we can first do a very coarse graining, like into two subspaces, then again... Sort of a binary (multi) search for a microstate. Ok, so binary search, but conditioned on the probabilities of the subspaces. Ok, so if its uniform, then the refinement is absolutely arbitrary, ie if we halve it, or cut it into quarters, then the same amount of bits is needed to restrict ourselves to the same subsystem. However if its not uniform, then we can cut it not into a grid, but into subspaces of equal sum of probabilities.\\
+Ok, so lets say our goal is to find a way to characterize such an algorithm. We have a set of mutually disjoint subspaces $\{P_i\}$, such that 
+\[
+    \bigoplus_{i=1}^n P_i = \mathcal H.
+\]
+But we cannot in general pick subspaces, such that they are equiprobable. Otherwise we would have used the generalisation of the binary search. Okay, so after doing this, we have to use $\log_2n$ bits to determine one of the subspaces. That leaves us with the specific subspace, wlog $P_1$. 
+
+But statement "we pick" probably needs to be precise. Since we have not specified the probabilities, they are dependent on the number of such subspaces. Thus the probability is just $1/n$. So one such characterisation costs $\log_2n$ bits. And each of these subsystems has the dimension $\Tr(P_i)$, hence the number of orthogonal quantum states. \\ 
+
+
+We need to iterate this process further. However at each step we need to redefine the subspaces of $\mathcal{H}$. Now valid could be using the same $n$, just rotating the partitions. Or we could refine further. Note that this will have to be a limiting process, since each state(micro?) is of measure zero. So this will be sth like
+\[
+    \inf \lim .
+\]
+Hmm, but is cutting the macrostate into subspaces of equal probability optimal? It seems so, since binary search is optimal. This would be probably an atomic measure. Since we need to reach some point? \\
+qubits to measure some other entropy instead of bits?\\
+Ok, so you probably cannot have that for all states there exists a povm such that obsen goes to VN. You can have it for one state. Then that povm can convexly generate that state. \\
+Maybe throw the FI or QFI at the unitary U and try to get the most change wrt some parameter. Try this with the kicked top if you get something. \\
+Also calculate the VN entropy rate or the Obsen entropy rate. This has a direct connection to brudno and so on.. So we have
+\[
+    h_{\text{QKS}} = \lim \frac{1}{n}S_{\text{VN/OBSEN}}(\rho^{(n)}).
+\]
+Now AFL just decides that $\rho$ is the correlation matrix of histories. So maybe just define the history matrix in a different way or refine this a bit more...\\
+By qm brudno this should be the VN entropy rate, but they used that only for the spin invariant chain... The only system, for which CNT equals VN entropy rate. \\
+Ok, and classically it holds for ergodic, measure preserving systems. \\
+Ok, it seems that for the ergodicity in QM to hold, we need to have infinite systems, if we consider only closed ones. So either infinite dim closed or finite dim open. \\
+So you can use the K-property. The K-systems have this property and in classical it implies nonzero entropy growth. In QM, it does so as well. 
+\[
+    h_{\mathrm{CNT}}(\alpha)\leq h_{\mathrm{AFL}}(\alpha).
+\]
+So positive CNT implies positive AFL. But only in some systems, particularly in noncommutative K-systems. If a quantum dynamical system contains an invariant subsystem isomorphic to a nontrivial quantum Bernoulli shift, then the CNT is positive as well. \\
+Ok, so the rate of the entropy, in finite case its density, is the sum of the Lyapunov exponents. Thus k property implies chaos. \\
+In QM, strong mixing implies weak mixing and that implies ergodicity. \\
+Maybe the k property can imply positive afl entropy. Chatgpt says it has not found any counterexamples so far. \\
+The implication does not work in the other way, but neither in classical. \\
+Even if we had proved this, what else would hold...\\
+A quantum dynamical system $(\mathcal M,\alpha,\omega)$, where $\mathcal M$ is a von Neumann algebra, $\alpha$ is a $*$-automorphism, and $\omega$ is a faithful normal invariant state satisfying $\omega\circ\alpha=\omega$, has the algebraic K-property if there exists a von Neumann subalgebra $\mathcal N\subseteq\mathcal M$ such that
+\[
+\mathcal N\subseteq\alpha(\mathcal N),\qquad \bigvee_{n\in\mathbb Z}\alpha^n(\mathcal N)=\mathcal M,\qquad \bigcap_{n\in\mathbb Z}\alpha^n(\mathcal N)=\mathbb CI.
+\]
+We can bound the VN and thus the AFL by the Renyi, using
+\[
+    S(\rho)\geq S_2(\rho)=-\log_2\operatorname{Tr}(\rho^2).
+\]
+Where equality holds when all nonzero eigenvalues of $\rho$ are equal. \\
+
+\section{VN revisited}
+We know that any qm entropy should be lower bounded by the VN entropy and upper bounded by the log of the dimension. This does not apply of course to relative entropies, nor the entropy rates.  \\
+We can take the linear algebra approach to the definition of VN. However the trace becomes interesting once we have the powers of the operator under it. We could do a Taylor for the log to get some powers. Then this would be a sum over sums of weighted walks (cycles). 
+\section{QM Ergodicity analogy}
+Ok, so we have the VN entropy
+\[
+    S(\rho) = -\Tr(\rho\ln \rho),
+\]
+which is exactly a qm analog of the Shannon entropy. Now from Shannon, we have $h_{KS}$, which also has Pesin, K-property and Brudno, and many others. If we take the notion of chaos to be defined via stating that there exists a positive lyapunov exponent, then we have the following statements.\\
+\begin{itemize}
+    \item K-property implies nonzero $h_{KS}$. 
+    \item Brudno says that $h_{KS}$ is equal to the Kolmogorov complexity.  
+    \item Pesin states that $h_{KS}$ is the sum of the positive lyaps, meaning positive $h_{KS}$ means chaos. 
+    \item There exists a generating partition for $h_{KS}$
+    \item SMB theorem 
+    \item Variational principle connecting topological entropy with $h_{KS}$. 
+    
+\end{itemize}
+
+\begin{itemize}
+    \item \textbf{Algebraic K-property:} $\exists\,\mathcal N\subseteq\mathcal M:\ \alpha(\mathcal N)\subseteq\mathcal N,\quad \bigvee_{n\in\mathbb Z}\alpha^n(\mathcal N)=\mathcal M,\quad \bigcap_{n\geq0}\alpha^n(\mathcal N)=\mathbb CI.$ The distant past contains no nontrivial information.
+    \item \textbf{Quantum Brudno:} $\displaystyle\lim_{n\to\infty}\frac{K_q}{n}=s(\omega).$ The complexity of a typical quantum state grows at the entropy rate.
+    \item \textbf{Quantum Pesin:} $h_Q=\sum_{\lambda_i^Q>0}\lambda_i^Q.$ Entropy production equals the total exponential instability (not a general theorem).
+    \item \textbf{Quantum Ruelle:} $h_Q\leq\sum_{\lambda_i^Q>0}\lambda_i^Q.$ Entropy production is bounded by exponential instability (restricted formulations).
+    \item \textbf{Quantum SMB:} $\dim\mathcal H_{\mathrm{typ}}\sim e^{ns(\omega)}.$ Almost all probability concentrates in an exponentially growing typical subspace.
+    \item \textbf{Noncommutative KS theorem:} $h_{\mathrm{CNT}}=\lim_{n\to\infty}h_{\mathrm{CNT}}(\mathcal A_n).$ Increasingly complete observable algebras recover the full dynamical entropy.
+    \item \textbf{Quantum variational principle:} $\sup_\omega h_{\mathrm{CNT}}(\omega)\leq h_{\mathrm{VB}}.$ The maximum state-dependent entropy cannot exceed the complexity of the observable dynamics.
+    \item \textbf{Quantum Ornstein--Weiss:} $\displaystyle\lim_{n\to\infty}\frac{\log R_n}{n}=h_{\mathrm{Shannon}}.$ Typical measurement-outcome patterns recur after exponentially long times (classical output process).
+\end{itemize}
+
+Even if we wanted Pesin, we should start with the Ruelle ineq. 
+\section{Conjectures}
+For every infinite-dimensional von Neumann algebra $\mathcal M$ with a faithful normal state $\omega$ and every $\omega$-preserving automorphism $\Theta$, the CNT dynamical entropy satisfies
+\[
+ \begin{gathered}
+ h_{\mathrm{CNT}}(\omega,\Theta)
+ \leq h_{\mathrm{AFL}}^{\mathrm{all}}(\omega,\Theta),\\
+ h_{\mathrm{AFL}}^{\mathrm{all}}(\omega,\Theta)
+ :=\sup_{\substack{m\geq1,\ X_1,\ldots,X_m\in\mathcal M\\
+                   \sum_{i=1}^{m}X_i^*X_i=I}}
+ \limsup_{n\to\infty}\frac1n
+ S_{\mathrm{vN}}\!\left(
+   [\omega(K_{\mathbf j}^*K_{\mathbf i})]_{\mathbf i,\mathbf j}
+ \right),
+ \end{gathered}
+\]
+where $K_{\mathbf i}=X_{i_n}\Theta(X_{i_{n-1}})\cdots\Theta^{n-1}(X_{i_1})$ and $S_{\mathrm{vN}}(R)=-\operatorname{Tr}(R\ln R)$.\\
+
+Let $\mathcal M$ be any infinite-dimensional von Neumann algebra with a faithful normal state $\omega$, and let $\Theta$ be any $\omega$-preserving automorphism.
+If a von Neumann subalgebra $\mathcal N\subset\mathcal M$ satisfies
+\[
+ \mathcal N\subset\Theta(\mathcal N),\qquad
+ \left(\bigcup_{k\geq0}\Theta^k(\mathcal N)\right)''=\mathcal M,
+ \qquad
+ \bigcap_{k\geq0}\Theta^{-k}(\mathcal N)=\mathbb C I,
+\]
+then
+\[
+ \sup_{\substack{m\geq1,\ X_1,\ldots,X_m\in\mathcal M\\
+                  \sum_{i=1}^{m}X_i^*X_i=I}}
+ \limsup_{n\to\infty}\frac1n
+ S_{\mathrm{vN}}\!\left(
+   [\omega(K_{\mathbf j}^*K_{\mathbf i})]_{\mathbf i,\mathbf j}
+ \right)>0,
+\]
+where $K_{\mathbf i}=X_{i_n}\Theta(X_{i_{n-1}})\cdots\Theta^{n-1}(X_{i_1})$ and $S_{\mathrm{vN}}(R)=-\operatorname{Tr}(R\ln R)$.
+Ok, so the goal is to link the first derivative to the equation of motion and the second derivative as the time derivative of the perturbation...somehow. 
+\section{Lyaps revisited}
+\subsection{Gradient}
+We will write obsen as 
+\[
+    S(\rho) = \ln d - D_{KL}(\rho||\frac{1}{d})
+\]
+And now, taking the frechet derivative of this, we obtain
+\[
+    DS(\rho)[A] = -\Tr(A\sum_i\Pi_i\ln\frac{p_i}{q_i}).
+\]
+Ok, I'm pretty finished now, so what we want to do:
+\begin{enumerate}
+    \item Calculate the gradient of the observational entropy - that should mean independence of the initial state (which seems pointless for lyaps)
+    \item Calculate the function F i have designed and try to maximize its derivative wrt POVMs - the time derivative of this should go to lyaps
+    \item Compute the time derivative of the rho cg and link it to the Petz map somehow. But be vary of the data processing ineq.
+    \item Try to find some connection between the time derivative of the perturbation for which we have the classical equations and the DS we computed. For this also try to look for the physical interpretation, it seems promising.  
+    \item Look at the classical equations one more time and for some specific things that can be related to our stuff. Also is the measurement really necessary?
+\end{enumerate}
+
+
+
+\subsection{Gradient of obsen wrt POVM}
+We cannot use the Lagrange multiplicators here, since the semidefinite-positivness is an inequality. So we use the Karush-Kuhn-Tucker conditions (KKT) for the following Lagrangian
+\[
+    F = S_{obsen} + \Tr(\alpha\sum_i\Pi_i-1) - \sum_i\Tr(\beta_i \Pi_i) = -\sum_ip_i\ln\frac{p_i}{V_i}+ \Tr(\alpha\sum_i\Pi_i-1) - \sum_i\Tr(\beta_i \Pi_i),
+\]
+where $\alpha$ is a hermitian matrix and $\beta_i \geq 0$. \\
+Now we compute the gradient of this quantity using the Frechet derivative and making use of the Riesz representation theorem. So first we compute the Frechet derivative of this wrt the POVM elements in the directions of $A_i$ per each such element. The probabilities and volumes then become
+\[
+    dp_i = \Tr(\rho A_i), dV_i = \Tr(A_i),
+\]
+And the full Lagrangian differentiated becomes
+\[
+    DF[A_i] = -\sum_i\big[(\ln\frac{p_i}{V_i} + 1)\Tr(\rho A_i) + \frac{p_i\Tr(A_i)}{V_i}\big] + \Tr(\alpha\sum_iA_i) - \sum_i\Tr(\beta_iA_i)
+\]
+And grouping the terms together, we obtain
+\[
+    DF[A_i] = -\sum_i\Tr\Bigg[\big((\ln\frac{p_i}{V_i} + 1)\rho + \frac{p_i}{V_i} + \alpha - \beta_i\big)A_i\Bigg]
+\]
+And employing the Riesz rep. theorem, we have
+\[
+    \nabla_{\Pi_i} F = -\Bigg[(\ln\frac{p_i}{V_i} + 1)\rho + \frac{p_i}{V_i} + \alpha - \beta_i\Bigg]
+\]
+So setting this to zero, we get the stationary point as a condition on the obsen
+\[
+    \nabla_{\Pi_i}S_{obsen} = -\alpha + \beta_i
+\]
+But now it seems that we want to maximize the obsen rate rather than the full obsen wrt the POVMs. So the Lagrangian should be 
+\[
+    G = -\sum_i \Tr\left(\dot\rho(t)\Pi_i\right)\ln\frac{\Tr(\rho(t)\Pi_i)}{\Tr(\Pi_i)} + \Tr(\alpha\sum_i\Pi_i-1) + \sum_i\Tr(\beta_i \Pi_i),
+\]
+For the gradient we again obtain the solution
+\[
+    \ln\frac{p_i}{V_i}\dot\rho+\frac{\dot p_i}{p_i}\rho-\frac{\dot p_i}{V_i}I=\alpha+\beta_i.
+\]
+So without considering constraints we can use the Projected Gradient Ascent (PGA) algorithm. \\
+The maximal established obsen rate (for up to 10 outcome POVMs) is exactly proportional to the energy uncertainty before the first kick. \\
+In essence, for the kicked top, we obtained
+\[
+    R_a^{\max}=C_{101,10}\Delta H_a, 
+\]
+where $a$ is the qm system configuration with all the needed parameters and $C_{101,10}$ is a constant, specified by the dimension and the number of POVM outcomes respectively. So the maximal growth is proportional to the energy uncertainty multiplied by a constant factor dependent on the dimension and number of POVM outcomes. This proportionality should hold during the time evolution, provided the state stays pure.\\
+For pure states, the square of the energy uncertainty is propto the fisher information. That means that the maximal rate of obsen is proportional to the square root of the fisher information. Lets derive this proportionality equation. The rate of obsen for pure states is 
+\[
+    \odv{S_{obsen}}{t} = i\sum_i \Tr([H, \rho]\Pi_i)\ln\frac{p_i}{V_i}
+\]
+\subsection{Maximal obsen rate}
+We might be able to prove that 
+\[ 
+    \max_{\Pi}(\dot{S_{obsen}}) = C(d) \frac{\Delta H}{\hbar},
+\]
+in fact the factor is $C(d) = \ln (d-1) + o(\frac{1}{\ln(d-1)})$. Interestingly, this maximum rate can be reached by the two outcome POVM. Before defining the two outcome POVM, we have the following state
+\[
+    \ket{\eta} = \frac{(H-\langle H\rangle)}{\Delta H}\ket{\psi},
+\]
+and from this, we can construct the superposition of the original state and this one by 
+\[
+    \ket{\zeta} = \sqrt{a}\ket{\psi} + i\sqrt{1-a}\ket{\eta}
+\]
+where $0< a < 1$. And using this, define the POVM
+\[
+    \Pi_1 = \ket{\zeta}\bra{\zeta}, \Pi_2 = 1 -\ket{\zeta}\bra{\zeta}.
+\]
+Interestingly, this POVM reaches the QFI (time) for all $0<a<1$, but the maximal observational entropy growth rate is reached only for $a=a_*(d)$. In the limit $d\to\infty$, the parameter approaches $a_*(d)\to 1/2$, and consequently $\ket{\zeta_{a_*}}$ approaches an eigenstate of the symmetric logarithmic derivative (SLD).
+\subsection{Gradient of obsen wrt rho}
+The Frechet derivative of obsen wrt rho is 
+\[
+    DS_{\mathrm{obs}}(\rho)[A]=-\sum_i\left(\ln\frac{p_i}{V_i}+1\right)\operatorname{Tr}(\Pi_iA),
+\]
+and the gradient is 
+\[
+    \nabla_\rho S_{\mathrm{obs}}=-\sum_i\left(\ln\frac{p_i}{V_i}+1\right)\Pi_i.
+\]
+Using this we can find initial states that optimize the observational entropy, however I cannot see how that could lead to anything useful.
+\subsection{rho c.g.}
+We take the Petz recovered (coarse grained) state associated with a POVM measurement
+\[
+    \rho_{cg} = \sum_i\frac{p_i}{q_i}\sqrt{\sigma}\pi_i\sqrt{\sigma},
+\]
+where $\sigma$ is the reference state. If this reference state is the mms, then the expression simplifies to 
+\[
+    \rho_{cg} = \sum_i\frac{p_i}{V_i}\pi_i,
+\]
+now if this is equal to the original state, then the obsen of the original state equals the VN entropy. Its time derivative is
+\[
+    \Dot{\rho_{cg}} = \sum_i\frac{\Dot{p_i}}{q_i}\sqrt{\sigma}\pi_i\sqrt{\sigma} = -i\sum_i\frac{\Tr([H,\rho]\Pi_i)}{q_i}\sqrt{\sigma}\pi_i\sqrt{\sigma},
+\]
+Ok, so we have the following hermitian map $\Phi(\rho)$, which denotes a quantum channel. We also take the perturbation to the initial state $\rho_0 + \delta\rho$ and apply the CPTP on the two states n times. Then we try to recover the initial state from those two sequences using the petz map. However since both the Petz map and the CPTP channels are linear, the "distance" is only the following quantity
+\[
+    d_n = \norm{R_{\sigma, \Phi^n}(\delta\rho_n)} = \norm{R_{\sigma, \Phi^n}\Phi^n(\delta\rho)}
+\]
+If we choose the reference channel for the Petz map to be the mms state and use the fact that our channel is hermitian, we have $\Phi(1/d) = 1/d$ and thus
+\[
+    R_{1/d, \Phi}(\rho) = \Phi^\dag(\rho) = \Phi(\rho)
+\]
+we then get
+\[
+    d_n = \norm{\Phi^{2n}(\delta\rho)}.
+\]
+However, also 
+\[
+    d_{n+1} =  \norm{\Phi^{2n+2}(\delta\rho)} \leq  \norm{\Phi^{2n}(\delta\rho)} = d_n,
+\]
+so this cannot yield growth. \\
+If we were to choose a non-hermitian channel (which seems to be the only freedom we have in this construction), then we would have 
+\[
+    d_n = \norm{\Phi^{n\dag}\Phi^{n}(\delta\rho)}.
+\]
+But this still fails due to DPI.
+\subsection{$\rho_{cg}$ from the unperturbed state reference}
+We consider the following quantity 
+\[
+    \rho_{cg} = \sum_i\frac{p_i}{q_i}\sqrt{\rho}\Pi_i\sqrt{\rho},
+\]
+and take the perturbation of $\rho$ as a unitary transformation $\rho_\epsilon = \rho+\delta\rho$. \\
+In essence, looking back at the perturbed state via the non-perturbed one
+\[
+    \rho_{cg,t} = \sum_i\frac{\Tr(\Pi_i(\rho_t+\delta\rho_t))}{\Tr(\Pi_i\rho_t)}\sqrt{\rho_t}\Pi_i\sqrt{\rho_t} = \sum_i\sqrt{\rho_t}\Pi_i\sqrt{\rho_t}  + \sum_i\frac{\Tr(\Pi_i(\delta\rho_t))}{\Tr(\Pi_i\rho_t)}\sqrt{\rho_t}\Pi_i\sqrt{\rho_t},
+\]
+and the first term on the rhs can be moved to the left, leaving us with 
+\[
+     \rho_{cg,t} - \rho_t  = \sum_i\frac{\Tr(\Pi_i(\delta\rho_t))}{\Tr(\Pi_i\rho_t)}\sqrt{\rho_t}\Pi_i\sqrt{\rho_t} \equiv\delta\rho_{cg,t}.
+\]
+Now we can take the time derivative of this perturbation, i.e. 
+\[
+    \Dot{\delta\rho_{cg,t}} = \sum_i\Big(\frac{\delta \dot p_i}{q_i}-\frac{\delta p_i\,\dot q_i}{q_i^2}\Big)\sqrt{\rho_t}\Pi_i\sqrt{\rho_t}+\sum_i\frac{\delta p_i}{q_i}\left(\dot {\sqrt{\rho_t}}\Pi_i\sqrt{\rho_t}+\sqrt{\rho_t}\Pi_i\dot{ \sqrt{\rho_t}}\right) 
+\]
+Note that if we consider the initial state (reference) to be pure, then $\sqrt{\rho_t} =\rho_t$ and $\rho_t\Pi_i\rho_t = q_i(t)\rho_t$. Then we have for the perturbation
+\[
+    \Dot{\delta\rho_{cg,t, pure}} = \sum_i\Big(\frac{\delta \dot p_i}{q_i}-\frac{\delta p_i\,\dot q_i}{q_i^2}\Big)q_i(t)\rho_t+\sum_i\frac{\delta p_i}{q_i}\left(-i[H,\rho_t]\Pi_i\rho_t-\rho_t\Pi_ii[H,\rho_t]\right) 
+\]
+But also, differentiating the term $\odv{}{t}\rho_t\Pi_i\rho_t = \dot q_i(t)\rho_t + q_i(t)\dot \rho_t$.\\ 
+Thus it reduces to 
+\[
+    \Dot{\delta\rho_{cg,t, pure}} = \sum_i\Big(\frac{\delta \dot p_i}{q_i}-\frac{\delta p_i\,\dot q_i}{q_i^2}\Big)q_i(t)\rho_t+\sum_i\frac{\delta p_i}{q_i}\left(\dot q_i(t)\rho_t + q_i(t)\dot \rho_t\right) 
+\]
+And two of the terms cancel, leaving
+\[
+    \Dot{\delta\rho_{cg,t, pure}} = \sum_i\Big(\frac{\delta \dot p_i}{q_i}\Big)q_i(t)\rho_t+\sum_i\frac{\delta p_i}{q_i}\left(q_i(t)\dot \rho_t\right) = \sum_i\big(\delta \dot p_i\rho_t + \delta p_i\dot\rho_t\big)=\odv{}{t}(\sum_i\delta p_i)\rho_t =0,
+\]
+since the term
+\[
+    \sum_i\delta p_i = \Tr(\sum_i\Pi_i\delta\rho) = \Tr(\delta\rho) = 0.
+\]
+Ok, apart from this, not focusing on the initial pure states, we have the time derivative of the state
+\[
+    \Dot{\rho_{cg,t}} = -i[H,\rho_t] + \odv{}{t}\delta\rho_{cg,t} = -i[H,\rho_{cg,t}] + \odv{}{t}\delta\rho_{cg,t} + i[H,\delta\rho_{cg,t}],
+\]
+where we can plug in for the perturbation of rho cg, to get
+\begin{align}
+    \dot{\rho}_{cg,t}={}&-i[H,\rho_{cg,t}]\nonumber\\&+\sum_i\left(\frac{\delta\dot p_i}{q_i}-\frac{\delta p_i\,\dot q_i}{q_i^2}\right)\sqrt{\rho_t}\Pi_i\sqrt{\rho_t}\nonumber\\&+\sum_i\frac{\delta p_i}{q_i}\left(\dot{\sqrt{\rho_t}}\Pi_i\sqrt{\rho_t}+\sqrt{\rho_t}\Pi_i\dot{\sqrt{\rho_t}}\right)\nonumber\\&+i\left[H,\sum_i\frac{\Tr(\Pi_i\delta\rho_t)}{\Tr(\Pi_i\rho_t)}\sqrt{\rho_t}\Pi_i\sqrt{\rho_t}\right].
+\end{align}
+So we use the usual Schrodinger equation
+\[
+    \dot \rho = -i[H,\rho]
+\]
+and the time derivative of the perturbation as 
+\[
+    \Dot{\delta\rho_{cg,t}} = \sum_i\Big(\frac{\delta \dot p_i}{q_i}-\frac{\delta p_i\,\dot q_i}{q_i^2}\Big)\sqrt{\rho_t}\Pi_i\sqrt{\rho_t}+\sum_i\frac{\delta p_i}{q_i}\left(\dot {\sqrt{\rho_t}}\Pi_i\sqrt{\rho_t}+\sqrt{\rho_t}\Pi_i\dot{ \sqrt{\rho_t}}\right),
+\]
+where $p_i = \Tr(\Pi_i(\rho_t+\delta\rho_t))$, $q_i = \Tr(\Pi_i\rho_t)$ and $\delta p_i = \Tr(\Pi_i\delta\rho_t)$
+
+\section{Golden braid}
+\begin{tcolorbox}[enhanced,colframe=gold,colback=gold!12,boxrule=2.5pt,arc=5mm,left=10mm,right=10mm,top=2mm,bottom=4mm,drop fuzzy shadow={gold!70!yellow},borderline={1pt}{3pt}{yellow!85!white},borderline={0.8pt}{4.5pt}{gold!80!orange}]\begin{align}\dot{z}&=X_H(z)=\mathbf{J}\nabla_z H(z),\\\dot{\delta z}_i(t)&=\mathbf{J}D^2H(z(t))_{ij}\cdot\delta z_j(t).\end{align}
+\end{tcolorbox}
+\section{Golden braid resolution}
+If we take the Schrodinger equation and any other that satisfies the golden braid analogy, we have
+\[
+    \dot{\rho} = -i[H,\rho], \quad \delta\dot{\rho}  =f(\rho)\delta\rho
+\]
+But then Schrodinger is forced even in the second equation, 
+\[
+    \dot{\rho} = -i[H,\rho], \quad \delta\dot{\rho}  =-i[H,\delta\rho],
+\]
+and we still have zero Lyapunov exponents. \\
+If we define the instant (not infinite time) lyapunov exponents as 
+\[  
+    \lambda = \odv{}{t}\ln \norm{\delta z(t)}
+\]
+and the euclidean norm leads to 
+\[
+    \odv{}{t}\norm{\delta z(t)} = \odv{}{t} \sqrt{\delta z(t)^T\delta z(t)} = \frac{1}{2}\frac{\delta \dot z(t)^T\delta z(t) + \delta z(t)^T\delta \dot z(t)}{\sqrt{\delta z(t)^T\delta z(t)}}
+\]
+And the lyaps have the following form
+\[  
+    \lambda = \frac{\delta  z(t)^T\delta \dot z(t)}{\delta z(t)^T\delta z(t)}
+\]
+so if we substitute in for the $\delta \dot z$ from the golden braids, we have
+\[
+    \boxed{\lambda(t)=\frac{\delta{z}^{T}JD^{2}H(z)\delta{z}}{\delta{z}^{T}\delta{z}}}.
+\]
+We have to note that this is not an exact analogy of the Lyapunov exponents. This is an instant change in the perturbation, since the finite time Lyapunov exponents is given by 
+\[  
+    \lambda(t) = \frac{1}{t}\ln \frac{\norm{\delta z(t)}}{\norm{\delta z(0)}}.
+\]
+To get this form, we would have to integrate over our expression. 
+\subsection{A way to go about the golden braid}
+If we consider our objects that should fulfil the golden braid equation, then we can impose they are a function of the density matrix.
+\[
+    x = f(\rho), \delta x = D(f(\rho))[\delta\rho]
+\]
+If we do this, then the function should be
+\begin{enumerate}
+    \item Non-linear - otherwise $\delta x = f(\delta\rho)$, which may not be a problem, but does not satisfy the classical analogy of dependence on $\rho$.
+    \item Non-invertible - otherwise this is just a reparametrization of the density matrices and is bound to fail due to Schrodinger. 
+    \item Uniqueness - If we impose a non-invertible transformation, then two different states may give the same $x$, but can lead to different trajectories. 
+\end{enumerate}
+The problem with non-invertibility is usually the data processing inequality. \\
+If we start with some classical concept, like probabilities, the analogy should be somewhat clearer. We take the diagonal part of the density matrix, call it $\tau = \rho_{diag}$ and evolve the $\rho$ underneath. Then we could perturb the $\rho$ and see how it affects the probabilities in the following evolution. Then it would be $\tau(t) = F(\rho(t))$, where $F$ is the linear non-invertible function on $\rho$. The time derivative is
+\[
+    \Dot{\tau(t)} = -iF([H,\rho(t)])
+\]
+and the perturbations are 
+\[
+    \Dot{\delta\tau(t)} = -iF([H,\delta\rho(t)])
+\]
+If we decompose the density matrix into the diagonal $\Delta$ and off-diagonal elements $\sigma$, 
+\[
+    \rho = \Delta+\sigma,
+\]
+we then have for Schrodinger
+\[
+    \dot\rho = -i[H,\Delta] -i[H,\sigma]
+\]
+But we will be taking only the diagonal parts of this equation at the end, and exploring the first term in indices, we have
+\[
+    [H,\Delta]_{ij} = \sum_k H_{ik}\Delta_{kj} - \Delta_{ik}H_{kj} =  c_jH_{ij}- c_iH_{ij}.
+\]
+Here $c_i$ are the elements of $\Delta$ in the correspoding indices. Taking the diagonal part of this result is identically zero. Thus we are left with
+\[
+    \Dot{\tau(t)} = -iF([H,\sigma(t)]),
+\]
+so only the offdiagonal elements of $\rho$ contribute to the evolution. \\
+Our proposed lyaps have the following form
+\[
+    \lambda(t)   = \odv{}{t}\ln\norm{\delta\tau(t)}
+\]
+which leads to 
+\[
+    \boxed{\lambda(t) =\frac{-i\Tr(\delta\tau[H,\delta\rho])}{\Tr(\delta\tau^2)}}.
+\]
+This being the instantaneous rate. If we wish to develop the true analogous lyapunov exponents, we would have 
+\[
+    \lambda_\tau(t) = \frac{1}{t}\ln \frac{\norm{\delta \tau(t)}}{\norm{\delta \tau(0)}}
+\]
+Note that we do not have to consider only the probabilites. We have used a dephasing channel, but we can also use an arbitrary qm channel, satisfying $\delta\tau = F(\delta\rho)$. Using this, the lyap definition changes to 
+\[
+    \lambda(t) =\frac{-i\Tr(\delta\tau F([H,\delta\rho]))}{\Tr(\delta\tau^2)},
+\]
+or using only the perturbation of the original density matrix, we have 
+\[
+    \lambda(t) =\frac{-i\Tr(F(\delta\rho) F([H,\delta\rho]))}{\Tr(F(\delta\rho)^2)},
+\]
+So, to explain the correspondence, it is exact, for the following transformation
+\[
+    z = (p_i,q_i) \leftrightarrow \tau = (p_i)
+\]
+Ok, exploring this a bit further in the same manner as before, we have the initial perturbation parameter, so $\rho_\epsilon = U_\epsilon\rho U_\epsilon^\dag$. Now, we can define the perturbation as the linearized form 
+\[
+    \delta\rho_i(0) = -i[A_i,\rho(0)],
+\]
+where $A_i$ are the generators of the perturbations. These stay fixed throughout the evolution. The perturbation of our probabilites reduce then to 
+\[
+     \delta \tau_i (t) = -iF(U[A_i,\rho(0)]U^\dag)
+\]
+and taking the time derivative, 
+\[
+    \delta \dot \tau_i (t) = -F([H,U[A_i,\rho(0)]U^\dag])
+\]
+These lead to the following lyaps
+\[
+    \lambda_i(t)=-i\frac{\Tr(F(U[A_i,\rho(0)]U^\dag)F([H,U[A_i,\rho(0)]U^\dag]))}{\Tr(F(U[A_i,\rho(0)]U^\dag)^2)}
+\]
+Hmm, i need to figure out if there should be one lyap for every generator, or for it to be some sum over the generators.
+\subsection{Probabilistic classical Lyapunov exponents}
+We try to model the analogous approach to the lyaps we have constructed and try to link it to the classical tangent space construction. \\
+As we have the conjectured equivalence between the phase space and qm probabilities, we can try to do this even classically. We thus introduce a classical probability map $T: \mathcal{M}\to\mathcal{F}$ mapping the phase space to the probability space. Hence, for each phase space point $z\in \mathcal{M}$, we have a probability distribution $T(z)\equiv p \in \mathcal{F}$. We also have the equations of motion, as 
+\[
+    z(t) = \phi^t(z(0))
+\]
+\[
+    \delta z(t) = D\phi^t(z(0))\delta z(0)
+\]
+And also the equations for the probabilities
+\[
+    T(z(t)) = T(\phi^t(z(0)))
+\]
+and their perturbations as 
+\[
+    \delta T(z(t)) = DT(z(t))D\phi^t(z(0))\delta z(0),
+\]
+which initially is
+\[
+     \delta T(z(0)) = DT(z(0))\delta z(0),
+\]
+since the derivative of the flow is identity at $t=0$. Thus, constructing the probabilistic lyaps leads to 
+\[
+    \lambda_{pclas}(t, \delta z(0)) = \frac{1}{t}\ln\frac{\norm{\delta p(t)}}{\norm{\delta p(0)}} = \frac{1}{t}\ln\frac{\norm{DT(z(t))D\phi^t(z(0))\delta z(0)}}{\norm{DT(z(0))\delta z(0)}}
+\]
+in contrast to 
+\[
+    \lambda_{clas}(t,\delta z(0))=\frac{1}{t}\ln\frac{|D\phi^t(z(0))\delta z(0)|}{|\delta z(0)|}
+\]
+Now, in some specific cases concerning the probability map, these two lyaps can be equal. However we aren't interested in the exact numerical equality, we are concerned with the question if both of them measure qualitatively the same behaviour. \\
+Now we have multiple things to check
+\subsubsection{$\{\lambda_{pclas} = \sigma\}?$}
+That is, do the probabilistic lyaps generate the whole classical spectrum of lyaps? Now this has to be stated as a nontrivial condition on T. The needed conditions by ChatGPT are such that:\\
+Let T be a continuously differentiable probability map satisfying
+$T_i(z)>=0$ and $\sum_i T_i(z)=1$. Assume that there exist constants $0<c<=C<\infty$ such that, along the trajectory z(t),
+\[
+    c|v|<=\|DT(z(t))v\|<=C|v|
+\]
+for every $v\in T_{z(t)}\mathcal M$. In particular,
+$\ker DT(z(t))=\{0\}$. Under these sufficient conditions, the
+probabilistic and classical asymptotic Lyapunov spectra coincide
+whenever the classical limits exist. But this seems to be a very strong condition. We do not necesarily need for the probabilistic lyaps to generate the exact ones. 
+
+\begin{enumerate}
+    \item Do these two version approach each other in the infinite limit and if so, under what assumptions on T?
+    \item If they do, does the Pesin, Ruelle, etc. hold for the probabilistic ones?
+    \item We can link the quantum proposed ones to the classical probabilistic, can we somehow infer the classical ones, omitting the map T?
+    \item Whether the particular probability map T satisfies the conditions needed to recover all classical exponents, not just one selected direction.
+\end{enumerate}
+\paragraph{Comparing POVMs with the Markov Kernels}
+For us, Markov Kernel (MK) assigns a probability distribution to each phase space point z, i.e. $K(A| z) = K(A,z)$, so the probability that the outcome lies in a set A, given the system is z.  Now of course, for each fixed z, this must be normalized.\\
+Now it seems that there is ambiguity in defining the probability map from the phase space.\\
+According to (https://arxiv.org/pdf/2609.27484), they also do this in the classical case, but in a different way. Suppose we have a phase space point $z = (p,q)$.  We can either associate a joint probability distribution with this point, for instance a Dirac measure concentrated at $z$, or introduce a probability map $F$ mapping this point to a probability vector. Alternatively, as done in the paper, we can introduce a scalar observable $\psi(z)$ and study the growth of its perturbations directly. \\
+What we have done, is for each "phase space point" is consider only its probabilities, i.e. a distribution over measurement outcomes of the point.\\
+Retiterating, we have 
+\[
+    \rho \to \{p_i\} \leftrightarrow z \to \{f_i(z)\}
+\]
+seems like the classical analogy, if $f_i$ is a probability mapping. This then defines a Markov Kernel, via $ K(z, \{i\}) = f_i(z)$. We then have 
+\[
+    p_i = \Tr(\rho \Pi_i) \leftrightarrow f_i(z) = K(z,i),
+\]
+where we have not defined the specific POVM, nor the classical distribution. 
+\section{Numerical tests}
+We will test both approaches on the Bose-Hubbard model 
+\[
+    \hat{H}^{(k-l)} = \sum_{i=k}^{l} \Big[-t\left(f_i^\dagger f_{i+1}+\mathrm{h.c.}\right)+V n_i^f n_{i+1}^f -t'\left(f_i^\dagger f_{i+2}+\mathrm{h.c.}\right)+V'n_i^f n_{i+2}^f \Big],
+\]
+where we expect chaotic behaviour if $t',V' \neq 0 $. For this model we run the Benettini algorithm for the two pairs of two sets of differential equations, 
+\subsection{coarse grained rho} 
+\[
+    \dot \rho = -i[H,\rho]
+\]
+\[
+    \Dot{\delta\rho_{cg,t}} = \sum_i\Big(\frac{\delta \dot p_i}{q_i}-\frac{\delta p_i\,\dot q_i}{q_i^2}\Big)\sqrt{\rho_t}\Pi_i\sqrt{\rho_t}+\sum_i\frac{\delta p_i}{q_i}\left(\dot {\sqrt{\rho_t}}\Pi_i\sqrt{\rho_t}+\sqrt{\rho_t}\Pi_i\dot{ \sqrt{\rho_t}}\right),
+\]
+where $p_i = \Tr(\Pi_i(\rho_t+\delta\rho_t))$, $q_i = \Tr(\Pi_i\rho_t)$ and $\delta p_i = \Tr(\Pi_i\delta\rho_t)$.
+\subsection{Probabilistic approach}
+\[
+     \delta \tau_i (t) = -iF(U[A_i,\rho(0)]U^\dag),
+\] 
+where $F$ is the quantum pinching map, and
+\[
+    \delta \dot \tau_i (t) = -F([H,U[A_i,\rho(0)]U^\dag])
+\]
+\end{document}

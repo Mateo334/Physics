@@ -1,0 +1,130 @@
+\documentclass[11pt,a4paper]{beamer}
+\usepackage{amsmath,amssymb}
+\DeclareMathOperator{\Tr}{Tr}
+\title{Quantum chaos: geometry, measurements and entropy}
+\subtitle{A short research overview for Cunlu Zhou}
+\author{}
+\date{}
+\begin{document}
+
+\begin{frame}
+  \titlepage
+  \centering\small Finite-dimensional dynamics; constructions and open questions
+\end{frame}
+
+\begin{frame}{Motivation: a quantum tangent problem}
+  Classical trajectories and their perturbations form a coupled system:
+  \[
+    \dot z=J\nabla H(z),\qquad
+    \dot{\delta z}=JD^2H(z(t))\delta z.
+  \]
+  For closed quantum dynamics, the actual state tangent satisfies
+  \[
+    \dot\rho=-i[H,\rho],\qquad
+    \dot{\delta\rho}=-i[H,\delta\rho].
+  \]
+  \begin{itemize}
+    \item Common unitary evolution preserves unitarily invariant distances.
+    \item Can operational perturbations or probabilities reveal useful finite-time stretching?
+    \item This obstruction is not a claim that quantum systems cannot be chaotic.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Generating history-effect cones}
+  For fixed finite-dimensional unitary \(U\), choose Kraus operators
+  \(X_i\) with \(\sum_i X_i^\dagger X_i=I\). Let
+  \[
+    K_{\mathbf i}=U^{N-1}X_{i_N}U^\dagger
+      \cdots U^\dagger X_{i_1},\qquad
+    \Pi_{\mathbf i}=K_{\mathbf i}^\dagger K_{\mathbf i}.
+  \]
+  \textbf{Goal:} one partition for each \(U\), such that for every state
+  \(\rho\) and \(\epsilon>0\), all sufficiently large \(N\) admit
+  \[
+    \left\|\rho-\sum_{\mathbf i}c_{\mathbf i}\Pi_{\mathbf i}\right\|_2
+    <\epsilon,\qquad c_{\mathbf i}\geq 0.
+  \]
+  \small The notebook proposes a filter plus dense unitary words.
+  Its construction needs independent proof checking. Cone coefficients
+  may amplify rare histories; generation alone does not imply entropy saturation.
+\end{frame}
+
+\begin{frame}{Observational entropy and its rate}
+  Fix a POVM \(E_i\), with nonzero \(V_i=\Tr E_i\), and set
+  \(p_i(t)=\Tr(E_i\rho_t)\). For positive probabilities,
+  \[
+    S_{\rm obs}(\rho)=-\sum_i p_i\log\frac{p_i}{V_i},\qquad
+    DS_{\rm obs}(\rho)[A]
+      =-\sum_i\Tr(E_iA)\left(\log\frac{p_i}{V_i}+1\right).
+  \]
+  Along \(\dot\rho=-i[H,\rho]\), trace preservation gives
+  \[
+    \frac{dS_{\rm obs}}{dt}
+      =i\sum_i\Tr(E_i[H,\rho_t])
+        \log\frac{p_i(t)}{V_i}.
+  \]
+  \small Question: does a \emph{fixed} readout show a robust intermediate
+  growth window? The rate depends on the POVM and is not by itself a
+  Lyapunov exponent. Zero probabilities require separate limiting treatment.
+\end{frame}
+
+\begin{frame}{A distinct Fr\'echet derivative}
+  For two preparations measured by the same fixed POVM, define
+  \(D_E(p\|q)=\sum_i p_i\log(p_i/q_i)\). If the initial state varies
+  in direction \(A\), both probability laws vary:
+  \[
+    DD_E[A]=\sum_i Dp_i[A]\log\frac{p_i}{q_i}
+      -\sum_i\frac{p_i}{q_i}Dq_i[A].
+  \]
+  Here \(A\) is traceless, the probabilities are positive, and
+  \[
+    p_i=\Tr(E_iU_t\rho U_t^\dagger),\quad
+    q_i=\Tr(E_iU_tU_\epsilon\rho U_\epsilon^\dagger U_t^\dagger).
+  \]
+  \small This derivative is with respect to the initial state, not time:
+  it is \emph{not} the observational entropy rate. Each time is a fresh
+  final-only readout, with no intermediate measurement backaction.
+\end{frame}
+
+\begin{frame}{Invariant area: what the geometry already says}
+  Let Hermitian tangent vectors \(X,Y\) evolve by the same unitary.
+  Their Hilbert--Schmidt parallelogram area obeys
+  \[
+    \mathcal A^2
+      =\Tr(X^2)\Tr(Y^2)-\bigl(\Tr(XY)\bigr)^2.
+  \]
+  Since \(X_t=U_tXU_t^\dagger\) and similarly for \(Y\),
+  \[
+    \Tr(X_tY_t)=\Tr(XY),\qquad \mathcal A_t=\mathcal A_0.
+  \]
+  \begin{itemize}
+    \item More generally the full Gram matrix, and its volume, are invariant.
+    \item This covers jointly transported tangents, not every possible
+    restricted-generator or four-corner construction.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Two proposals to discuss}
+  \textbf{Probabilistic Lyapunov exponents.}
+  For preparation parameters \(\theta_a\) and a fixed final POVM, study
+  \[
+    R_{ia}(t)=\left.\frac{\partial p_i(t,\theta)}
+      {\partial\theta_a}\right|_{\theta=0},\qquad
+    G(t)=R(t)^{T}W(t)R(t).
+  \]
+  On identifiable directions, compare generalized singular values of
+  \(G(t)\) relative to \(G(0)\). This is a proposed finite-time readout
+  spectrum; specify weights, null directions and limiting procedure.
+
+  \medskip
+  \textbf{Petz-recovered coarse-grained state.} For
+  \(\sigma=I/d\), set \(p_i=\Tr(E_i\rho)\) and
+  \[
+    \rho_{\rm cg}=\sum_i\frac{p_i}{\Tr E_i}E_i.
+  \]
+  Can its dynamics or response yield a useful operational geometry?
+  Recovery, iteration and norm must be specified; no growth or
+  entropy--Lyapunov identity has yet been established.
+\end{frame}
+
+\end{document}

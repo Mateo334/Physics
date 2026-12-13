@@ -1,0 +1,163 @@
+{
+  "status": "numerically tested; five matched Slater preparations",
+  "command": "python calculations/code/fermion_gaussian_slater_uncertainty_20261211.py",
+  "source_sha256": {
+    "fermion_gaussian_slater_uncertainty_20261211.py": "06e760eaca410990dd596010e3801282c2fd72c2b7b0eae82c5190eafde6cdeb",
+    "fermion_sparse_staged_20261204.py": "803814f5929c77391032905f1dbe583e3c6239169b2fcf60182b723469aa3cbc"
+  },
+  "seed": null,
+  "tolerance": 1e-09,
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.2.3",
+    "scipy": "1.15.1"
+  },
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "parameters": {
+    "L": 24,
+    "N": 4,
+    "dimension": 10626,
+    "sites": "1..24",
+    "nearest_hopping": 1,
+    "nearest_interaction": 1,
+    "next_nearest": [
+      0,
+      0.96
+    ],
+    "reflection_restriction": false
+  },
+  "preparation": "Localized Gaussian orbitals exp(-(j-center)^2/(4 sigma^2))*exp(i*k*j), QR orthonormalized, with determinants in itertools.combinations site-occupation order. Sigma is the untruncated single-orbital probability width before orthonormalization; these are fermionic Slater states, not bosonic/Glauber coherent states.",
+  "variance_definition": "||H psi - <H> psi||^2; independently checked against ||H psi||^2 - <H>^2",
+  "checks": {
+    "hamiltonian_hermiticity": 0.0,
+    "orbital_orthogonality": 6.388257529426053e-16,
+    "state_norm_error": 1.1102230246251565e-15,
+    "mean_imaginary": 2.749536709423239e-16,
+    "second_moment_variance_disagreement": 2.9387603461827894e-13
+  },
+  "preparations": [
+    {
+      "centers": [
+        3,
+        9,
+        15,
+        21
+      ],
+      "sigma": 1.5,
+      "momentum": 0.0,
+      "momentum_in_pi": 0.0,
+      "state_norm": 1.0,
+      "models": {
+        "0.0": {
+          "mean_energy": -7.3874232191615405,
+          "variance": 0.07186430016591225,
+          "energy_uncertainty": 0.26807517633289407
+        },
+        "0.96": {
+          "mean_energy": -13.031857455002266,
+          "variance": 0.6690769177445378,
+          "energy_uncertainty": 0.8179712206089759
+        }
+      }
+    },
+    {
+      "centers": [
+        3,
+        9,
+        15,
+        21
+      ],
+      "sigma": 1.5,
+      "momentum": 1.5707963267948966,
+      "momentum_in_pi": 0.5,
+      "state_norm": 0.9999999999999989,
+      "models": {
+        "0.0": {
+          "mean_energy": 0.020240276724797477,
+          "variance": 1.6838126293283666,
+          "energy_uncertainty": 1.2976180598806286
+        },
+        "0.96": {
+          "mean_energy": 5.833257701237086,
+          "variance": 2.402575369317732,
+          "energy_uncertainty": 1.5500243124924629
+        }
+      }
+    },
+    {
+      "centers": [
+        3,
+        9,
+        15,
+        21
+      ],
+      "sigma": 1.5,
+      "momentum": 3.141592653589793,
+      "momentum_in_pi": 1.0,
+      "state_norm": 1.0,
+      "models": {
+        "0.0": {
+          "mean_energy": 7.427903772611135,
+          "variance": 0.0997423982171762,
+          "energy_uncertainty": 0.315820199191211
+        },
+        "0.96": {
+          "mean_energy": 1.7834695367704048,
+          "variance": 0.29462899609064236,
+          "energy_uncertainty": 0.5427973803277263
+        }
+      }
+    },
+    {
+      "centers": [
+        3,
+        5,
+        7,
+        9
+      ],
+      "sigma": 1.5,
+      "momentum": 0.0,
+      "momentum_in_pi": 0.0,
+      "state_norm": 0.9999999999999996,
+      "models": {
+        "0.0": {
+          "mean_energy": -6.022943555148171,
+          "variance": 0.4607403650950048,
+          "energy_uncertainty": 0.6787785832618799
+        },
+        "0.96": {
+          "mean_energy": -8.080448991752585,
+          "variance": 2.5643837497381603,
+          "energy_uncertainty": 1.6013693358304824
+        }
+      }
+    },
+    {
+      "centers": [
+        3,
+        9,
+        15,
+        21
+      ],
+      "sigma": 3.0,
+      "momentum": 0.0,
+      "momentum_in_pi": 0.0,
+      "state_norm": 1.0,
+      "models": {
+        "0.0": {
+          "mean_energy": -7.329459705048844,
+          "variance": 0.24178914708380955,
+          "energy_uncertainty": 0.4917205985962044
+        },
+        "0.96": {
+          "mean_energy": -13.169491392444879,
+          "variance": 0.6220381709735321,
+          "energy_uncertainty": 0.7886939653462122
+        }
+      }
+    }
+  ]
+}

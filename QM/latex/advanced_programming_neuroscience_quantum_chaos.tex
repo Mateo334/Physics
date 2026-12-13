@@ -1,0 +1,504 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{listings}
+\geometry{margin=25mm}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\atanTwo}{atan2}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible}
+\title{Advanced Scientific Programming for Neural Sequences and Quantum Chaos}
+\author{A practical research guide}
+\date{}
+\begin{document}
+\maketitle
+\tableofcontents
+
+\section{Scope and how to use this guide}
+This guide is a curriculum and working manual, not a claim that every technique
+listed is necessary. The shared core is numerical linear algebra, dynamical
+systems, inference and reproducible experiments. The neuroscience track
+concerns sequence recordings in medial entorhinal cortex (MEC) and recurrent
+rate models, as studied by Soledad Gonzalo Cogno and collaborators. The quantum
+track concerns exact closed-system dynamics and finite-time readout
+sensitivity. They share tools, not an asserted physical mechanism: a neural
+population trajectory is not evidence of quantum dynamics, and a ring-shaped
+plot is not proof of chaos.
+
+Work through Sections 2--5 first. Then implement the neuroscience and quantum
+projects in Sections 6--9. Optimization, performance and optional specialist
+tools follow. Run each proposed calculation with small synthetic controls
+before interpreting recordings or expensive simulations. Equations below
+define generic instructional models unless explicitly identified as results
+from the cited local context. Example code is illustrative and has not been
+run as part of this document.
+
+\section{Biological and data orientation}
+Neurons communicate through spikes and synapses. MEC is a brain region involved
+in spatial and temporal processing; a recording samples only some of its cells.
+A spike recording provides event times for identified units; units can be
+missed or incorrectly split or merged. Calcium imaging measures fluorescence,
+an indirect, temporally filtered and noisy proxy for activity. Deconvolution
+produces estimated events, not ground-truth spikes. Imaging cells and
+electrophysiology units are observations with different noise and sampling
+properties, not interchangeable measurements.
+
+Let $X\in\mathbb R^{T\times N}$ hold $T$ time bins and $N$ cells, with
+$X_{ti}$ the observed or estimated activity of cell $i$. Store timestamps,
+sampling rates, session and animal identifiers, movement and valid-data masks,
+preprocessing parameters and unit labels alongside the array. A session is
+not an independent animal; repeated time bins within a session are strongly
+dependent. Ask whether the scientific unit is a neuron, sequence, session or
+animal before constructing confidence intervals.
+
+The local source note reports repeated minute-scale ordered population
+sequences in MEC recordings, including independent imaging and spiking
+evidence. The 2026 recurrent-network study is a preprint; its learned
+connectivity is model-inferred, not directly measured synapses. Neither
+identifies a unique biological generating mechanism. A ring in activity
+space is not a literal anatomical ring. The sources and their limitations
+are listed in Section 15.
+
+\section{Programming foundations: the non-negotiable core}
+\subsection{Shapes, units and invariants}
+Annotate the shape and units of each major object: activity $X$ is
+$T\times N$; state $h$ is $N$; recurrent connectivity $W$ is $N\times N$,
+with $W_{ij}$ from neuron $j$ to neuron $i$; a density matrix $\rho$ is
+$d\times d$ complex Hermitian; a POVM has $M$ effects $E_m$, each $d\times d$.
+Use seconds for time, hertz for frequency and specify whether logarithmic
+rates are per second or per kick. Explicitly document row versus column
+conventions and the order in a matrix product.
+
+Use Python, NumPy and SciPy as a practical baseline, with a plotting library
+and a test runner. Master slicing, broadcasting, views versus copies, random
+generators, complex conjugation, vectorization, sparse matrices and profiling.
+Use float64/complex128 until an accuracy study justifies less precision. Never
+form an inverse merely to solve a linear system: use a factorization or a
+least-squares solver. Check singular values before trusting an answer.
+
+\subsection{Experiment contracts}
+Before coding, write the hypothesis, observable, null model, train/test split,
+primary metric, uncertainty unit and a failure criterion. Record data version,
+seed, software versions, thread count, device, tolerances, solver status and
+code revision. Save raw outputs and metadata without silently overwriting
+existing artifacts. A random seed alone does not ensure bitwise reproducibility
+across hardware and parallel libraries.
+
+Small tests should cover dimensions, finite values, limiting cases and a
+separate implementation on tiny inputs. Compare numerical derivatives over
+several step sizes, not one. Inspect residuals relative to problem scale:
+for $Ax=b$, report $\|Ax-b\|/(\|A\|\|x\|+\|b\|)$ as well as a condition
+estimate. A small residual does not guarantee a small solution error when
+$A$ is ill-conditioned.
+
+\section{Linear algebra and dynamical systems toolkit}
+\subsection{SVD and conditioning}
+For centered $X=U\Sigma V^\top$, the columns of $V$ are cell-space
+loadings and the columns of $U\Sigma$ are time-dependent scores. Singular
+values determine numerical rank relative to a stated tolerance and the noise
+scale. The ratio $\sigma_{\max}/\sigma_{\min}$ on the retained subspace
+measures sensitivity. Center using training data only, then apply that same
+mean to held-out data. Standardizing each cell changes the scientific question:
+it assigns comparable weight to weak and strong cells, and may amplify noise.
+
+Avoid the covariance route when small singular directions matter: forming
+$X^\top X$ squares the condition number. For a very long recording, randomized
+or incremental SVD can reduce memory, but compare its leading subspace against
+an exact SVD on a smaller sample. Nearly degenerate PCs can rotate inside their
+shared subspace; compare projectors or principal angles, not individual
+loading signs.
+
+\subsection{Integration and stability}
+For $\dot x=f(x,t)$, first test an integrator on a problem with known
+solution. Compare time steps $h,h/2,h/4$, and distinguish integration error
+from observational or model error. Euler is useful for understanding but can
+be unstable for stiff problems; adaptive implicit methods can be preferable.
+With stochastic forcing, specify the stochastic differential equation and
+its interpretation. In Euler--Maruyama the noise increment scales as
+$\sqrt{\Delta t}$, not $\Delta t$.
+
+For a deterministic trajectory, perturbations satisfy
+$\dot{\delta x}=D f(x(t),t)\delta x$. Products of Jacobians can overflow:
+periodic QR orthogonalization accumulates logarithms of diagonal magnitudes.
+Finite-time QR rates depend on the initial frame; singular values of the
+complete tangent map give finite-time principal stretches. Classical chaos
+requires appropriate long-time and dynamical qualifications, not merely a
+positive finite-time rate.
+
+\section{Statistics and experimental design}
+Split by the intended generalization target: held-out time blocks for within-
+session prediction, sessions for new sessions, and animals for new animals.
+Randomly splitting adjacent bins leaks temporal correlation. For filtering or
+windowed features, insert a temporal gap at least as large as the relevant
+filter or window support; very slow drift can require larger gaps. Choose
+hyperparameters in inner training folds and report outer-fold performance.
+Fit centering, scaling, PCA, neuron selection and temporal alignment inside
+each training fold. For a new session, state explicitly which calibration data
+are allowed; fitting an embedding to the test session is transductive.
+
+Use controls that preserve the nuisance structure relevant to the hypothesis:
+independent circular shifts can preserve each cell's autocorrelation while
+disrupting cross-cell alignment, but their validity depends on approximate
+stationarity and adequate recording length. Block shuffles and trial
+permutations answer different null questions. Recompute the entire selection
+and fitting pipeline for each shuffle when selection affects the statistic.
+For $B$ randomly sampled null surrogates, a common one-sided Monte Carlo
+estimate is $(1+\#\{s_b\ge s_{\rm obs}\})/(B+1)$; report the construction
+and tail. Avoid interpreting nonsignificance as proof of absence.
+
+Bootstrap or permute at the independently sampled unit, often the animal,
+and respect nested sessions and cells. With few animals, report individual
+values and uncertainty rather than relying on a narrow cell-level interval.
+Correct for multiple comparisons or predefine a small family of primary tests.
+Keep an untouched final test set when exploring many alternatives. Simulation-
+based calibration, power analysis and negative controls are as important as
+the final $p$-value.
+
+\section{Neural sequence pipeline: from traces to held-out predictions}
+\subsection{Preprocess without creating the answer}
+Synchronize behavioural and neural clocks; check dropped frames, missing
+intervals, motion artifacts and baseline drift. Mark invalid intervals rather
+than silently interpolating long gaps. A slow filter can manufacture apparent
+slow correlations; compare raw fluorescence, estimated events and independent
+spiking where available. Frequency resolution is limited by recording length:
+a nominal period close to the session duration is weakly constrained. Plot
+raw traces and the full preprocessing transfer function.
+
+\subsection{Cell order and population phase are different objects}
+Fit two PCs on training time bins. For cell $i$, let $\ell_{i1},\ell_{i2}$
+be the two loading components. Its fixed ordering angle is
+\[ \theta_i=\atanTwo(\ell_{i2},\ell_{i1}). \]
+For each time bin, let $s_1(t),s_2(t)$ be the population scores; the phase is
+\[ \phi(t)=\atanTwo(s_2(t),s_1(t)). \]
+The former orders cells; the latter tracks a trajectory. Both depend on the
+chosen two-dimensional plane. Unwrap phase only across sufficiently continuous
+valid epochs and mask bins near the origin, where angle is unstable. Compare
+first-half and second-half orderings, allowing for rotation and reflection;
+fit once and show held-out sorted activity. Two displayed PCs do not imply
+the complete neural data have rank two.
+
+\begin{lstlisting}[language=Python]
+# X_train: time x cells; X_test has the same cells and preprocessing.
+mu = X_train.mean(axis=0)
+_, singular_values, vt = np.linalg.svd(X_train - mu, full_matrices=False)
+V = vt[:2].T                            # cells x 2
+cell_angle = np.arctan2(V[:, 1], V[:, 0])
+order = np.argsort(cell_angle)
+scores_test = (X_test - mu) @ V         # held-out time x 2
+phase = np.arctan2(scores_test[:, 1], scores_test[:, 0])
+radius = np.linalg.norm(scores_test, axis=1)
+# Set a radius threshold using training data only.
+\end{lstlisting}
+
+This is a generic illustrative analysis, not a faithful reproduction of the
+published processing pipeline. To reproduce the paper, follow its Methods,
+record binning and data type, and inspect its released code. Validate with
+synthetic phase-shifted activity with known missing cells, variable amplitudes
+and temporal gaps. A rotating two-dimensional artifact can also create a
+ring; compare shuffled and nonoscillatory controls.
+
+\subsection{Beyond a pretty raster}
+Calculate a spectrum with a stated window, sampling interval and uncertainty;
+inspect autocorrelation and stationarity across blocks. For event times
+$t_k$ of cell $i$, a descriptive phase-locking magnitude is
+\[ R_i=\left|\frac{1}{K_i}\sum_{k=1}^{K_i}e^{\mathrm{i}\phi(t_k)}\right|. \]
+Small event counts bias this upward; use an appropriate surrogate null and
+report $K_i$. A cell can be phase locked yet skip individual cycles. Separate
+frequency stability, ordering, cell participation and trial-to-trial
+variability. Compare behaviour-matched epochs, including immobility, and
+avoid causal claims from correlations with running.
+
+\section{Recurrent models: fit, simulate, challenge}
+Consider a leaky rate model with $h,r\in\mathbb R^N$,
+\[ \tau\dot h=-h+Wr+u(t),\qquad r_i=\sigma(h_i). \]
+Here $h$ is a latent activation, $\sigma$ may be a sigmoid, and $u$ is
+external input. These are phenomenological variables, not automatically
+biophysically measured voltages. Choose a time step small relative to the
+fastest relevant timescale and check convergence.
+
+\subsection{A tractable inverse problem}
+Given a prescribed target $F\in\mathbb R^{T\times N}$ with entries strictly
+between zero and one, set $H=\operatorname{logit}(F)$ and estimate its time
+derivative using a smoothing procedure fit only on training data. Define
+$Y=H+\tau\dot H$. With $A=F^\top$ and $B=Y^\top$, both $N\times T$,
+fit $WA\approx B$ by
+\[ \min_W\ \|WA-B\|_F^2+\alpha\|W\|_F^2,\qquad \alpha>0. \]
+This objective is convex in $W$ for fixed targets and derivative estimates.
+Use an augmented least-squares solve rather than explicitly computing an
+inverse:
+\[ \begin{bmatrix}A^\top\\ \sqrt{\alpha}I\end{bmatrix}W^\top
+ \approx \begin{bmatrix}B^\top\\ 0\end{bmatrix}. \]
+The logit and numerical differentiation are unstable near saturation and in
+noise; inspect margins and smoothing sensitivity. Clipping is a modelling
+choice that changes the targets and must be reported.
+
+Small on-trajectory residual does not establish an attracting orbit. Simulate
+the autonomous network from held-out initial states and perturbed states;
+measure phase drift, transverse distance, amplitude and failure rate. Use
+independent initial conditions and random seeds. Derivative estimates,
+hyperparameters and target templates must be fit within training data.
+Training through the nonlinear simulated trajectory generally makes the
+optimization nonconvex in $W$.
+
+\subsection{Identifiability and cyclic structure}
+If $A$ has low numerical rank, many $W$ give nearly the same $WA$.
+For exact data, any $\Delta W$ with $\Delta W A=0$ leaves the fitted
+on-trajectory response unchanged. Regularization selects one solution, not
+the uniquely true synaptic matrix. For cells ordered by sequence phase, a
+useful descriptive cyclic profile is
+\[ c(k)=\frac{1}{N}\sum_{i=0}^{N-1}W_{i,(i+k)\bmod N}. \]
+Compare this profile across independently fitted models and bootstrap
+resamples, but do not infer anatomical distance or measured connectivity.
+Profile agreement does not imply full-matrix agreement or stability. Test
+alternative feedforward, oscillatory-input and recurrent explanations using
+held-out predictions and, where possible, interventions.
+
+For periodic trajectories, integrate the variational equation over one
+period to obtain a monodromy matrix; its eigenvalues are Floquet multipliers.
+A neutral phase multiplier near one is expected for an autonomous periodic
+orbit, while transverse stability concerns the remaining multipliers.
+Near-degeneracy, finite integration error and deviations from exact periodicity
+make numerical interpretation delicate.
+
+\section{Downstream readout and temporal capacity}
+Given input features $F\in\mathbb R^{T\times N}$ and targets
+$Y\in\mathbb R^{T\times q}$, solve ridge regression
+\[ \min_{B\in\mathbb R^{N\times q}}\|FB-Y\|_F^2+\alpha\|B\|_F^2. \]
+Tune $\alpha$ in blocked training folds, evaluate on unseen cycles or sessions,
+and compare against constant and phase-only baselines. If the identical
+feature vector repeats at two times, a memoryless deterministic readout must
+give the same output at both times; it cannot represent two different
+targets at those inputs. Recurrence, external context or a nonrepeating
+input can change the problem, but must be specified and tested.
+
+\section{Quantum chaos: exact dynamics and readout sensitivity}
+\subsection{Exact state and tangent}
+Let $\rho_0$ be a $d\times d$ density matrix and $V_0$ a Hermitian,
+traceless derivative of a physically valid differentiable preparation family.
+For a fixed unitary $U_t$,
+\[ \rho_t=U_t\rho_0U_t^\dagger,\qquad V_t=U_tV_0U_t^\dagger. \]
+For effects $E_m\succeq0$ with $\sum_mE_m=I$, final-only outcome
+probabilities and derivatives are
+\[ p_m(t)=\Tr(E_m\rho_t),\qquad s_m(t)=\Tr(E_mV_t). \]
+No intermediate measurement or autonomous probability dynamics is assumed.
+Always test Hermiticity, positivity of $\rho$ within tolerance, unit trace,
+unitarity, $\sum p_m=1$ and $\sum s_m=0$. Compare $s$ with centered finite
+differences of valid preparation families.
+
+Unitary conjugation preserves $\|V_t\|_F=\|V_0\|_F$. Thus an exact
+fixed-dimensional full-state Hilbert--Schmidt tangent cannot exhibit
+unbounded exponential growth under common unitary evolution. This is not a
+universal no-go for quantum chaos. A fixed detector can reveal initially
+hidden tangent components, producing finite-time visibility gain even in a
+regular qubit. Small initial readout sensitivity makes output-normalized
+ratios large; if the initial readout has a kernel, a uniform relative gain
+can be unbounded. State precisely the preparation space and calibration.
+
+For strictly positive $p_m$, classical outcome Fisher information is
+\[ I_E(t)=\sum_m\frac{s_m(t)^2}{p_m(t)}. \]
+Near zero probabilities, this formula becomes numerically and conceptually
+delicate; do not silently add an arbitrary probability floor and present the
+result as exact. For a fixed finite-dimensional unitary family the quantum
+Fisher information is conserved and bounds the Fisher information of any
+POVM. A transient rise in measured Fisher information is accessibility
+redistribution, not growth of total quantum information.
+
+\subsection{Calibrated response matrix}
+Choose $k$ initial tangents $V_a$ and define the real $M\times k$ response
+matrix $J_{ma}(t)=\Tr(E_mU_tV_aU_t^\dagger)$. Let the initial calibration
+be a thin QR factorization $J(0)=Q_0R_0$, requiring full column rank. Then
+\[ K(t)=J(t)R_0^{-1} \]
+maps initial calibrated coordinates to the final readout. Implement the
+right solve, not the explicit inverse. Its singular values give finite-time
+stretches in the chosen Euclidean output metric; dividing their logarithms by
+$t$ gives rates in inverse time. At $t=0$ the singular values are one.
+If $R_0$ is nearly singular, the calibration is ill-conditioned; if it is
+singular, this construction is undefined for the chosen directions. Alternative
+metrics and preparation-normalizations change the question.
+
+For long products, QR can stabilize calculations, but propagate and transform
+the full quantum tangent lifts, not only their measured diagonals. Accumulate
+the triangular factors in the correct order. QR diagonal logs are
+frame-dependent and are not generally the singular-value rates of the full
+calibrated map. Output rank loss invalidates a reset and indicates lost
+resolution, not intrinsic divergent instability.
+
+\subsection{Minimal exact implementation}
+\begin{lstlisting}[language=Python]
+# U[d,d], rho[d,d], V[k,d,d], E[M,d,d]; all complex.
+Ud = U.conj().T
+rho_t = U @ rho @ Ud
+V_t = U[None, :, :] @ V @ Ud[None, :, :]
+p = np.einsum("mij,ji->m", E, rho_t).real
+J = np.einsum("mij,aji->ma", E, V_t).real
+# Check imaginary residuals before discarding them in production.
+assert np.allclose(p.sum(), 1.0, atol=1e-10)
+assert np.allclose(J.sum(axis=0), 0.0, atol=1e-10)
+assert np.allclose(np.linalg.norm(V_t, axis=(1, 2)),
+                   np.linalg.norm(V, axis=(1, 2)), atol=1e-10)
+\end{lstlisting}
+Start with a qubit and an analytically solvable rotation; include a detector
+with an initially hidden tangent. Then compare a regular and a chaotic
+classical control in a kicked model. Match the physical preparation directions,
+time units and readout metric before comparing singular values. A single orbit
+or finite dimension is not a semiclassical convergence study. Investigate
+dimension and time limits separately, and do not claim intrinsic paired
+Lyapunov exponents from detector-dependent finite-time pairs.
+
+\section{Optimization: what is convex and what is not}
+\subsection{Convex recipes}
+A convex problem has a convex feasible set and objective; a local optimum is
+global, subject to existence and numerical qualifications. Ridge regression
+above is convex because the features are fixed. Nonnegative least squares,
+lasso and constrained least squares remain convex under fixed linear
+constraints. For a fixed sign assignment of each presynaptic neuron, Dale-like
+sign restrictions on columns of $W$ are linear inequalities; learning the
+sign assignments themselves is generally combinatorial. Such constraints
+impose a biological hypothesis rather than establish it from data.
+
+A semidefinite program (SDP) optimizes a linear objective under affine
+constraints and positive-semidefinite matrix constraints. For example,
+given measured expectation values $y_m$ and tolerances $\epsilon_m$, find a
+physical state via
+\[ \rho\succeq0,\quad \Tr\rho=1,\quad
+|\Tr(E_m\rho)-y_m|\le\epsilon_m. \]
+This is a convex feasibility problem for fixed effects and fixed tolerances.
+Infeasibility can signal incompatible noise bounds or model mismatch, not
+necessarily a solver bug. Measurement errors may be correlated: independent
+intervals are a simplifying assumption. A POVM design problem with fixed
+states and a linear objective in the effects can also be an SDP; maximizing
+an arbitrary sensitivity ratio or jointly optimizing preparations and
+detectors is not automatically convex.
+
+\subsection{Stability certificates and traps}
+For a fixed continuous-time linear system $\dot x=Ax$, seeking a symmetric
+$P\succeq I$ satisfying $A^\top P+PA\preceq-I$ is an SDP feasibility
+problem in $P$. It certifies stability when feasible. If both $A$ and $P$
+are variables, the product is bilinear and the constraint is not an LMI in
+the joint variables. Similarly, a certificate for a linearization does not
+automatically prove global nonlinear stability. Optimize a fixed linear
+surrogate first, then simulate and challenge the nonlinear system.
+
+Use a modelling package such as CVXPY only after understanding its disciplined
+convexity rules. Record solver name, tolerances, termination status and
+primal/dual residuals. Inspect eigenvalues of returned PSD matrices and
+constraint violations at a scale-aware tolerance. Compare solvers or a
+small analytically solvable instance; an ``optimal'' status is not a proof
+that a noisy scientific model is correct. Interior-point SDP methods can
+become expensive as matrix dimension grows: benchmark actual sparsity and
+memory rather than promising a universal scaling.
+
+\subsection{Nonconvex tools}
+Backpropagation through time and automatic differentiation optimize nonlinear
+networks, but can encounter exploding/vanishing gradients, multiple local
+solutions and long-memory costs. Check gradients against finite differences
+on a tiny network. Use multiple seeds, held-out trajectories and parameter
+recovery on synthetic data. Gradient clipping changes the update rule;
+document it. Checkpointing trades recomputation for memory. For chaotic
+long-horizon trajectories, pointwise losses and their gradients can become
+ill-conditioned; compare statistical or short-horizon objectives and state
+their scientific limitations.
+
+\section{Scaling, performance and numerical failure modes}
+Dense storage is $O(TN)$ for recordings, $O(N^2)$ for recurrent weights and
+$O(d^2)$ for a density matrix. Dense matrix multiplication is typically
+$O(N^3)$ for square matrices; evolving $k$ dense quantum tangents by two
+matrix multiplications costs $O(kd^3)$ per generic step, with possible
+improvements for structured or sparse operators. Dense diagonalization is
+typically $O(d^3)$ and stores $O(d^2)$ eigenvectors. For Hilbert spaces with
+dimension exponential in system size, brute force quickly becomes impossible.
+Use pure states, symmetries, sparse matrix-vector products, Krylov exponential
+actions or tensor networks only when their assumptions fit the question.
+Tensor-network cost depends strongly on entanglement and approximation
+tolerance; verify convergence in bond dimension.
+
+For long recordings, stream chunks and retain metadata; beware filters whose
+boundary conditions couple chunks. Profile before optimizing: time
+preprocessing, linear algebra and I/O separately. Avoid copying giant arrays
+through broadcasting. Parallelize independent seeds or sessions first; limit
+BLAS thread oversubscription. GPUs help large batched operations but can be
+slower for small problems and have different precision behaviour. JIT
+compilation and distributed computing are optional, not prerequisites.
+
+Common traps: computing an inverse of a nearly singular Gram matrix; comparing
+PC signs without subspace alignment; treating zero-padding as extra spectral
+resolution; interpreting solver convergence as identification; differentiating
+noisy data without a bandwidth study; confusing Euler noise scaling; silently
+discarding complex residuals; and comparing rates with different time units.
+Use assertion messages that print shapes, tolerances and parameter values.
+
+\section{Concrete project ladder and acceptance tests}
+\begin{enumerate}
+\item \textbf{Numerical foundations.} Implement SVD least squares and ridge
+on a controlled ill-conditioned matrix. Compare residual, coefficient error
+and conditioning with a known solution; demonstrate why normal equations
+degrade accuracy. Deliver a test and a reproducibility record.
+\item \textbf{Synthetic sequence analysis.} Generate periodic phase-shifted
+bumps with noise, dropped bins and nonoscillatory controls. Fit PCA on training
+blocks, evaluate ordering on test blocks, quantify phase error after accounting
+for orientation, and use time-shift surrogates. Show failure when the recording
+contains too few cycles or the PC radius vanishes.
+\item \textbf{Real recordings.} Reproduce one explicitly chosen published
+analysis using the released data and code after checking access, units and
+license. Compare intermediate arrays and figures, document departures, and
+split by session or animal where scientifically feasible. Do not equate this
+generic guide with a validated reproduction.
+\item \textbf{Recurrent inverse problem.} Fit the ridge model to synthetic
+targets, then simulate it autonomously. Quantify held-out trajectory fit and
+perturbation recovery. Construct two distinct matrices with the same
+on-trajectory action and demonstrate that their off-trajectory behaviours
+need not agree. Compare unconstrained and fixed-sign constrained fits.
+\item \textbf{Exact quantum control.} Implement the qubit rotation and fixed
+POVM. Verify conserved full-state tangent norm, hidden-to-visible response,
+finite-difference derivatives and rank loss. Treat the regular system as a
+mandatory false-positive control.
+\item \textbf{Matched kicked model.} Implement exact quantum and classical
+maps with independently checked derivatives. Calibrate matching tangent
+directions and detector geometry, compare multiple initial conditions and
+dimensions, and vary horizon. Report finite-time windows and failures; no
+claim of a universal exponent follows.
+\item \textbf{Optional certificate.} Solve the fixed-$A$ Lyapunov SDP and
+verify the residual eigenvalues independently. Repeat with an unstable $A$
+as an infeasible control, and explain why joint optimization over $A,P$ is
+not the same convex problem.
+\end{enumerate}
+At each stage deliver code, tests, a short methods note, plots with units and
+uncertainty, and a table of failed controls. Progress only after a negative
+control behaves as expected; a visually attractive output is not acceptance.
+
+\section{Priorities and specialist extensions}
+\textbf{First:} array programming, SVD/QR, numerical integration, probability,
+blocked validation and plotting. \textbf{Next:} PCA and spectral analysis,
+recurrent models, constrained least squares, density matrices and exact
+unitary propagation. \textbf{Then, as needed:} automatic differentiation,
+Bayesian hierarchical models, point-process likelihoods, state-space models,
+causal intervention analysis, SDPs, Krylov methods and performance profiling.
+Specialist options include latent dynamical systems, manifold learning,
+Floquet theory, optimal transport, tensor networks and differentiable
+simulation. Their value depends on the scientific question; none replaces a
+well-designed control or reliable measurement.
+
+\section{Locally verified context and further reading}
+The following sources and descriptions were checked against the local research
+note, not newly reproduced in this guide:
+\begin{itemize}
+\item S. Gonzalo Cogno and collaborators, ``Minute-scale oscillatory
+sequences in medial entorhinal cortex,'' \emph{Nature} 625, 338--344 (2024),
+\href{https://doi.org/10.1038/s41586-023-06864-1}{doi:10.1038/s41586-023-06864-1}.
+The local note records the data and code links and distinguishes methods from
+summary claims.
+\item L. M. Braun and collaborators, ``A common structure in recurrent networks
+supports neural sequence generation locally and in downstream neurons,''
+bioRxiv version 1 (2026), \emph{preprint},
+\href{https://doi.org/10.64898/2026.09.02.748960}{doi:10.64898/2026.09.02.748960}.
+Its fitted networks and analytical supplement do not directly measure synapses.
+\item Workspace context:
+\texttt{projects/neuroscience/papers/soledad\_gonzalo\_cogno/sequences.md}
+and \texttt{projects/chaos/notes/theorems/observable-sensitivity-closed-dynamics.md}.
+The latter distinguishes established readout bounds, numerical pilots and
+open finite-time questions.
+\end{itemize}
+This guide proposes projects and checks; it does not report new computations,
+confirm biological mechanisms, or establish a quantum-chaos diagnostic.
+\end{document}

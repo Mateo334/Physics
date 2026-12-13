@@ -1,0 +1,26 @@
+{
+  "command": "python calculations/code/fermion_spacing_10k_20261211.py",
+  "source_sha256": {
+    "fermion_spacing_10k_20261211.py": "7032f5d08c14c321176904e0ebc4ee135ecec0857a64daab35d055988c9c2ea4",
+    "fermion_sparse_staged_20261204.py": "803814f5929c77391032905f1dbe583e3c6239169b2fcf60182b723469aa3cbc"
+  },
+  "seed": 20261211,
+  "solver_tolerance": 1e-09,
+  "zero_gap_tolerance": 1e-10,
+  "worker_timeout_seconds": 300,
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.2.3",
+    "scipy": "1.15.1"
+  },
+  "threads": 1,
+  "parameters": {
+    "L": 24,
+    "N": 4,
+    "dimension": 10626,
+    "reflection_sector": "+",
+    "k": 400,
+    "validation_k": 416
+  },
+  "caveat": "Fixed N changes filling compared with L=12; not matched-filling scaling."
+}

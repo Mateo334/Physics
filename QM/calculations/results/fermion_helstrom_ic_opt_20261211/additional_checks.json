@@ -1,0 +1,8 @@
+{
+  "note": "independent post-run direct H=0, physical state-curve and IC rate-bound audit; summary.json zero_control_rate was only an algebraic identity, not this propagation check",
+  "actual_H0_max_rate": 0.0,
+  "physical_curve_max_hs_error": 3.3345274339112557e-13,
+  "ic_rate_bound_max_violation": 0,
+  "tolerance": 1e-09,
+  "audited_candidates": 6
+}

@@ -1,0 +1,19 @@
+{
+  "command": "python calculations/code/fermion_spacing_10k_80bins_20261211.py",
+  "source_sha256": {
+    "fermion_spacing_10k_80bins_20261211.py": "93e970fe6cb91ea20f69e10d3b220bfb3e04e7df6ef76abbfb2a571f63ca0b70",
+    "fermion_sparse_staged_20261204.py": "803814f5929c77391032905f1dbe583e3c6239169b2fcf60182b723469aa3cbc",
+    "fermion_spacing_10k_20261211.py": "157838e2f099bfa2faf4dc541c84f45d430a7f74dbffb95533f21a3905d64972"
+  },
+  "seed": null,
+  "tolerance": 1e-08,
+  "nearzero_tolerance": 1e-10,
+  "worker_timeout_seconds": 900,
+  "threads": 1,
+  "initial_available_bytes": 5941690368,
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.2.3",
+    "scipy": "1.15.1"
+  }
+}

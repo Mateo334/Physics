@@ -1,0 +1,149 @@
+{
+  "status": "blocked",
+  "provenance": {
+    "command": "python calculations/code/fermion_spacing_10k_20261211.py",
+    "source_sha256": {
+      "fermion_spacing_10k_20261211.py": "7032f5d08c14c321176904e0ebc4ee135ecec0857a64daab35d055988c9c2ea4",
+      "fermion_sparse_staged_20261204.py": "803814f5929c77391032905f1dbe583e3c6239169b2fcf60182b723469aa3cbc"
+    },
+    "seed": 20261211,
+    "solver_tolerance": 1e-09,
+    "zero_gap_tolerance": 1e-10,
+    "worker_timeout_seconds": 300,
+    "versions": {
+      "python": "3.11.9",
+      "numpy": "2.2.3",
+      "scipy": "1.15.1"
+    },
+    "threads": 1,
+    "parameters": {
+      "L": 24,
+      "N": 4,
+      "dimension": 10626,
+      "reflection_sector": "+",
+      "k": 400,
+      "validation_k": 416
+    },
+    "caveat": "Fixed N changes filling compared with L=12; not matched-filling scaling."
+  },
+  "runs": {
+    "0.0": {
+      "pilot": {
+        "coupling": 0.0,
+        "mode": "pilot",
+        "sector_dimension": 5346,
+        "full_dimension": 10626,
+        "target_sector_mean_energy": 0.49999999999999983,
+        "sector_nnz": 37751,
+        "available_memory_bytes": 5217353728,
+        "leading_principal_sample_dimension": 900,
+        "sample_lu_bytes": 833480,
+        "projected_lu_bytes_conservative_heuristic": 58816349,
+        "checks": {
+          "commutator": 0.0,
+          "sector_orthonormality": 1.6134562241441008e-14,
+          "sector_hermiticity": 0.0
+        },
+        "lu_bytes": 40876016,
+        "factor_seconds": 0.20049160002963617,
+        "lu_nnz": 3402770,
+        "status": "success",
+        "k": 8,
+        "ncv": 30,
+        "solver_seconds": 0.08640799997374415,
+        "max_residual": 1.2658391884992168e-13,
+        "orthogonality": 2.0223995551643426e-15,
+        "seconds": 0.4703876000130549
+      },
+      "400": {
+        "coupling": 0.0,
+        "mode": "400",
+        "sector_dimension": 5346,
+        "full_dimension": 10626,
+        "target_sector_mean_energy": 0.49999999999999983,
+        "sector_nnz": 37751,
+        "available_memory_bytes": 5210333184,
+        "leading_principal_sample_dimension": 900,
+        "sample_lu_bytes": 833480,
+        "projected_lu_bytes_conservative_heuristic": 58816349,
+        "checks": {
+          "commutator": 0.0,
+          "sector_orthonormality": 1.6134562241441008e-14,
+          "sector_hermiticity": 0.0
+        },
+        "lu_bytes": 40876016,
+        "factor_seconds": 0.2169690000009723,
+        "lu_nnz": 3402770,
+        "status": "success",
+        "k": 400,
+        "ncv": 801,
+        "solver_seconds": 12.524593200010713,
+        "max_residual": 2.227172501752504e-13,
+        "orthogonality": 1.7785993008001872e-14,
+        "seconds": 13.11732329998631
+      },
+      "416": {
+        "coupling": 0.0,
+        "mode": "416",
+        "sector_dimension": 5346,
+        "full_dimension": 10626,
+        "target_sector_mean_energy": 0.49999999999999983,
+        "sector_nnz": 37751,
+        "available_memory_bytes": 5508526080,
+        "leading_principal_sample_dimension": 900,
+        "sample_lu_bytes": 833480,
+        "projected_lu_bytes_conservative_heuristic": 58816349,
+        "checks": {
+          "commutator": 0.0,
+          "sector_orthonormality": 1.6134562241441008e-14,
+          "sector_hermiticity": 0.0
+        },
+        "lu_bytes": 40876016,
+        "factor_seconds": 0.19590240000979975,
+        "lu_nnz": 3402770,
+        "status": "success",
+        "k": 416,
+        "ncv": 833,
+        "solver_seconds": 13.61455900000874,
+        "max_residual": 2.2265320429785827e-13,
+        "orthogonality": 1.822712276164827e-14,
+        "seconds": 14.176035200012848
+      }
+    },
+    "0.96": {
+      "pilot": {
+        "coupling": 0.96,
+        "mode": "pilot",
+        "sector_dimension": 5346,
+        "full_dimension": 10626,
+        "target_sector_mean_energy": 0.9582716049382712,
+        "sector_nnz": 73098,
+        "available_memory_bytes": 5320667136,
+        "leading_principal_sample_dimension": 900,
+        "sample_lu_bytes": 1893236,
+        "projected_lu_bytes_conservative_heuristic": 133600363,
+        "checks": {
+          "commutator": 0.0,
+          "sector_orthonormality": 1.6134562241441008e-14,
+          "sector_hermiticity": 0.0
+        },
+        "lu_bytes": 88169900,
+        "factor_seconds": 0.7203298000385985,
+        "lu_nnz": 7343927,
+        "status": "success",
+        "k": 8,
+        "ncv": 30,
+        "solver_seconds": 0.15311579999979585,
+        "max_residual": 3.484716886170943e-13,
+        "orthogonality": 1.870366236425631e-15,
+        "seconds": 1.0685027000145055
+      },
+      "resource_gate": {
+        "status": "projected 400-eigenpair solve exceeds time budget",
+        "heuristic_seconds": 382.78949999948964,
+        "qualification": "quadratic extrapolation from k=8; feasibility estimate, not benchmark"
+      }
+    }
+  },
+  "limitation": "Resource or feasibility gate blocked full calculation; no spacing distribution computed."
+}

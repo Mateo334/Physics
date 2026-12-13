@@ -1,0 +1,27 @@
+{
+  "coupling": 0.96,
+  "mode": "pilot",
+  "sector_dimension": 5346,
+  "full_dimension": 10626,
+  "target_sector_mean_energy": 0.9582716049382712,
+  "sector_nnz": 73098,
+  "available_memory_bytes": 5320667136,
+  "leading_principal_sample_dimension": 900,
+  "sample_lu_bytes": 1893236,
+  "projected_lu_bytes_conservative_heuristic": 133600363,
+  "checks": {
+    "commutator": 0.0,
+    "sector_orthonormality": 1.6134562241441008e-14,
+    "sector_hermiticity": 0.0
+  },
+  "lu_bytes": 88169900,
+  "factor_seconds": 0.7203298000385985,
+  "lu_nnz": 7343927,
+  "status": "success",
+  "k": 8,
+  "ncv": 30,
+  "solver_seconds": 0.15311579999979585,
+  "max_residual": 3.484716886170943e-13,
+  "orthogonality": 1.870366236425631e-15,
+  "seconds": 1.0685027000145055
+}

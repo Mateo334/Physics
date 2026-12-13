@@ -1,0 +1,15 @@
+{
+  "status": "saturation unresolved; optimization and its validations not run",
+  "warning": "The zero-valued optimization-specific checks in summary.json are initialization placeholders, not measured results.",
+  "not_run_checks": [
+    "unitary_error",
+    "tangent_norm_error",
+    "readout_direct_error",
+    "finite_difference_error",
+    "eigen_svd_error",
+    "generalized_eigen_residual",
+    "gain_bound_violation",
+    "zero_control_rate"
+  ],
+  "reason": "Both saturation_time fields are null; no target times exist under the prescribed criterion."
+}

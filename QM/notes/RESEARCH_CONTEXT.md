@@ -1,4 +1,4 @@
-# Current research context
+# Research programme background — dated goals, not current conversation instructions
 
 ## Scope and priority
 Thesis: **Quantum Kolmogorov–Sinai Entropy**. Latest explicit goal (26 November 2026): find a **finite-time paired quantum Lyapunov spectrum** from an exactly closed finite-dimensional unitary system, preferably an autonomous Hamiltonian base flow plus its physical initial-condition derivative (the classical “golden braid”). Require a regular time-independent physically calibrated geometry, a stated exponential time window and measurability; final measurements on independent copies are allowed, but conditioning, backaction-generated dynamics, nonlinear QM and semiclassical approximation are not. Investigation must be analytical and not depend on specific physical models or numerical simulations. A no-go under precise hypotheses is a legitimate result; do not silently replace this finite-time target by the easier asymptotic zero-rate claim, or describe detector visibility as intrinsic chaos. The user requests results and failed routes in the same compact `latex/quantum-lyapunov-research-archive.tex`.

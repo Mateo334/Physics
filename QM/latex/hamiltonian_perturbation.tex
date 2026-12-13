@@ -1,0 +1,26 @@
+\section{Hamiltonian perturbation}
+
+Instead of perturbing the initial state, we perturb the Hamiltonian,
+\[
+    H_\epsilon = H_0 + \epsilon V.
+\]
+Classically, this introduces an additional term in the tangent
+dynamics. Even for a chaotic Hamiltonian, however, this need not
+lead to exponential divergence of trajectories.
+
+It seems more natural to look at this from the point of view of
+the dynamics itself. Instead of taking the time derivative of the
+Hamiltonian, we differentiate the phase space flow with respect
+to the Hamiltonian perturbation,
+\[
+    \eta(t,z) =
+    \left.\frac{\partial \Phi_\epsilon^t(z)}
+    {\partial\epsilon}\right|_{\epsilon=0}.
+\]
+The golden braid equations then become
+\begin{align}
+    \dot z(t) &= J\nabla H_0(z(t)),\\
+    \dot\eta(t) &= JD^2H_0(z(t))\eta(t)
+                  + J\nabla V(z(t)),
+    \qquad \eta(0)=0.
+\end{align}

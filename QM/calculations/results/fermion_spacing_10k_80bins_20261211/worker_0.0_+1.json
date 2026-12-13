@@ -1,0 +1,23 @@
+{
+  "coupling": 0.0,
+  "parity": 1,
+  "dimension": 5346,
+  "sector_nnz": 37751,
+  "available_bytes": 5982941184,
+  "dense_matrix_bytes": 228637728,
+  "conservative_workspace_budget_bytes": 914550912,
+  "checks": {
+    "commutator": 0.0,
+    "basis_orthonormality": 1.6134562241441008e-14,
+    "hermiticity": 0.0,
+    "trace_abs_error": 0.0,
+    "trace_square_relative_error": 1.4834134639890777e-15
+  },
+  "status": "complete",
+  "seconds": 29.94870800001081,
+  "wall_seconds": 30.13276309997309,
+  "full_trace": 5313.0,
+  "sector_trace": 2672.999999999999,
+  "sector_trace_square": 39238.99999999999,
+  "driver": "scipy.linalg.eigh(eigvals_only=True,driver=evr)"
+}
