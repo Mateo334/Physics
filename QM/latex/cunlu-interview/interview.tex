@@ -1,0 +1,149 @@
+\documentclass[11pt,aspectratio=169,fleqn]{beamer}
+\usepackage{tikz,amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\DeclareMathOperator{\Tr}{Tr}
+\definecolor{ink}{HTML}{102842}
+\definecolor{sea}{HTML}{007974}
+\definecolor{mint}{HTML}{65E3CF}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{frametitle}{\vskip.38cm\insertframetitle\par
+  \vskip.08cm{\color{sea}\rule{1.05cm}{1.5pt}}}
+\setbeamertemplate{footline}{\hspace{1cm}\color{sea}\scriptsize
+  MATEJ\quad / \quad QUANTUM CHAOS\hfill\insertframenumber\,/\,5\hspace{1cm}\vskip.28cm}
+\newcommand{\key}[1]{{\color{sea}\bfseries #1}}
+\begin{document}
+\setlength{\mathindent}{0pt}
+% 0:40. Introduce the project and the question that led to it.
+{\setbeamercolor{background canvas}{bg=ink}
+\begin{frame}[plain]
+{\color{white}\LARGE\bfseries Matej}\par
+\vspace{.6cm}
+{\color{mint}\bfseries Research focus}\par\smallskip
+{\color{white}Quantum chaos, dynamical entropy and quantum Lyapunov exponents}\par
+\vspace{.55cm}
+{\color{mint}\bfseries Methods}\par
+\setbeamercolor{itemize item}{fg=mint}
+\begin{itemize}\color{white}
+  \setlength{\itemsep}{.18cm}
+  \item Convex geometry and positive operator cones
+  \item Constrained variational optimization
+  \item Generalized quantum measurements (POVMs)
+  \item Quantum channels and Petz recovery maps
+\end{itemize}
+\end{frame}}
+
+% 1:50. Benettin: normalize the perturbation after each interval T.
+\begin{frame}{Classical Lyapunov exponents and the quantum obstruction}
+\begin{columns}[c,onlytextwidth]
+\column{.45\textwidth}
+\key{Hamiltonian flow}
+\[
+\begin{aligned}
+ \dot z &= J\nabla H(z),\\
+ \dot{\delta z} &= JD^2H(z(t))\,\delta z .
+\end{aligned}
+\]
+\key{Closed quantum dynamics}
+\[
+\begin{aligned}
+ \dot\rho &= -i[H,\rho],\\
+ \dot{\delta\rho} &= -i[H,\delta\rho].
+\end{aligned}
+\]
+\column{.52\textwidth}
+\centering
+\includegraphics[width=\linewidth]{benlyap.png}
+\end{columns}
+\medskip
+\begin{itemize}
+\item The Benettin algorithm: from classical to quantum
+\item Unitary evolution preserves the Hilbert--Schmidt norm.
+\end{itemize}
+\end{frame}
+
+% 1:50. Same rotation, different projections. No intermediate measurement.
+\begin{frame}{Probabilistic Lyapunov exponents}
+\begin{columns}[c,onlytextwidth]
+\column{.51\textwidth}
+\key{Probabilities from the pinching map}
+\[
+ F(\rho)=\rho_{\rm diag}
+\]
+\[
+ \tau_t=F(\rho_t),\quad\delta\tau_t=F(\delta\rho_t)
+\]
+\[
+\begin{aligned}
+ \dot\tau_t &= -iF([H,\rho_t]),\\
+ \dot{\delta\tau}_t &= -iF([H,\delta\rho_t]).
+\end{aligned}
+\]
+\column{.46\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.12,>=Stealth]
+  \foreach \x/\a/\lab in {0/90/Before,2.85/0/After}{
+    \begin{scope}[shift={(\x,0)}]
+      \fill[sea!5] (0,0) circle (1);
+      \draw[sea!60] (0,0) circle (1);
+      \draw[ink!20] (-1,0)--(1,0);
+      \draw[ink!50,->] (-1.22,0)--(-1.22,1.15);
+      \draw[ink!50] (-1.22,-1)--(-1.22,0);
+      \draw[ink,thick] (\a-25:1)--(\a+25:1);
+      \foreach \b/\col in {-25/sea,25/orange}{
+        \draw[\col,densely dashed] (\a+\b:1)--(-1.22,{sin(\a+\b)});
+        \fill[\col] (\a+\b:1) circle (2.6pt);
+        \fill[\col] (-1.22,{sin(\a+\b)}) circle (1.7pt);
+      }
+      \node[font=\small\bfseries] at (0,-1.34) {\lab};
+    \end{scope}
+  }
+  \draw[sea,->,thick] (1,1.1) to[bend left=30] (1.85,1.1);
+\end{tikzpicture}
+
+{\footnotesize Qubit rotation, viewed in the $x$--$z$ plane.\\
+The vertical readout is $p=(1+z)/2$.}
+\end{columns}
+\end{frame}
+
+% 1:45. Recovery is a readout, not feedback into the unitary dynamics.
+\begin{frame}{Petz recovery of a coarse-grained perturbation}
+\key{Petz-recovered coarse-grained state}
+
+\medskip
+Reconstruct a perturbed state from its probabilities using the unperturbed state $\rho$ as reference:
+\[
+ \rho_{\rm cg}
+ =\sum_{i:q_i>0}\frac{p_i}{q_i}\sqrt{\rho}\,\Pi_i\sqrt{\rho}.
+\]
+Here
+\[
+ p_i=\Tr\!\left[\Pi_i(\rho+\delta\rho)\right],\qquad
+ q_i=\Tr(\Pi_i\rho),
+\]
+and $p_i=0$ whenever $q_i=0$.
+\end{frame}
+
+% 2:30. Switch from two states to the instantaneous entropy rate of one state.
+\begin{frame}{Observational entropy and its maximal rate}
+Fix a POVM $\{E_i\}$ with $p_i(t)=\Tr(E_i\rho_t)$ and $V_i=\Tr E_i$.
+
+\medskip
+\key{Observational entropy}
+\[
+ S_{\rm obs}(\rho_t)=-\sum_i p_i(t)\log\frac{p_i(t)}{V_i}.
+\]
+\medskip
+\key{Result}\quad For pure states in fixed dimension $d\geq 2$,
+\[
+ \max_{\{E_i\}\,\text{finite POVM}}\frac{dS_{\rm obs}}{dt}
+ \propto \Delta H.
+\]
+Here $\Delta H$ is the energy standard deviation.
+% Specify the optimization, definition of Delta H and assumptions.
+% Add the reference connecting observational entropy rate and
+% Lyapunov exponents.
+\end{frame}
+\end{document}

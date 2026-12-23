@@ -1,0 +1,34 @@
+\definecolor{ink}{HTML}{102842}
+\definecolor{sea}{HTML}{007974}
+\definecolor{mint}{HTML}{65E3CF}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=sea}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{frametitle}{%
+  \vskip.15cm\insertframetitle\par
+  \nointerlineskip\vskip.09cm
+  {\color{sea}\hrule width 1.1cm height 1.5pt}\vskip.08cm}
+\setbeamertemplate{footline}{%
+  \hfill{\color{sea}\scriptsize\insertframenumber\,/\,\inserttotalframenumber}%
+  \hspace{.55cm}\vskip.14cm}
+\begin{document}
+
+{\setbeamercolor{background canvas}{bg=ink}
+\begin{frame}[plain]
+{\color{white}\LARGE\bfseries Mat\v{e}j Ruml}\par
+\vspace{.6cm}
+{\color{mint}\bfseries Research focus}\par\smallskip
+{\color{white}Quantum chaos, dynamical entropy and quantum Lyapunov exponents}\par
+\vspace{.55cm}
+{\color{mint}\bfseries Methods}\par
+\setbeamercolor{itemize item}{fg=mint}
+\begin{itemize}\color{white}
+  \setlength{\itemsep}{.18cm}
+  \item Convex geometry and positive operator cones
+  \item Constrained variational optimization
+  \item Generalized quantum measurements (POVMs)
+  \item Quantum channels and Petz recovery maps
+\end{itemize}
+\end{frame}}

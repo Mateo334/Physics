@@ -3,6 +3,7 @@
 Search by topic; read only the relevant checkpoint. For earlier discussions use the workspace `CONVERSATION_CONTEXT.md`. [Lyapunov overview](QUICK_CONTEXT.md) and [programme scope](RESEARCH_CONTEXT.md) are optional background, not startup instructions.
 
 ## Spectral statistics and distinguishability
+- [Wave-function spreading](calculations/fermion-povm-pinching-pilot.md) — papers A–D, Γ vs γ(t), participation, approach C and matched-control decision.
 - [Fermion chain](calculations/fermion-povm-pinching-pilot.md) — Gaussian resolution, level spacing, symmetry sectors and finite-size controls.
 - [Level repulsion and speed bounds](open-problems/quantum-lyapunov-programme.md) — search by topic, not just the latest checkpoint.
 
